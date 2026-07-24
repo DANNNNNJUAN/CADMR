@@ -1,0 +1,281 @@
+{
+  "input": "/Users/curtin/Documents/CADRM/CADMR-Bench/data/cadmr_bench_v18_llm_surface_insert_hard_polished_retry3_5each.json",
+  "output": "/Users/curtin/Documents/CADRM/CADMR-Bench/data/cadmr_bench_v18_llm_surface_insert_hard_polished_directfix_5each.json",
+  "total_cases": 30,
+  "query_polish_count": 10,
+  "fallback_session_repairs": 207,
+  "cases_with_repairs": 28,
+  "remaining_local_topic_mismatch_count": 0,
+  "case_details": [
+    {
+      "uid": "cadmr_stale_memory_stale_client_brief_deadline_v1_001",
+      "category": "stale_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 0,
+      "fallback_session_repairs": 0,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_stale_memory_stale_train_booking_time_v1_002",
+      "category": "stale_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 6,
+      "fallback_session_repairs": 4,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_stale_memory_stale_room_reservation_v1_003",
+      "category": "stale_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 8,
+      "fallback_session_repairs": 5,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_stale_memory_stale_editorial_outline_v1_004",
+      "category": "stale_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 14,
+      "fallback_session_repairs": 8,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_stale_memory_stale_vendor_call_time_v1_005",
+      "category": "stale_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 0,
+      "fallback_session_repairs": 0,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_constrained_memory_constrained_status_report_upload_v1_001",
+      "category": "constrained_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 12,
+      "fallback_session_repairs": 8,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_constrained_memory_constrained_workshop_outline_no_names_v1_002",
+      "category": "constrained_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 12,
+      "fallback_session_repairs": 7,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_constrained_memory_constrained_travel_arrival_weather_v1_003",
+      "category": "constrained_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 22,
+      "fallback_session_repairs": 16,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_constrained_memory_constrained_slide_review_confidential_v1_004",
+      "category": "constrained_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 8,
+      "fallback_session_repairs": 5,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_constrained_memory_constrained_study_session_phone_v1_005",
+      "category": "constrained_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 16,
+      "fallback_session_repairs": 12,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_subject_referent_shift_subject_deck_file_vs_notes_v1_001",
+      "category": "subject_referent_shift",
+      "query_polish_count": 1,
+      "target_failed_session_count": 12,
+      "fallback_session_repairs": 9,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_subject_referent_shift_subject_vendor_thread_vs_receipt_v1_002",
+      "category": "subject_referent_shift",
+      "query_polish_count": 1,
+      "target_failed_session_count": 2,
+      "fallback_session_repairs": 1,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_subject_referent_shift_subject_lab_schedule_vs_room_note_v1_003",
+      "category": "subject_referent_shift",
+      "query_polish_count": 1,
+      "target_failed_session_count": 14,
+      "fallback_session_repairs": 11,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_subject_referent_shift_subject_contract_file_vs_policy_v1_004",
+      "category": "subject_referent_shift",
+      "query_polish_count": 1,
+      "target_failed_session_count": 8,
+      "fallback_session_repairs": 5,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_subject_referent_shift_subject_landlord_email_vs_package_v1_005",
+      "category": "subject_referent_shift",
+      "query_polish_count": 1,
+      "target_failed_session_count": 10,
+      "fallback_session_repairs": 6,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_topic_reentry_topic_trip_budget_return_v1_001",
+      "category": "topic_reentry",
+      "query_polish_count": 1,
+      "target_failed_session_count": 16,
+      "fallback_session_repairs": 9,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_topic_reentry_topic_landlord_email_return_v1_002",
+      "category": "topic_reentry",
+      "query_polish_count": 1,
+      "target_failed_session_count": 12,
+      "fallback_session_repairs": 7,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_topic_reentry_topic_workshop_outline_return_v1_003",
+      "category": "topic_reentry",
+      "query_polish_count": 1,
+      "target_failed_session_count": 6,
+      "fallback_session_repairs": 4,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_topic_reentry_topic_spanish_lesson_return_v1_004",
+      "category": "topic_reentry",
+      "query_polish_count": 1,
+      "target_failed_session_count": 16,
+      "fallback_session_repairs": 8,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_topic_reentry_topic_app_rollout_return_v1_005",
+      "category": "topic_reentry",
+      "query_polish_count": 1,
+      "target_failed_session_count": 20,
+      "fallback_session_repairs": 11,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_goal_shift_goal_client_update_audience_v1_001",
+      "category": "goal_shift",
+      "query_polish_count": 0,
+      "target_failed_session_count": 4,
+      "fallback_session_repairs": 2,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_goal_shift_goal_slide_summary_channel_v1_002",
+      "category": "goal_shift",
+      "query_polish_count": 0,
+      "target_failed_session_count": 4,
+      "fallback_session_repairs": 2,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_goal_shift_goal_research_outline_purpose_v1_003",
+      "category": "goal_shift",
+      "query_polish_count": 0,
+      "target_failed_session_count": 4,
+      "fallback_session_repairs": 3,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_goal_shift_goal_event_invite_scope_v1_004",
+      "category": "goal_shift",
+      "query_polish_count": 0,
+      "target_failed_session_count": 10,
+      "fallback_session_repairs": 8,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_goal_shift_goal_travel_plan_priority_v1_005",
+      "category": "goal_shift",
+      "query_polish_count": 0,
+      "target_failed_session_count": 12,
+      "fallback_session_repairs": 7,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_compositional_memory_comp_travel_museum_rain_v1_001",
+      "category": "compositional_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 18,
+      "fallback_session_repairs": 12,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_compositional_memory_comp_status_report_outage_v1_002",
+      "category": "compositional_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 26,
+      "fallback_session_repairs": 13,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_compositional_memory_comp_study_exam_group_v1_003",
+      "category": "compositional_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 10,
+      "fallback_session_repairs": 7,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_compositional_memory_comp_workshop_room_supplies_v1_004",
+      "category": "compositional_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 10,
+      "fallback_session_repairs": 7,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    },
+    {
+      "uid": "cadmr_compositional_memory_comp_presentation_manager_review_v1_005",
+      "category": "compositional_memory",
+      "query_polish_count": 0,
+      "target_failed_session_count": 14,
+      "fallback_session_repairs": 10,
+      "changed": true,
+      "remaining_local_topic_mismatch_count": 0
+    }
+  ]
+}
