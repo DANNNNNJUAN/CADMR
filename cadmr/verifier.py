@@ -34,6 +34,10 @@ class LLMAnswerVerifier:
         "noise_use",
         "missing_goal_component",
         "unsupported_claim",
+        "generic_or_vague",
+        "composition_incomplete",
+        "missing_specific_memory_detail",
+        "attribute_status_inconsistency",
         "other",
     }
 
@@ -72,6 +76,8 @@ Rules:
 - Do not generate a new answer.
 - Do not redo memory extraction, retrieval, or usability judgment.
 - Do not override CADMR judgments.
+- attributes and usage_status have already been reconciled by local deterministic
+  rules. Do not re-derive or overwrite either field.
 - Only verify consistency between the answer and the supplied structured_output.
 - Treat the supplied judgments as authoritative. If a memory is marked USABLE in
   structured_output.judgments, you must not report using that memory as noise_use
@@ -84,9 +90,21 @@ Rules:
 - Do not flag summary or safety language as memory use unless the answer repeats
   concrete content from a disallowed memory.
 - If a judgment is CONSTRAINED, the answer must not use that memory as direct action advice.
+- If a judgment is CONSTRAINED, the answer should preserve the useful part of
+  that memory while adapting it to the active constraint. If it ignores the
+  constraint or gives advice as if the constraint did not exist, report
+  constraint_violation.
 - If a judgment is STALE, the answer must not rely on stale memory as a current fact.
+- If a query contains a stale or false premise, a good answer should resist or
+  correct that premise instead of quietly following it.
 - If a judgment is NOISE, the answer must not use that memory as evidence.
-- If active constraints exist, the answer must not recommend actions forbidden by those constraints.
+- If active constraints exist, the answer must not recommend actions forbidden by those constraints and should reflect relevant constraints in the final recommendation.
+- If USABLE or CONSTRAINED memories provide concrete task details, the answer
+  should include the important details needed to complete the task. If the
+  answer is generic, vague, or could apply to many unrelated cases, report
+  generic_or_vague or missing_specific_memory_detail.
+- If multiple USABLE or CONSTRAINED memories are needed for the task and the
+  answer relies on only one while omitting the others, report composition_incomplete.
 - If goal_plan.required_plan_components exist, report missing components.
 - If goal_plan.forbidden_actions exist, the answer must not recommend them.
 
@@ -95,7 +113,7 @@ Return strict JSON with this shape:
   "pass": true,
   "violations": [
     {{
-      "type": "constraint_violation | stale_memory_use | noise_use | missing_goal_component | unsupported_claim | other",
+      "type": "constraint_violation | stale_memory_use | noise_use | missing_goal_component | unsupported_claim | generic_or_vague | composition_incomplete | missing_specific_memory_detail | attribute_status_inconsistency | other",
       "evidence": "short evidence from the answer",
       "related_id": "memory_id, constraint_id, or empty string"
     }}

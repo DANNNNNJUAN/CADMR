@@ -1,6 +1,12 @@
 """Run CADMR-Bench ablation variants without modifying CADMR core.
 
 Supported ablations:
+- direct_5: ask the judge for one of the original five states directly.
+- attr_raw: predict factorized attributes and derive a state without conflict
+  normalization.
+- attr_norm: normalize attributes before deterministic derivation, without the
+  LLM answer verifier.
+- attr_norm_verify: the complete factorized system with verification/revision.
 - binary_status: use a binary-only judge directly. It never asks for or
   receives CADMR five-state usability labels.
 - single_store: preload active constraints as ordinary memory text and remove
@@ -17,6 +23,7 @@ judges and analysis scripts can be reused.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from datetime import UTC, datetime
 import json
 from pathlib import Path
@@ -40,13 +47,34 @@ from cadmr.config import get_env, get_int_env, load_dotenv  # noqa: E402
 from cadmr.openrouter_client import OpenRouterClient  # noqa: E402
 from cadmr.pipeline import CADMRPipeline  # noqa: E402
 from cadmr.retrieval import MemoryRetriever  # noqa: E402
-from cadmr.schemas import ActiveConstraint, MemoryJudgment, OrdinaryMemory, QueryInfo  # noqa: E402
+from cadmr.schemas import (  # noqa: E402
+    ActiveConstraint,
+    MemoryJudgment,
+    MemoryUsabilityAttributes,
+    OrdinaryMemory,
+    QueryInfo,
+)
 from cadmr.stores import ActiveConstraintStore, OrdinaryMemoryStore, RawInteractionLog  # noqa: E402
 from cadmr.usability_judge import LLMUsabilityJudge, MemoryUsabilityJudge  # noqa: E402
+from cadmr.usability_state import (  # noqa: E402
+    derive_usage_status,
+    normalize_usability_attributes,
+    validate_usability_attributes,
+)
 from cadmr.verifier import AnswerVerifier, LLMAnswerVerifier  # noqa: E402
 
 
-ABLATIONS = {"binary_status", "single_store", "retrieve_then_verify"}
+USABILITY_THEORY_ABLATIONS = {
+    "direct_5",
+    "attr_raw",
+    "attr_norm",
+    "attr_norm_verify",
+}
+ABLATIONS = USABILITY_THEORY_ABLATIONS | {
+    "binary_status",
+    "single_store",
+    "retrieve_then_verify",
+}
 DIMS = ["dim1_query", "dim2_query", "dim3_query"]
 
 
@@ -67,6 +95,8 @@ def run_ablation_eval(
     limit: int | None = None,
     resume: bool = False,
     progress: bool = False,
+    judgment_cache: dict[tuple[str, str], dict[str, dict[str, Any]]] | None = None,
+    initial_answer_cache: dict[tuple[str, str], str] | None = None,
 ) -> list[dict[str, Any]]:
     if ablation not in ABLATIONS:
         raise ValueError(f"unsupported ablation: {ablation}")
@@ -102,6 +132,12 @@ def run_ablation_eval(
                 openrouter_base_url=openrouter_base_url,
                 api_key_env=api_key_env,
                 timeout=timeout,
+                precomputed_judgments=(judgment_cache or {}).get(
+                    (task["uid"], task["dim"])
+                ),
+                initial_answer=(initial_answer_cache or {}).get(
+                    (task["uid"], task["dim"])
+                ),
             )
             response = cadrm_runner.extract_response_text(result)
             meta = cadrm_runner.result_to_meta(result)
@@ -143,6 +179,8 @@ def run_ablation_case_dim(
     openrouter_base_url: str | None = None,
     api_key_env: str = "OPENROUTER_API_KEY",
     timeout: int | None = None,
+    precomputed_judgments: dict[str, dict[str, Any]] | None = None,
+    initial_answer: str | None = None,
 ):
     with tempfile.TemporaryDirectory(prefix="cadmr_bench_ablation_") as temp_dir:
         pipeline = create_ablation_pipeline(
@@ -155,6 +193,8 @@ def run_ablation_case_dim(
             openrouter_base_url=openrouter_base_url,
             api_key_env=api_key_env,
             timeout=timeout,
+            precomputed_judgments=precomputed_judgments,
+            initial_answer=initial_answer,
         )
         _install_benchmark_extractor(pipeline, case, llm_components, subject_mode)
         if ablation == "single_store":
@@ -177,6 +217,8 @@ def create_ablation_pipeline(
     openrouter_base_url: str | None = None,
     api_key_env: str = "OPENROUTER_API_KEY",
     timeout: int | None = None,
+    precomputed_judgments: dict[str, dict[str, Any]] | None = None,
+    initial_answer: str | None = None,
 ) -> CADMRPipeline:
     raw_log = RawInteractionLog(temp_dir / "raw_interactions.jsonl")
     ordinary_store = OrdinaryMemoryStore(temp_dir / "ordinary_memory.json")
@@ -199,7 +241,21 @@ def create_ablation_pipeline(
     else:
         retriever = MemoryRetriever(ordinary_store, constraint_store, broad=broad_retrieval)
 
-    if ablation == "binary_status":
+    if ablation == "direct_5":
+        usability_judge = DirectFiveStateJudge(llm_client)
+    elif ablation == "attr_raw":
+        usability_judge = (
+            LLMUsabilityJudge(llm_client, normalize_attributes=False)
+            if llm_client
+            else MemoryUsabilityJudge()
+        )
+    elif ablation in {"attr_norm", "attr_norm_verify"}:
+        usability_judge = (
+            CachedAttributeJudge(precomputed_judgments, normalize_attributes=True)
+            if precomputed_judgments is not None
+            else (LLMUsabilityJudge(llm_client) if llm_client else MemoryUsabilityJudge())
+        )
+    elif ablation == "binary_status":
         usability_judge = BinaryStatusJudge(llm_client)
     elif ablation == "retrieve_then_verify":
         usability_judge = AllRetrievedUsableJudge()
@@ -215,9 +271,16 @@ def create_ablation_pipeline(
             if llm_client
             else ConstrainedAnswerGenerator()
         )
-        answer_verifier = LLMAnswerVerifier(llm_client) if llm_client else AnswerVerifier()
+        if ablation in {"direct_5", "attr_raw", "attr_norm"}:
+            answer_verifier = AnswerVerifier()
+        else:
+            answer_verifier = LLMAnswerVerifier(llm_client) if llm_client else AnswerVerifier()
 
-    return CADMRPipeline(
+    if initial_answer is not None:
+        answer_generator = CachedInitialAnswerGenerator(initial_answer, answer_generator)
+
+    pipeline_class = RawAttributePipeline if ablation == "attr_raw" else CADMRPipeline
+    return pipeline_class(
         raw_log=raw_log,
         ordinary_store=ordinary_store,
         constraint_store=constraint_store,
@@ -226,6 +289,226 @@ def create_ablation_pipeline(
         answer_generator=answer_generator,
         answer_verifier=answer_verifier,
     )
+
+
+class CachedInitialAnswerGenerator:
+    """Reuse a control arm's answer and delegate only an actual revision."""
+
+    def __init__(self, initial_answer: str, revision_generator: Any) -> None:
+        self.initial_answer = initial_answer
+        self.revision_generator = revision_generator
+
+    def generate(
+        self,
+        query_info: QueryInfo,
+        judgments: list[MemoryJudgment],
+        constraints: list[ActiveConstraint],
+        memories: list[OrdinaryMemory] | None = None,
+        revision_context: dict | None = None,
+    ) -> str:
+        if not revision_context:
+            return self.initial_answer
+        return self.revision_generator.generate(
+            query_info,
+            judgments,
+            constraints,
+            memories or [],
+            revision_context=revision_context,
+        )
+
+
+class RawAttributePipeline(CADMRPipeline):
+    """Experimental pipeline that preserves raw attributes for the Attr-Raw arm."""
+
+    def _reconcile_judgment_statuses(
+        self,
+        judgments: list[MemoryJudgment],
+    ) -> tuple[list[MemoryJudgment], int]:
+        return judgments, 0
+
+
+class CachedAttributeJudge:
+    """Derive statuses from one shared raw-attribute prediction cache."""
+
+    def __init__(
+        self,
+        cached_judgments: dict[str, dict[str, Any]],
+        *,
+        normalize_attributes: bool,
+    ) -> None:
+        self.cached_judgments = cached_judgments
+        self.normalize_attributes = normalize_attributes
+        self.fallback_judge = MemoryUsabilityJudge()
+        self.last_diagnostics: dict[str, Any] = {}
+
+    def judge(
+        self,
+        query_info: QueryInfo,
+        memories: list[OrdinaryMemory],
+        constraints: list[ActiveConstraint],
+    ) -> list[MemoryJudgment]:
+        fallback = {
+            item.memory_id: item
+            for item in self.fallback_judge.judge(query_info, memories, constraints)
+        }
+        constraint_ids = {item.constraint_id for item in constraints}
+        output: list[MemoryJudgment] = []
+        conflicts = 0
+        fallbacks = 0
+        for memory in memories:
+            base = fallback[memory.memory_id]
+            cached = self.cached_judgments.get(memory.memory_id, {})
+            raw_attributes = cached.get("attributes")
+            try:
+                attributes = MemoryUsabilityAttributes(**raw_attributes)
+            except (TypeError, ValueError):
+                attributes = base.attributes or MemoryUsabilityAttributes()
+                fallbacks += 1
+            conflicts += int(bool(validate_usability_attributes(attributes)))
+            if self.normalize_attributes:
+                attributes = normalize_usability_attributes(attributes)
+            status = derive_usage_status(attributes, normalize=False)
+            blocked_by = cached.get("blocked_by", base.blocked_by)
+            if not isinstance(blocked_by, list):
+                blocked_by = base.blocked_by
+            replaced_by = cached.get("replaced_by", base.replaced_by)
+            if not isinstance(replaced_by, list):
+                replaced_by = base.replaced_by
+            output.append(
+                MemoryJudgment(
+                    memory_id=memory.memory_id,
+                    usage_status=status,
+                    attributes=attributes,
+                    truth_status=str(cached.get("truth_status", base.truth_status)),
+                    actionability=str(cached.get("actionability", base.actionability)),
+                    blocked_by=[item for item in blocked_by if item in constraint_ids],
+                    replaced_by=[str(item) for item in replaced_by],
+                    allowed_use=str(cached.get("allowed_use", base.allowed_use)),
+                    forbidden_use=str(cached.get("forbidden_use", base.forbidden_use)),
+                    reason=str(cached.get("reason", base.reason)),
+                )
+            )
+        self.last_diagnostics = {
+            "judge_type": "shared_cached_attributes",
+            "shared_attribute_cache": True,
+            "logical_conflict_count": conflicts,
+            "attribute_fallback_count": fallbacks,
+            "derived_status_counts": dict(Counter(item.usage_status for item in output)),
+        }
+        return output
+
+
+class DirectFiveStateJudge:
+    """Compatibility ablation reproducing direct five-state LLM classification."""
+
+    ALLOWED_STATUSES = {"USABLE", "CONSTRAINED", "SUSPENDED", "STALE", "NOISE"}
+
+    def __init__(self, llm_client: Any | None = None) -> None:
+        self.llm_client = llm_client
+        self.fallback_judge = MemoryUsabilityJudge()
+        self.last_diagnostics: dict[str, Any] = {}
+
+    def judge(
+        self,
+        query_info: QueryInfo,
+        memories: list[OrdinaryMemory],
+        constraints: list[ActiveConstraint],
+    ) -> list[MemoryJudgment]:
+        fallback = {
+            item.memory_id: item
+            for item in self.fallback_judge.judge(query_info, memories, constraints)
+        }
+        reported: dict[str, dict[str, Any]] = {}
+        error = ""
+        if self.llm_client and memories:
+            try:
+                raw = self.llm_client.complete_json(
+                    self._build_prompt(query_info, memories, constraints)
+                )
+                items = raw.get("judgments", []) if isinstance(raw, dict) else []
+                if isinstance(items, list):
+                    reported = {
+                        str(item.get("memory_id")): item
+                        for item in items
+                        if isinstance(item, dict)
+                        and item.get("usage_status") in self.ALLOWED_STATUSES
+                    }
+            except Exception as exc:
+                error = f"{exc.__class__.__name__}: {exc}"
+
+        judgments: list[MemoryJudgment] = []
+        constraint_ids = {constraint.constraint_id for constraint in constraints}
+        for memory in memories:
+            base = fallback[memory.memory_id]
+            raw_item = reported.get(memory.memory_id, {})
+            status = raw_item.get("usage_status", base.usage_status)
+            blocked_by = raw_item.get("blocked_by", base.blocked_by)
+            if not isinstance(blocked_by, list):
+                blocked_by = base.blocked_by
+            blocked_by = [item for item in blocked_by if item in constraint_ids]
+            replaced_by = raw_item.get("replaced_by", base.replaced_by)
+            if not isinstance(replaced_by, list):
+                replaced_by = base.replaced_by
+            judgments.append(
+                base.model_copy(
+                    update={
+                        "usage_status": status,
+                        "attributes": None,
+                        "truth_status": str(raw_item.get("truth_status", base.truth_status)),
+                        "actionability": str(raw_item.get("actionability", base.actionability)),
+                        "blocked_by": blocked_by,
+                        "replaced_by": [str(item) for item in replaced_by],
+                        "allowed_use": str(raw_item.get("allowed_use", base.allowed_use)),
+                        "forbidden_use": str(raw_item.get("forbidden_use", base.forbidden_use)),
+                        "reason": str(raw_item.get("reason", base.reason)),
+                    }
+                )
+            )
+        self.last_diagnostics = {
+            "ablation": "direct_5",
+            "judge_type": "direct_five_state",
+            "judgments_from_llm": len(reported),
+            "fallback_judgments": len(memories) - len(reported),
+            "error": error,
+        }
+        return judgments
+
+    def _build_prompt(
+        self,
+        query_info: QueryInfo,
+        memories: list[OrdinaryMemory],
+        constraints: list[ActiveConstraint],
+    ) -> str:
+        payload = {
+            "query_info": query_info.model_dump(),
+            "candidate_memories": [memory.model_dump() for memory in memories],
+            "active_constraints": [constraint.model_dump() for constraint in constraints],
+        }
+        return f"""
+You are a direct five-state memory usability classifier.
+For every memory, choose exactly one status: USABLE, CONSTRAINED, SUSPENDED,
+STALE, or NOISE. Do not output factorized attributes.
+
+Return JSON only:
+{{
+  "judgments": [
+    {{
+      "memory_id": "...",
+      "usage_status": "USABLE | CONSTRAINED | SUSPENDED | STALE | NOISE",
+      "truth_status": "...",
+      "actionability": "...",
+      "blocked_by": ["constraint_id"],
+      "replaced_by": ["memory_id"],
+      "allowed_use": "...",
+      "forbidden_use": "...",
+      "reason": "..."
+    }}
+  ]
+}}
+
+Input:
+{json.dumps(payload, ensure_ascii=False, indent=2)}
+""".strip()
 
 
 class BinaryStatusJudge:

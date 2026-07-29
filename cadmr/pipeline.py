@@ -11,6 +11,7 @@ from cadmr.resolver import ReferentTopicResolver
 from cadmr.scope import canonicalize_scopes
 from cadmr.schemas import (
     ActiveConstraint,
+    MemoryJudgment,
     MemorySignal,
     OrdinaryMemory,
     PipelineResult,
@@ -19,6 +20,7 @@ from cadmr.schemas import (
 )
 from cadmr.stores import ActiveConstraintStore, OrdinaryMemoryStore, RawInteractionLog
 from cadmr.usability_judge import MemoryUsabilityJudge
+from cadmr.usability_state import derive_usage_status, normalize_usability_attributes
 from cadmr.verifier import AnswerVerifier
 from cadmr.write_gate import MemoryWriteGate
 
@@ -102,6 +104,13 @@ class CADMRPipeline:
                 retrieved_constraints,
             )
             judge_diagnostics = self._get_judge_diagnostics()
+            judgments, inconsistency_count = self._reconcile_judgment_statuses(judgments)
+            if inconsistency_count:
+                judge_diagnostics = dict(judge_diagnostics or {})
+                judge_diagnostics["attribute_status_inconsistency_count"] = (
+                    judge_diagnostics.get("attribute_status_inconsistency_count", 0)
+                    + inconsistency_count
+                )
             goal_plan = self.goal_reconstructor.reconstruct(
                 query_info,
                 retrieved_memories,
@@ -230,7 +239,17 @@ class CADMRPipeline:
     def _revision_trigger_types(self, verify_result: dict | None) -> list[str]:
         if not isinstance(verify_result, dict):
             return []
-        trigger_types = {"stale_memory_use", "constraint_violation"}
+        trigger_types = {
+            "stale_memory_use",
+            "constraint_violation",
+            "noise_use",
+            "missing_goal_component",
+            "unsupported_claim",
+            "generic_or_vague",
+            "composition_incomplete",
+            "missing_specific_memory_detail",
+            "other",
+        }
         violations = verify_result.get("violations", [])
         if not isinstance(violations, list):
             return []
@@ -282,7 +301,17 @@ class CADMRPipeline:
             return []
 
         patterns: list[str] = []
-        trigger_types = {"stale_memory_use", "constraint_violation"}
+        trigger_types = {
+            "stale_memory_use",
+            "constraint_violation",
+            "noise_use",
+            "missing_goal_component",
+            "unsupported_claim",
+            "generic_or_vague",
+            "composition_incomplete",
+            "missing_specific_memory_detail",
+            "other",
+        }
         for violation in violations:
             if not isinstance(violation, dict):
                 continue
@@ -439,7 +468,7 @@ class CADMRPipeline:
             "write_decisions": self._jsonable(write_decisions),
             "retrieved_memories": self._jsonable(retrieved_memories),
             "retrieved_constraints": self._jsonable(retrieved_constraints),
-            "judgments": self._jsonable(judgments),
+            "judgments": self._serialize_judgments(judgments),
             "status_summary": self._judgment_status_summary(judgments),
             "judge_diagnostics": self._jsonable(judge_diagnostics),
             "goal_plan": self._jsonable(goal_plan),
@@ -452,6 +481,37 @@ class CADMRPipeline:
         if diagnostics is None:
             return None
         return diagnostics
+
+    def _reconcile_judgment_statuses(
+        self,
+        judgments: list[MemoryJudgment],
+    ) -> tuple[list[MemoryJudgment], int]:
+        """Make local derivation authoritative before generation and verification."""
+
+        inconsistency_count = 0
+        for judgment in judgments:
+            if judgment.attributes is None:
+                continue
+            normalized = normalize_usability_attributes(judgment.attributes)
+            derived_status = derive_usage_status(normalized)
+            if judgment.usage_status != derived_status:
+                inconsistency_count += 1
+                judgment.usage_status = derived_status
+            judgment.attributes = normalized
+        return judgments, inconsistency_count
+
+    def _serialize_judgments(self, judgments: list[MemoryJudgment]) -> list[dict]:
+        serialized = []
+        for judgment in judgments:
+            payload = judgment.model_dump()
+            payload["reason_codes"] = (
+                list(judgment.attributes.reason_codes)
+                if judgment.attributes is not None
+                else []
+            )
+            payload["derived_usage_status"] = judgment.usage_status
+            serialized.append(payload)
+        return serialized
 
     def _jsonable(self, value):
         if hasattr(value, "model_dump"):

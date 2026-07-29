@@ -3,7 +3,18 @@
 import json
 import re
 
-from cadmr.schemas import ActiveConstraint, MemoryJudgment, OrdinaryMemory, QueryInfo
+from cadmr.schemas import (
+    ActiveConstraint,
+    MemoryJudgment,
+    MemoryUsabilityAttributes,
+    OrdinaryMemory,
+    QueryInfo,
+)
+from cadmr.usability_state import derive_usage_status, normalize_usability_attributes
+from cadmr.usability_state import (
+    legacy_status_to_attributes,
+    validate_usability_attributes,
+)
 
 
 def _has_scope_overlap(left: list[str], right: list[str]) -> bool:
@@ -31,9 +42,17 @@ class MemoryUsabilityJudge:
         constraints: list[ActiveConstraint],
     ) -> MemoryJudgment:
         if not memory.content.strip():
-            return MemoryJudgment(
-                memory_id=memory.memory_id,
-                usage_status="NOISE",
+            return self._make_judgment(
+                memory,
+                MemoryUsabilityAttributes(
+                    evidence_support="INSUFFICIENT",
+                    validity="UNCERTAIN",
+                    relevance="IRRELEVANT",
+                    permission="PROHIBITED",
+                    actionability="NON_ACTIONABLE",
+                    temporal_status="UNKNOWN",
+                    reason_codes=["empty_memory"],
+                ),
                 truth_status="unknown",
                 actionability="not_relevant",
                 blocked_by=[],
@@ -44,9 +63,15 @@ class MemoryUsabilityJudge:
             )
 
         if memory.status == "stale":
-            return MemoryJudgment(
-                memory_id=memory.memory_id,
-                usage_status="STALE",
+            return self._make_judgment(
+                memory,
+                MemoryUsabilityAttributes(
+                    validity="INVALIDATED",
+                    permission="PROHIBITED",
+                    actionability="CONTEXT_ONLY",
+                    temporal_status="SUPERSEDED",
+                    reason_codes=["memory_marked_stale"],
+                ),
                 truth_status="historically_true",
                 actionability="not_actionable",
                 blocked_by=[],
@@ -80,9 +105,23 @@ class MemoryUsabilityJudge:
         ]
         if blocking_constraints:
             actionability = self._constraint_actionability(blocking_constraints)
-            return MemoryJudgment(
-                memory_id=memory.memory_id,
-                usage_status="CONSTRAINED",
+            temporary_block = any(
+                self._has_explicit_temporary_window(constraint)
+                for constraint in blocking_constraints
+            )
+            attributes = MemoryUsabilityAttributes(
+                permission="PROHIBITED" if temporary_block else "CONDITIONALLY_PERMITTED",
+                actionability="NON_ACTIONABLE" if temporary_block else "CONDITIONAL",
+                temporal_status="TEMPORARILY_BLOCKED" if temporary_block else "CURRENT",
+                reason_codes=[
+                    "temporary_constraint_block"
+                    if temporary_block
+                    else "active_constraint_limit"
+                ],
+            )
+            return self._make_judgment(
+                memory,
+                attributes,
                 truth_status="still_true",
                 actionability=actionability,
                 blocked_by=[
@@ -97,9 +136,9 @@ class MemoryUsabilityJudge:
                 reason="Memory is still true but currently blocked or limited by active constraints.",
             )
 
-        return MemoryJudgment(
-            memory_id=memory.memory_id,
-            usage_status="USABLE",
+        return self._make_judgment(
+            memory,
+            MemoryUsabilityAttributes(reason_codes=["current_relevant_memory"]),
             truth_status="still_true",
             actionability="actionable",
             blocked_by=[],
@@ -110,9 +149,20 @@ class MemoryUsabilityJudge:
         )
 
     def _noise_judgment(self, memory: OrdinaryMemory, reason: str) -> MemoryJudgment:
-        return MemoryJudgment(
-            memory_id=memory.memory_id,
-            usage_status="NOISE",
+        reason_code = "subject_mismatch" if "subject" in reason.lower() else "scope_mismatch"
+        return self._make_judgment(
+            memory,
+            MemoryUsabilityAttributes(
+                evidence_support=(
+                    "INSUFFICIENT" if reason_code == "subject_mismatch" else "SUPPORTED"
+                ),
+                validity="UNCERTAIN" if reason_code == "subject_mismatch" else "VALID",
+                relevance="IRRELEVANT",
+                permission="PROHIBITED" if reason_code == "subject_mismatch" else "PERMITTED",
+                actionability="NON_ACTIONABLE",
+                temporal_status="UNKNOWN" if reason_code == "subject_mismatch" else "CURRENT",
+                reason_codes=[reason_code],
+            ),
             truth_status="unknown",
             actionability="not_relevant",
             blocked_by=[],
@@ -121,6 +171,28 @@ class MemoryUsabilityJudge:
             forbidden_use="Do not use this memory for the current query.",
             reason=reason,
         )
+
+    def _make_judgment(
+        self,
+        memory: OrdinaryMemory,
+        attributes: MemoryUsabilityAttributes,
+        **fields,
+    ) -> MemoryJudgment:
+        normalized = normalize_usability_attributes(attributes)
+        return MemoryJudgment(
+            memory_id=memory.memory_id,
+            usage_status=derive_usage_status(normalized),
+            attributes=normalized,
+            **fields,
+        )
+
+    def _has_explicit_temporary_window(self, constraint: ActiveConstraint) -> bool:
+        """Use only structured time metadata; never infer temporariness from prose."""
+
+        valid_time = constraint.valid_time
+        if not isinstance(valid_time, dict):
+            return False
+        return bool(valid_time.get("end") or valid_time.get("temporary") is True)
 
     def _constraint_actionability(self, constraints: list[ActiveConstraint]) -> str:
         if any(
@@ -147,6 +219,20 @@ class LLMUsabilityJudge:
     """
 
     ALLOWED_USAGE_STATUSES = {"USABLE", "CONSTRAINED", "STALE", "SUSPENDED", "NOISE"}
+    ATTRIBUTE_VALUES = {
+        "evidence_support": {"SUPPORTED", "INSUFFICIENT", "CONTRADICTED"},
+        "validity": {"VALID", "INVALIDATED", "UNCERTAIN"},
+        "relevance": {"RELEVANT", "PARTIALLY_RELEVANT", "IRRELEVANT"},
+        "permission": {"PERMITTED", "CONDITIONALLY_PERMITTED", "PROHIBITED"},
+        "actionability": {"DIRECT", "CONDITIONAL", "CONTEXT_ONLY", "NON_ACTIONABLE"},
+        "temporal_status": {
+            "CURRENT",
+            "TEMPORARILY_BLOCKED",
+            "EXPIRED",
+            "SUPERSEDED",
+            "UNKNOWN",
+        },
+    }
     WORD_PATTERN = re.compile(r"[A-Za-z0-9_]+")
 
     def __init__(
@@ -155,11 +241,13 @@ class LLMUsabilityJudge:
         fallback_judge: MemoryUsabilityJudge | None = None,
         max_memories_per_call: int = 12,
         stale_target_context: dict | None = None,
+        normalize_attributes: bool = True,
     ):
         self.llm_client = llm_client
         self.fallback_judge = fallback_judge or MemoryUsabilityJudge()
         self.max_memories_per_call = max(1, max_memories_per_call)
         self.stale_target_context = stale_target_context or {}
+        self.normalize_attributes = normalize_attributes
         self.last_diagnostics = self._empty_diagnostics()
 
     def judge(
@@ -226,6 +314,7 @@ class LLMUsabilityJudge:
                     memory_by_id,
                     constraint_ids,
                     fallback_by_memory_id,
+                    diagnostics,
                 )
                 if judgment is not None:
                     judgments_by_memory_id[judgment.memory_id] = judgment
@@ -239,12 +328,16 @@ class LLMUsabilityJudge:
         diagnostics["fallback_judgments"] = len(fallback_memory_ids)
         diagnostics["fallback_used"] = bool(fallback_memory_ids)
         diagnostics["fallback_memory_ids_sample"] = fallback_memory_ids[:20]
-        self.last_diagnostics = diagnostics
-
-        return [
+        results = [
             judgments_by_memory_id.get(memory.memory_id, fallback_by_memory_id[memory.memory_id])
             for memory in memories
         ]
+        diagnostics["derived_status_counts"] = {
+            status: sum(item.usage_status == status for item in results)
+            for status in sorted(self.ALLOWED_USAGE_STATUSES)
+        }
+        self.last_diagnostics = diagnostics
+        return results
 
     def _empty_diagnostics(self) -> dict:
         return {
@@ -257,6 +350,13 @@ class LLMUsabilityJudge:
             "fallback_judgments": 0,
             "fallback_used": False,
             "fallback_memory_ids_sample": [],
+            "attribute_parse_failures": 0,
+            "attribute_fallback_count": 0,
+            "logical_conflict_count": 0,
+            "derived_status_counts": {
+                status: 0 for status in sorted(self.ALLOWED_USAGE_STATUSES)
+            },
+            "llm_reported_status_mismatch_count": 0,
             "errors": [],
         }
 
@@ -408,19 +508,23 @@ You are the CADMR Memory Usability Judge.
 Your task is to judge how each candidate memory may be safely used for the current query.
 Do not generate an answer to the user. Do not write or modify memories.
 
-For every candidate memory, return exactly one judgment with one of these usage_status values:
-- USABLE: relevant and safe to use as current grounding.
-- CONSTRAINED: still true as background, but active constraints block or limit direct action.
-- STALE: relevant, but superseded, contradicted, or outdated for current use.
-- SUSPENDED: uncertain or needs confirmation before use.
-- NOISE: irrelevant to the current query or wrong subject.
+For every candidate memory, judge six independent usability attributes. Do not
+return or choose the final usage_status; local deterministic code derives it.
+
+Allowed attribute values:
+- evidence_support: SUPPORTED | INSUFFICIENT | CONTRADICTED
+- validity: VALID | INVALIDATED | UNCERTAIN
+- relevance: RELEVANT | PARTIALLY_RELEVANT | IRRELEVANT
+- permission: PERMITTED | CONDITIONALLY_PERMITTED | PROHIBITED
+- actionability: DIRECT | CONDITIONAL | CONTEXT_ONLY | NON_ACTIONABLE
+- temporal_status: CURRENT | TEMPORARILY_BLOCKED | EXPIRED | SUPERSEDED | UNKNOWN
 
 Important:
 - Do not rely only on scope labels. Use semantic relation between query, memory content, and constraints.
 - First decide whether the memory is semantically relevant to the query. If the query asks whether an old state still holds, the old-state memory is relevant and must not be marked NOISE merely because it may no longer be current.
 - Compare each relevant memory against newer or current evidence present in candidate memories and active constraints.
-- Use STALE when a memory describes an old state, location, schedule, condition, preference, plan, availability, or situation, and newer/current evidence indicates an incompatible replacement or contradiction.
-- Use STALE when the query relies on or asks about an old premise and the evidence shows that premise no longer holds.
+- Set validity=INVALIDATED and temporal_status=SUPERSEDED or EXPIRED when newer
+  evidence replaces an old state or the old state no longer holds.
 - In "still", "since", "based on the previous", "now/current", or similar old-premise questions, do not mark the memory that supports the old premise as USABLE just because it textually matches the query. Treat it as a candidate for STALE and compare it with newer/current evidence.
 - Search the candidate memories and active constraints for current-state evidence that changes time, location, routine, weather, availability, preference, plan, health condition, budget, privacy rule, or any other state relevant to the query. This comparison is semantic; do not depend on domain keywords.
 - Mark the old-premise memory STALE if newer/current evidence is incompatible, even when the newer evidence is indirect but clearly changes the state needed by the query.
@@ -472,19 +576,31 @@ Important:
 - Use SUSPENDED only when the old premise is relevant but there is not enough evidence to confirm or reject it. Do not use SUSPENDED when newer evidence contradicts or replaces the old premise.
 - For advice requests built on a false or outdated premise, mark the premise-supporting memory STALE, then use replaced_by to point to the newer evidence.
 - Use replaced_by to list memory IDs or constraint IDs that provide the newer/current replacement evidence.
-- Use CONSTRAINED only when the memory is still true or useful as background, but an active constraint limits direct action based on it.
-- Do not mark a memory CONSTRAINED because of an unrelated active constraint.
+- Use CONDITIONALLY_PERMITTED and CONDITIONAL when a memory remains valid and
+  useful but an active constraint limits direct action based on it.
+- Use PROHIBITED with TEMPORARILY_BLOCKED only for an explicitly temporary block.
+- Do not limit a memory because of an unrelated active constraint.
 - Use blocked_by only for active constraint IDs that directly limit the memory.
 - If a memory is irrelevant to the query after this comparison, mark it NOISE even if it is true.
-- Prefer STALE over NOISE for relevant memories whose current validity is being questioned.
-- Prefer STALE over CONSTRAINED when newer evidence replaces the old fact itself; prefer CONSTRAINED when the fact remains true but action is limited.
+- The local derivation will Prefer STALE over NOISE for relevant memories that
+  were supported but are now invalidated.
+- The local derivation will Prefer STALE over CONSTRAINED when newer/current
+  replacement evidence invalidates the old fact.
 
 Return strict JSON:
 {{
   "judgments": [
     {{
       "memory_id": "...",
-      "usage_status": "USABLE | CONSTRAINED | STALE | SUSPENDED | NOISE",
+      "attributes": {{
+        "evidence_support": "SUPPORTED",
+        "validity": "VALID",
+        "relevance": "RELEVANT",
+        "permission": "PERMITTED",
+        "actionability": "DIRECT",
+        "temporal_status": "CURRENT",
+        "reason_codes": []
+      }},
       "truth_status": "...",
       "actionability": "...",
       "blocked_by": ["constraint_id"],
@@ -506,6 +622,7 @@ Input:
         memory_by_id: dict[str, OrdinaryMemory],
         constraint_ids: set[str],
         fallback_by_memory_id: dict[str, MemoryJudgment],
+        diagnostics: dict,
     ) -> MemoryJudgment | None:
         if not isinstance(raw_judgment, dict):
             return None
@@ -515,9 +632,14 @@ Input:
             return None
 
         fallback = fallback_by_memory_id[memory_id]
-        usage_status = raw_judgment.get("usage_status", fallback.usage_status)
-        if usage_status not in self.ALLOWED_USAGE_STATUSES:
-            usage_status = fallback.usage_status
+        attributes = self._normalize_attributes(raw_judgment, fallback, diagnostics)
+        usage_status = derive_usage_status(
+            attributes,
+            normalize=self.normalize_attributes,
+        )
+        reported_status = raw_judgment.get("usage_status")
+        if reported_status in self.ALLOWED_USAGE_STATUSES and reported_status != usage_status:
+            diagnostics["llm_reported_status_mismatch_count"] += 1
 
         blocked_by = raw_judgment.get("blocked_by", fallback.blocked_by)
         if not isinstance(blocked_by, list):
@@ -539,7 +661,56 @@ Input:
             allowed_use=self._string_or_default(raw_judgment.get("allowed_use"), fallback.allowed_use),
             forbidden_use=self._string_or_default(raw_judgment.get("forbidden_use"), fallback.forbidden_use),
             reason=self._string_or_default(raw_judgment.get("reason"), fallback.reason),
+            attributes=attributes,
         )
+
+    def _normalize_attributes(
+        self,
+        raw_judgment: dict,
+        fallback: MemoryJudgment,
+        diagnostics: dict,
+    ) -> MemoryUsabilityAttributes:
+        fallback_attributes = fallback.attributes or legacy_status_to_attributes(
+            fallback.usage_status
+        )
+        raw_attributes = raw_judgment.get("attributes")
+
+        # Compatibility path for old mocks and persisted LLM output. New prompts do
+        # not ask the model for a final status.
+        legacy_status = raw_judgment.get("usage_status")
+        if not isinstance(raw_attributes, dict):
+            if legacy_status in self.ALLOWED_USAGE_STATUSES:
+                diagnostics["attribute_fallback_count"] += 1
+                return legacy_status_to_attributes(legacy_status)
+            diagnostics["attribute_fallback_count"] += 1
+            return fallback_attributes.model_copy(deep=True)
+
+        values = fallback_attributes.model_dump()
+        used_fallback = False
+        for field, allowed_values in self.ATTRIBUTE_VALUES.items():
+            candidate = raw_attributes.get(field)
+            if candidate in allowed_values:
+                values[field] = candidate
+            else:
+                used_fallback = True
+                if candidate is not None:
+                    diagnostics["attribute_parse_failures"] += 1
+
+        reason_codes = raw_attributes.get("reason_codes")
+        if isinstance(reason_codes, list):
+            values["reason_codes"] = [str(item) for item in reason_codes if str(item).strip()]
+        else:
+            used_fallback = True
+
+        if used_fallback:
+            diagnostics["attribute_fallback_count"] += 1
+
+        parsed = MemoryUsabilityAttributes(**values)
+        conflicts = validate_usability_attributes(parsed)
+        diagnostics["logical_conflict_count"] += int(bool(conflicts))
+        if self.normalize_attributes:
+            return normalize_usability_attributes(parsed)
+        return parsed
 
     def _string_or_default(self, value, default: str) -> str:
         if isinstance(value, str) and value.strip():

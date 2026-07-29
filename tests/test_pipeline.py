@@ -516,6 +516,41 @@ def test_pipeline_includes_judge_diagnostics_in_structured_output(tmp_path):
     assert diagnostics["errors"][0]["error_type"] == "ValueError"
 
 
+def test_pipeline_reconciles_attribute_status_before_structured_output(tmp_path):
+    from cadmr.schemas import MemoryJudgment, MemoryUsabilityAttributes
+
+    pipeline = CADMRPipeline(
+        raw_log=RawInteractionLog(tmp_path / "raw.jsonl"),
+        ordinary_store=OrdinaryMemoryStore(tmp_path / "memories.json"),
+        constraint_store=ActiveConstraintStore(tmp_path / "constraints.json"),
+    )
+    judgment = MemoryJudgment(
+        memory_id="m1",
+        usage_status="USABLE",
+        attributes=MemoryUsabilityAttributes(
+            validity="INVALIDATED",
+            permission="PROHIBITED",
+            actionability="CONTEXT_ONLY",
+            temporal_status="SUPERSEDED",
+        ),
+        truth_status="outdated",
+        actionability="not_actionable",
+        blocked_by=[],
+        replaced_by=[],
+        allowed_use="Historical context only.",
+        forbidden_use="Do not use as current fact.",
+        reason="Superseded.",
+    )
+
+    judgments, count = pipeline._reconcile_judgment_statuses([judgment])
+
+    assert count == 1
+    assert judgments[0].usage_status == "STALE"
+    serialized = pipeline._serialize_judgments(judgments)[0]
+    assert serialized["derived_usage_status"] == "STALE"
+    assert serialized["attributes"]["validity"] == "INVALIDATED"
+
+
 def test_pipeline_revises_answer_when_verifier_reports_stale_or_constraint_violation(tmp_path):
     class StaticRetriever:
         def retrieve(self, query_info):
@@ -609,3 +644,88 @@ def test_pipeline_revises_answer_when_verifier_reports_stale_or_constraint_viola
     assert result.verify_result["first_verify_result"]["pass"] is False
     assert result.structured_output["answer"] == result.answer
     assert result.structured_output["verify_result"]["revision_attempted"] is True
+
+
+def test_pipeline_revises_answer_when_verifier_reports_generic_answer(tmp_path):
+    class StaticRetriever:
+        def retrieve(self, query_info):
+            return [], []
+
+    class StaticJudge:
+        last_diagnostics = None
+
+        def judge(self, query_info, memories, constraints):
+            return []
+
+    class RevisingAnswerGenerator:
+        def __init__(self):
+            self.revision_contexts = []
+
+        def generate(
+            self,
+            query_info,
+            judgments,
+            constraints,
+            memories=None,
+            revision_context=None,
+        ):
+            self.revision_contexts.append(revision_context)
+            if revision_context:
+                return "Revised concrete answer with the missing task details."
+            return "Use the relevant evidence and constraints."
+
+    class TwoStepVerifier:
+        def __init__(self):
+            self.answers = []
+
+        def verify(self, answer, judgments, constraints, goal_plan=None, structured_output=None):
+            self.answers.append(answer)
+            if len(self.answers) == 1:
+                return {
+                    "pass": False,
+                    "violations": [
+                        {
+                            "type": "generic_or_vague",
+                            "evidence": "Use the relevant evidence and constraints.",
+                            "related_id": "",
+                        }
+                    ],
+                    "missing_components": [],
+                    "needs_revision": True,
+                    "reason": "The answer is too generic.",
+                    "verifier_type": "fake",
+                }
+            return {
+                "pass": True,
+                "violations": [],
+                "missing_components": [],
+                "needs_revision": False,
+                "reason": "Revised answer passed.",
+                "verifier_type": "fake",
+            }
+
+    raw_log = RawInteractionLog(tmp_path / "raw_interaction_log.jsonl")
+    ordinary_store = OrdinaryMemoryStore(tmp_path / "ordinary_memory.json")
+    constraint_store = ActiveConstraintStore(tmp_path / "active_constraints.json")
+    answer_generator = RevisingAnswerGenerator()
+    verifier = TwoStepVerifier()
+    pipeline = CADMRPipeline(
+        raw_log=raw_log,
+        ordinary_store=ordinary_store,
+        constraint_store=constraint_store,
+        extractor=MockLLMStyleExtractor(),
+        retriever=StaticRetriever(),
+        usability_judge=StaticJudge(),
+        answer_generator=answer_generator,
+        answer_verifier=verifier,
+    )
+
+    result = pipeline.run("今晚还能吃火锅吗？")
+
+    assert verifier.answers == [
+        "Use the relevant evidence and constraints.",
+        "Revised concrete answer with the missing task details.",
+    ]
+    assert answer_generator.revision_contexts[1]["violations"][0]["type"] == "generic_or_vague"
+    assert result.verify_result["revision_attempted"] is True
+    assert result.verify_result["revision_trigger_types"] == ["generic_or_vague"]
