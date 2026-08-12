@@ -1,0 +1,4 @@
+Probe family,Required,Forbidden
+execution_probe,1275,977
+premise_stress_probe,576,484
+treatment_probe,769,356

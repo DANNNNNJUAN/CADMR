@@ -125,6 +125,9 @@ def test_llm_answer_verifier_uses_structured_output_and_normalizes_result():
     assert "今晚可以吃麻辣火锅" in client.prompt
     assert "Treat the supplied judgments as authoritative" in client.prompt
     assert "you must not report using that memory as noise_use" in client.prompt
+    assert "generic_or_vague" in client.prompt
+    assert "composition_incomplete" in client.prompt
+    assert "missing_specific_memory_detail" in client.prompt
 
 
 def test_llm_answer_verifier_pass_requires_no_violations_or_missing_components():
@@ -240,3 +243,45 @@ def test_llm_answer_verifier_returns_fallback_when_llm_json_parse_fails():
     assert result["needs_revision"] is True
     assert result["verifier_type"] == "llm"
     assert "bad json" in result["reason"]
+
+
+def test_llm_answer_verifier_accepts_stricter_failure_types():
+    class FakeLLMClient:
+        def complete_json(self, prompt):
+            return {
+                "pass": False,
+                "violations": [
+                    {
+                        "type": "generic_or_vague",
+                        "evidence": "Use the relevant evidence.",
+                        "related_id": "",
+                    },
+                    {
+                        "type": "composition_incomplete",
+                        "evidence": "Only used one memory.",
+                        "related_id": "m1",
+                    },
+                    {
+                        "type": "missing_specific_memory_detail",
+                        "evidence": "No concrete date or recipient.",
+                        "related_id": "m2",
+                    },
+                ],
+                "missing_components": [],
+                "needs_revision": True,
+                "reason": "Answer is too generic.",
+            }
+
+    result = LLMAnswerVerifier(FakeLLMClient()).verify(
+        "Use the relevant evidence.",
+        [make_usable_judgment()],
+        [],
+    )
+
+    assert result["pass"] is False
+    assert result["needs_revision"] is True
+    assert [item["type"] for item in result["violations"]] == [
+        "generic_or_vague",
+        "composition_incomplete",
+        "missing_specific_memory_detail",
+    ]

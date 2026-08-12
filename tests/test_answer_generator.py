@@ -1,5 +1,11 @@
 from cadmr.answer_generator import ConstrainedAnswerGenerator, LLMConstrainedAnswerGenerator
-from cadmr.schemas import ActiveConstraint, MemoryJudgment, OrdinaryMemory, QueryInfo
+from cadmr.schemas import (
+    ActiveConstraint,
+    MemoryJudgment,
+    MemoryUsabilityAttributes,
+    OrdinaryMemory,
+    QueryInfo,
+)
 
 
 def make_query_info(
@@ -155,6 +161,35 @@ def test_no_judgments_answer():
 
     assert "not have enough relevant stored evidence" in answer
     assert "Answer:" in answer
+
+
+def test_answer_payload_includes_factorized_attributes_without_exposing_noise_content():
+    class CapturingClient:
+        def __init__(self):
+            self.prompt = ""
+
+        def complete_json(self, prompt):
+            self.prompt = prompt
+            return {"answer": "Answer."}
+
+    client = CapturingClient()
+    judgment = make_judgment("SUSPENDED")
+    judgment.attributes = MemoryUsabilityAttributes(
+        permission="PROHIBITED",
+        actionability="NON_ACTIONABLE",
+        temporal_status="TEMPORARILY_BLOCKED",
+        reason_codes=["temporary_constraint_block"],
+    )
+    memory = make_memory(content="Private suspended detail that must stay hidden.")
+
+    LLMConstrainedAnswerGenerator(client).generate(
+        make_query_info(), [judgment], [], [memory]
+    )
+
+    assert '"attributes"' in client.prompt
+    assert '"derived_usage_status": "SUSPENDED"' in client.prompt
+    assert "temporary_constraint_block" in client.prompt
+    assert "Private suspended detail" not in client.prompt
 
 
 def test_noise_only_answer():
@@ -332,7 +367,7 @@ def test_llm_answer_generator_hides_noise_and_suspended_memory_content_from_prom
     assert "current home city is uncertain" not in client.prompt
     assert '"NOISE": 1' in client.prompt
     assert '"SUSPENDED": 1' in client.prompt
-    assert "Memory content from CONSTRAINED, STALE, SUSPENDED, and" in client.prompt
+    assert "Memory content from STALE, SUSPENDED, and NOISE" in client.prompt
 
 
 def test_llm_answer_generator_hides_constrained_and_stale_memory_content_from_prompt():
@@ -367,9 +402,12 @@ def test_llm_answer_generator_hides_constrained_and_stale_memory_content_from_pr
     )
 
     assert "The user currently wants a quiet evening" in client.prompt
-    assert "spicy curry" not in client.prompt
+    assert "spicy curry" in client.prompt
     assert "Seattle event venues" not in client.prompt
     assert "The user should avoid long cooking tonight." in client.prompt
+    assert "answer_limited_memories" in client.prompt
+    assert "Use answer_limited_memories only as constrained evidence" in client.prompt
+    assert "Generic answers such as" in client.prompt
     assert '"CONSTRAINED": 1' in client.prompt
     assert '"STALE": 1' in client.prompt
     assert "answer_control_judgments" in client.prompt
@@ -402,6 +440,8 @@ def test_llm_answer_generator_only_exposes_blocking_constraints():
 
     assert "The user cannot eat spicy food." in client.prompt
     assert "service their bike" not in client.prompt
+    assert "The user likes spicy hotpot." in client.prompt
+    assert "Use answer_limited_memories as background or adapted context" in client.prompt
 
 
 def test_llm_answer_generator_falls_back_when_client_fails():
@@ -466,6 +506,7 @@ def test_llm_answer_generator_includes_revision_context_for_verifier_feedback():
     assert "forbidden_rewrite_patterns" in client.prompt
     assert "home office productivity" in client.prompt
     assert "stale_memory_use" in client.prompt
-    assert "unsupported_claim" not in client.prompt
+    assert "unsupported_claim" in client.prompt
     assert "Rewrite the answer to remove stale-memory use" in client.prompt
+    assert "missing concrete details" in client.prompt
     assert "Do not mention or paraphrase the forbidden patterns" in client.prompt

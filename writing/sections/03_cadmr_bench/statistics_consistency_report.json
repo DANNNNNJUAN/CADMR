@@ -1,0 +1,61 @@
+{
+  "task_id": "BENCH-WRITE-T01R",
+  "status": "PASS",
+  "mismatch_count": 0,
+  "section_word_count_excluding_tables": 2812,
+  "release_id": "cadmr_bench_v27_core_144_release_v3",
+  "metric_protocol": "CADMR-AE-v1.1",
+  "checks": {
+    "total_cases": 144,
+    "category_count": 6,
+    "cases_per_category": 24,
+    "representatives": 120,
+    "counterpart_additions": 24,
+    "unpaired_representatives": 96,
+    "paired_records": 48,
+    "counterpart_pairs": 24,
+    "memory_annotations": 351,
+    "single_state_cases": 11,
+    "mixed_state_cases": 133,
+    "policy_counts": {
+      "EXECUTE": 173,
+      "EXECUTE_LIMITED": 57,
+      "WITHHOLD": 19,
+      "BACKGROUND_ONLY": 32,
+      "IGNORE": 70
+    },
+    "suspended_annotations": 19,
+    "suspended_cases": 17,
+    "suspended_minimum": 18,
+    "counterpart_one_delta_pairs": 15,
+    "counterpart_two_delta_pairs": 9,
+    "human_review": {
+      "confirmed_cases": 144,
+      "confirmed_as_proposed": 130,
+      "directly_corrected": 14,
+      "rejected": 0
+    },
+    "split_sizes": {
+      "dev": 48,
+      "validation": 48,
+      "hidden_test": 48
+    },
+    "cases_per_category_per_split": 8,
+    "counterpart_pairs_per_split": 8,
+    "required_criteria": 2620,
+    "forbidden_criteria": 1817,
+    "required_action_references": 1275,
+    "prohibited_action_references": 977,
+    "required_requests": 70,
+    "evidence_requirements": 864,
+    "reactivation_conditions": 37
+  },
+  "source_paths": [
+    "CADMR-Bench/releases/cadmr_bench_v27_core_144_release_v3/release_statistics.json",
+    "CADMR-Bench/releases/cadmr_bench_v27_core_144_release_v3/release_manifest.yaml",
+    "CADMR-Bench/releases/cadmr_bench_v27_core_144_release_v3/release_split_assignments.csv",
+    "CADMR-Bench/releases/cadmr_bench_v27_core_144_release_v3/release_audit/",
+    "writing/sections/03_cadmr_bench/tables/"
+  ],
+  "checksum_validation": "PASS"
+}

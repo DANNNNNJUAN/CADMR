@@ -1,0 +1,27 @@
+schema_version: 1.0.0
+task_id: REAL-HUMAN-SECTION03-STALE-ALIGNED-WORKING-DRAFT-ADOPTION
+task_status: COMPLETE
+human_approval: APPROVED
+section03_source_sha256: e701f14bd6bf2b3b4f80f0f523694b9d9199bfe552a25bf6c9723da5aa850407
+merged_draft_sha256: e701f14bd6bf2b3b4f80f0f523694b9d9199bfe552a25bf6c9723da5aa850407
+final_sha256: e701f14bd6bf2b3b4f80f0f523694b9d9199bfe552a25bf6c9723da5aa850407
+section03_promoted_byte_identically: true
+appendix_e_source_sha256: 463f4b6628859659f96811eb421f528de6b3e7fbe78c801171106c72d8b21216
+appendix_e_adopted_sha256: b43105f78a540308ffc80ff15eb0eb4a6d697ffdc1ca3d4687729101748b7b6a
+appendix_e_status_old: "Status: PROPOSED \u2014 PENDING HUMAN REVIEW"
+appendix_e_status_final: "Status: WORKING-DRAFT APPROVED \u2014 FINAL APPROVAL PENDING"
+appendix_e_only_status_line_changed: true
+scientific_wording_changed: false
+data_or_citations_modified: false
+section_status: WORKING_DRAFT_APPROVED
+writing_status: WORKING_DRAFT_APPROVED
+citation_status: CITATION_COMPLETE
+evidence_status: EVIDENCE_COMPLETE
+working_draft_approval: APPROVED
+final_approval: PENDING
+preview_export_ready: false
+overleaf_ready: false
+section04_modified: false
+long_480_generated: false
+experiments_run: false
+next_recommended_task: PAPER-APPENDIX-B-LONG30-CONSTRUCTION-DETAILS

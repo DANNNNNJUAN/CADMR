@@ -1,0 +1,36 @@
+{
+  "actionability_usage_state_circularity": false,
+  "changed_core_facts": 0,
+  "citation_keys": [
+    "locomo",
+    "longmemeval",
+    "mem2actbench",
+    "stale"
+  ],
+  "false_multi_reviewer_or_agreement_claim": false,
+  "false_single_label_delta_claim": false,
+  "figures": 1,
+  "human_decisions_written": 0,
+  "prohibited_term_hits": {
+    "BLOCKED": 0,
+    "CHECKSUM": 0,
+    "INCOMPLETE": 0,
+    "LOCKED": 0,
+    "PENDING": 0,
+    "PILOT": 0,
+    "PLACEHOLDER": 0,
+    "READY": 0,
+    "SHA-256": 0,
+    "TODO": 0,
+    "UNFINISHED": 0,
+    "WORKFLOW": 0
+  },
+  "stale_specific_terminology_imported": false,
+  "status": "PASS",
+  "subsections": 5,
+  "tables": 2,
+  "unapproved_citation_keys": [],
+  "unsupported_long_statistics": 0,
+  "verified_claims": 17,
+  "word_count": 1786
+}

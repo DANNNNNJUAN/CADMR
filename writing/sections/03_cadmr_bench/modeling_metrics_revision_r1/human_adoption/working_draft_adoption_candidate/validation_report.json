@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "validation_status": "PASS",
+  "candidate_status": "READY_FOR_WORKING_DRAFT_ADOPTION",
+  "source_human_review": {
+    "task_id": "REAL-HUMAN-SECTION03-MODELING-METRICS-APPENDIX-REVIEW",
+    "outcome": "PASS",
+    "completed_decisions": 8,
+    "expected_decisions": 8,
+    "pending_decisions": 0
+  },
+  "checks": {
+    "section03_matches_reviewed_source_byte_for_byte": true,
+    "appendix_changes_match_bounded_registry": true,
+    "bounded_correction_count": 3,
+    "obsolete_pending_review_markers_remaining": 0,
+    "unresolved_public_example_decisions_remaining": 0,
+    "public_demonstration_authority_materialized": true,
+    "undisclosed_held_out_use_prohibited": true,
+    "source_review_package_modified": false,
+    "scientific_semantics_changed": false,
+    "section03_5_deferred_until_long480": true
+  },
+  "authority_hashes": {
+    "reviewed_section03_sha256": "6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de",
+    "reviewed_appendix_b_e_sha256": "b3d997cc7491b3a81a47410fc2b1adae73bc8d98c225b512ad697d7f511b8c3e",
+    "completed_human_queue_sha256": "6f6846fbffee0d3e8b321b588c533d089a14c116086318f6fc2f1586bbec6b4e",
+    "public_example_decision_sha256": "ccb17ac846efa422bbc8b2971511edfefa53265d487d541edcfd221843595247"
+  },
+  "candidate_hashes": {
+    "section03_sha256": "6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de",
+    "appendix_b_e_sha256": "9bf73eaed1f5398bc86f3f742f23a54d266b1e1f5f372bf78ad2541ea8207217"
+  },
+  "gates_not_advanced": {
+    "working_draft_adopted": false,
+    "final_approval": false,
+    "overleaf_ready": false,
+    "long480_generated": false,
+    "experiments_run": false
+  }
+}

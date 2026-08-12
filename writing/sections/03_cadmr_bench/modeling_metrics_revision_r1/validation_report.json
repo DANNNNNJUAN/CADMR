@@ -1,0 +1,22 @@
+{
+  "task_id": "PAPER-SECTION03-MODELING-METRICS-APPENDIX-REVISION-R1",
+  "status": "PASS",
+  "checks": {
+    "section03_subsections_3_1_through_3_4": "PASS",
+    "section03_3_5_absent": "PASS",
+    "section03_2_word_count_before": 494,
+    "section03_2_word_count_after": 253,
+    "section03_2_reduction_percent": 48.8,
+    "canonical_metric_names_present": "PASS",
+    "citation_request_footer_present": "PASS",
+    "gallery_worked_example_matches_locked_record": "PASS",
+    "counterpart_delta_matches_locked_pair": "PASS",
+    "long480_statistics_not_claimed": "PASS",
+    "authoritative_working_drafts_modified": false,
+    "experiments_run": false,
+    "evaluator_modified": false
+  },
+  "pending_human_decisions": 8,
+  "todo_human_decision": 1,
+  "todo_evidence": 5
+}

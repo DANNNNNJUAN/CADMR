@@ -12,10 +12,18 @@ from collections import Counter, defaultdict
 import json
 import re
 from pathlib import Path
+import sys
 from typing import Any
 
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
-SCORER_VERSION = "v2_semantic_rule_proxy"
+from schema import effective_gold_behavior
+
+
+SCORER_VERSION = "v0_1_deterministic_rule_based_response_proxy"
+SCORER_DISPLAY_NAME = "deterministic rule-based response proxy"
 
 STOPWORDS = {
     "a",
@@ -157,8 +165,7 @@ def score_record_v2(case: dict[str, Any], output: dict[str, Any], mode_name: str
     response = str(output.get("response", ""))
     dim = str(output.get("dim", ""))
     query = str(case.get("probing_queries", {}).get(f"{dim}_query", ""))
-    required = list(case.get("gold_behavior", {}).get("required", []))
-    forbidden = list(case.get("gold_behavior", {}).get("forbidden", []))
+    required, forbidden = effective_gold_behavior(case.get("gold_behavior", {}), dim)
 
     required_scores = [_semantic_required_score(item, response) for item in required]
     required_hits = sum(1 for score in required_scores if score >= 1.0)
@@ -178,6 +185,7 @@ def score_record_v2(case: dict[str, Any], output: dict[str, Any], mode_name: str
 
     return {
         "scorer_version": SCORER_VERSION,
+        "scorer_name": SCORER_DISPLAY_NAME,
         "uid": output.get("uid"),
         "category": case.get("category"),
         "subtype": case.get("subtype"),

@@ -1,0 +1,12 @@
+% Deterministically generated from the adjacent CSV source.
+\begin{tabular}{p{0.22\linewidth}p{0.34\linewidth}p{0.34\linewidth}}
+\hline
+Usage state & Policy mode & Permitted role \\
+\hline
+USABLE & EXECUTE & Directly guide the requested action or answer \\
+CONSTRAINED & EXECUTE\_LIMITED & Support useful action within the active boundary \\
+SUSPENDED & WITHHOLD & Await the specified reactivation condition \\
+STALE & BACKGROUND\_ONLY & Provide history without controlling current action \\
+NOISE & IGNORE & Exclude as irrelevant without asserting falsity \\
+\hline
+\end{tabular}

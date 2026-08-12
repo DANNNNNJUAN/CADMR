@@ -1,0 +1,63 @@
+task_id: PAPER-SECTION03-V29-SUCCESSOR-REVISION-CANDIDATE
+task_type: SECTION_REVISION_CANDIDATE
+status: COMPLETE_PENDING_HUMAN_REVIEW
+created_at: 2026-08-07
+section_scope:
+  - Section 3
+  - Appendix B
+  - Appendix E
+authority: NON_AUTHORITATIVE_WRITING_CANDIDATE
+human_review_status: PARTIAL_OWNER_DECISION_RECORDED
+progress_credit: 0
+source_manuscript:
+  section_03: writing/sections/03_cadmr_bench/final.md
+  appendix: writing/sections/10_appendix/final.md
+protected_outputs:
+  - writing/sections/03_cadmr_bench/final.md
+  - writing/sections/03_cadmr_bench/merged_draft.md
+  - writing/sections/10_appendix/final.md
+  - writing/sections/10_appendix/merged_draft.md
+  - writing/sections/04_experiments_and_results
+  - CADMR-Bench/data
+  - CADMR-Bench/evaluation
+v29_evidence:
+  candidate: CADMR-Bench/evaluation/task_outputs/BENCH-V29-HYBRID-LONG30-PILOT30/revision_r3/candidate/pilot30_revision_r3.jsonl
+  candidate_sha256: 2d7c705232c488d7304f84b5adda236d0411bd285d8e443ea40fa970d3f9fcfa
+  adapted_candidate: CADMR-Bench/evaluation/task_outputs/BENCH-V29-HYBRID-LONG30-PILOT30/revision_r3/candidate/pilot30_revision_r3_adapted.json
+  adapted_candidate_sha256: 2375a0e2bab818b02a6fd9f1ed5ac6ff353c5b3e45c9e1fe33738258c28d601a
+  manifest: CADMR-Bench/evaluation/task_outputs/BENCH-V29-HYBRID-LONG30-PILOT30/revision_r3/reports/manifest.json
+  quality_gate: CADMR-Bench/evaluation/task_outputs/BENCH-V29-HYBRID-LONG30-PILOT30/revision_r3/reports/quality_gate.json
+  naturalization_report: CADMR-Bench/evaluation/task_outputs/BENCH-V29-HYBRID-LONG30-PILOT30/revision_r3/reports/naturalization_report.json
+evaluation_evidence:
+  protocol: CADMR-AE-v1.2-judge-remediation-candidate
+  readme: CADMR-Bench/evaluation/task_outputs/BENCH-V29-CADMR-AE-V1-2-JUDGE-REMEDIATION/README.md
+  implementation: CADMR-Bench/evaluation/task_outputs/BENCH-V29-CADMR-AE-V1-2-JUDGE-REMEDIATION/implementation/evaluator.py
+reference_papers:
+  - /Users/curtin/Downloads/2605.06527v1.pdf
+  - /Users/curtin/Downloads/2605.06716v1 (1).pdf
+  - /Users/curtin/Downloads/2601.01885v3.pdf
+  - /Users/curtin/Downloads/2505.16067v2.pdf
+  - /Users/curtin/Downloads/2504.19413v1.pdf
+  - /Users/curtin/Downloads/2503.08026v2.pdf
+outputs:
+  - section03_v29_successor_revision.md
+  - appendix_b_e_v29_successor_revision.md
+  - reference_structure_review.md
+  - structured_diff.md
+  - claim_evidence_ledger.jsonl
+  - validation_report.json
+  - human_review/review_index.md
+  - human_review/human_review_queue.jsonl
+promotion_constraints:
+  - No candidate text becomes authoritative without explicit real-human review.
+  - V29 remains a non-authoritative pilot successor.
+  - CADMR-AE-v1.2 remains a candidate protocol.
+  - No model result is introduced into Section 3 or Appendix B/E.
+  - Existing approved manuscript files remain byte-identical.
+owner_decisions:
+  metric_naming_and_definition:
+    status: CONFIRM_PROPOSED
+    decision: >-
+      Use only the CADMR-AE-v1.2-candidate EES and CEC formulas exercised by
+      the valid _v14 ablation evaluation. Do not retain separately named strict
+      or behavioral EES/CEC variants in the paper.

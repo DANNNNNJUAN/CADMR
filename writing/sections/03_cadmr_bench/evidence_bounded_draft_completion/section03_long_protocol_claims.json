@@ -1,0 +1,68 @@
+{
+  "authority": {
+    "checks": [
+      {
+        "expected_sha256": "06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8",
+        "observed_sha256": "06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8",
+        "path": "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/manifest.yaml",
+        "status": "PASS"
+      },
+      {
+        "expected_sha256": "647da023a3bf52a8c39dcc24a3385d0f1d8e8af5602981caaffe3ab645653f30",
+        "observed_sha256": "647da023a3bf52a8c39dcc24a3385d0f1d8e8af5602981caaffe3ab645653f30",
+        "path": "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/protocol_specification.yaml",
+        "status": "PASS"
+      },
+      {
+        "expected_sha256": "4428541fc8f000da8a683a2ffb0800807bc1e390de2920c714d9a48ccb22a016",
+        "observed_sha256": "4428541fc8f000da8a683a2ffb0800807bc1e390de2920c714d9a48ccb22a016",
+        "path": "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/protocol_rule_ledger.jsonl",
+        "status": "PASS"
+      },
+      {
+        "expected_sha256": "469be7bbc2685b80372d8de9720cedab7df2779d7d3c058419a3dc344d7059ab",
+        "observed_sha256": "469be7bbc2685b80372d8de9720cedab7df2779d7d3c058419a3dc344d7059ab",
+        "path": "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/core_post_lock_audit_report.json",
+        "status": "PASS"
+      },
+      {
+        "expected_sha256": "9184e534eeb472eb18e99155166d8145cdd7a444c55194588aaa6da026ad7b33",
+        "observed_sha256": "9184e534eeb472eb18e99155166d8145cdd7a444c55194588aaa6da026ad7b33",
+        "path": "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/SHA256SUMS.txt",
+        "status": "PASS"
+      },
+      {
+        "expected_sha256": "0f0d8b792b0d3a9b0db7af764ec6a3623219b31975f5aa2b688ee2dee0f70ecf",
+        "observed_sha256": "0f0d8b792b0d3a9b0db7af764ec6a3623219b31975f5aa2b688ee2dee0f70ecf",
+        "path": "writing/paper_planning/CADMR-PAPER-SECTION3-BLUEPRINT-AND-EVIDENCE-FREEZE/manifest.yaml",
+        "status": "PASS"
+      },
+      {
+        "expected_sha256": "1f767bc8f32d9aca7f8e21cb7c725cb7e6b7ad7b185b8dca27accbe6874b3e87",
+        "observed_sha256": "1f767bc8f32d9aca7f8e21cb7c725cb7e6b7ad7b185b8dca27accbe6874b3e87",
+        "path": "CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/release_manifest.yaml",
+        "status": "PASS"
+      },
+      {
+        "expected_sha256": "4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7",
+        "observed_sha256": "4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7",
+        "path": "CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl",
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  "included_claims": [
+    "one-to-one 60-session projection",
+    "per-session semantic contracts",
+    "micro-scenario planning before surface realization",
+    "2/4/6 messages by necessity",
+    "deletion testing for 4/6-message sessions",
+    "local expiring irrelevant facts",
+    "counterpart-atomic construction and validation",
+    "issue-targeted revision"
+  ],
+  "long_histories_generated": 0,
+  "realized_statistics_included": false,
+  "status": "METHOD_ONLY"
+}

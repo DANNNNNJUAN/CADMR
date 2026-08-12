@@ -1,0 +1,37 @@
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=4mm,
+  stage/.style={draw=black!55, rounded corners=1.5pt, align=center,
+    minimum height=9mm, text width=2.15cm, inner sep=2.5pt, font=\scriptsize},
+  store/.style={stage, fill=blue!10},
+  reason/.style={stage, fill=green!11},
+  output/.style={stage, fill=gray!14},
+  flow/.style={-{Latex[length=2mm]}, thick, draw=black!65}
+]
+\node[store] (history) {Interaction history\\and write gate};
+\node[store, right=of history, yshift=6mm] (memory) {Ordinary-memory\\store};
+\node[store, right=of history, yshift=-6mm] (constraint) {Active-constraint\\store};
+\node[reason, right=18mm of memory, yshift=-6mm] (retrieve) {Query-scoped\\candidate retrieval};
+\node[reason, right=of retrieve] (attributes) {Factorized usability\\attributes};
+\node[reason, right=of attributes] (derive) {Normalization and\\deterministic derivation};
+\node[output, right=of derive] (generate) {State-conditioned\\generation};
+\node[output, right=of generate] (verify) {Optional verifier,\\revision, response};
+\draw[flow] (history) -- (memory);
+\draw[flow] (history) -- (constraint);
+\draw[flow] (memory) -- (retrieve);
+\draw[flow] (constraint) -- (retrieve);
+\draw[flow] (retrieve) -- (attributes);
+\draw[flow] (attributes) -- (derive);
+\draw[flow] (derive) -- (generate);
+\draw[flow] (generate) -- (verify);
+\end{tikzpicture}%
+}
+\caption{CADMR framework overview. Persistent ordinary memories and active
+constraints are written to separate stores, retrieved as candidates, assigned
+factorized usability attributes, normalized, and mapped to one of five usage
+states by a deterministic function. The derived states control generation;
+verification may trigger one evidence-bounded revision.}
+\label{fig:cadmr-framework-overview}
+\end{figure*}

@@ -1,0 +1,12 @@
+task_id: PAPER-SECTION03-CROSS-BENCHMARK-HUMAN-ADOPTION
+review_outcome: PASS
+review_units: 10
+decisions:
+  KEEP_ORIGINAL: 0
+  ACCEPT_REVISION: 6
+  CORRECT_REVISION: 4
+  REJECT_AND_REVISE: 0
+pending: 0
+section03_working_draft_approval: PENDING
+section03_final_approval: false
+candidate_merged: false

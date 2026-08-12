@@ -1,0 +1,70 @@
+task_id: PAPER-SECTION03-CROSS-BENCHMARK-SCIENTIFIC-REVIEW-AND-REVISION
+task_status: PAPER_SECTION03_CROSS_BENCHMARK_REVIEW_READY
+original_section03_status: SECTION03_WORKING_DRAFT_COMPLETE
+revision_candidate_status: HUMAN_REVIEW_PENDING
+section03_human_review: PENDING
+section03_final_approval: false
+section04_status: NOT_STARTED
+long_dataset_status: NOT_GENERATED
+authority_verification:
+  status: PASS
+  checks:
+  - path: writing/sections/03_cadmr_bench/evidence_bounded_draft_completion/SHA256SUMS.txt
+    expected_sha256: 1fcec994a21404dca8bd3c905fdd3944143daf60454ad7aa63fbb945b3d77e0b
+    observed_sha256: 1fcec994a21404dca8bd3c905fdd3944143daf60454ad7aa63fbb945b3d77e0b
+    status: PASS
+  - path: writing/sections/03_cadmr_bench/evidence_bounded_draft_completion/human_review/SHA256SUMS.txt
+    expected_sha256: e535a0bccff5bdfeb973f7e5f1f8b09563b41518cf629febf702a30629f98f3b
+    observed_sha256: e535a0bccff5bdfeb973f7e5f1f8b09563b41518cf629febf702a30629f98f3b
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+    expected_sha256: 4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7
+    observed_sha256: 4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/manifest.yaml
+    expected_sha256: 06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8
+    observed_sha256: 06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/core_post_lock_audit_report.json
+    expected_sha256: 469be7bbc2685b80372d8de9720cedab7df2779d7d3c058419a3dc344d7059ab
+    observed_sha256: 469be7bbc2685b80372d8de9720cedab7df2779d7d3c058419a3dc344d7059ab
+    status: PASS
+  - path: references/references.bib
+    expected_sha256: 1fb5e063a0d0fbc35f227279d3c20b5e78ad2a2dfc56fbfd8d5d805dd953a088
+    observed_sha256: 1fb5e063a0d0fbc35f227279d3c20b5e78ad2a2dfc56fbfd8d5d805dd953a088
+    status: PASS
+  state_conditions:
+    task_status: true
+    section03_status: true
+    section03_human_review: true
+    section03_final_approval: true
+    core_post_lock_audit: true
+reference_architectures_examined:
+- STALE
+- LongMemEval
+- LoCoMo
+- AMemGym
+- Mem2ActBench
+- LoCoMo-Plus
+- ImplicitMemBench
+cadmr_scientific_identity: PASS_AFTER_BOUNDED_REVISION
+original_word_count: 1815
+revised_word_count: 1786
+original_page_count: 3
+revised_page_count: 3
+claims_revalidated: 17
+citations_revalidated: 4
+citations_modified: false
+bibliography_modified: false
+human_review_units: 10
+human_decisions_modified: 0
+source_immutability: PASS
+core_modified: false
+protocol_modified: false
+section4_modified: false
+evaluators_modified: false
+experiments_run: false
+results_modified: false
+overleaf_modified: false
+next_authorized_task: REAL-HUMAN-SECTION03-CROSS-BENCHMARK-REVIEW
+next_task_registered: false

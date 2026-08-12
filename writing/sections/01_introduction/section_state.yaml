@@ -1,0 +1,38 @@
+schema_version: 1.0.0
+section_id: 01_introduction
+status: REVISION_REQUIRED
+current_task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-INTRO
+next_allowed_task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-INTRO
+completed_tasks:
+- INTRO-T01
+- INTRO-T02
+- INTRO-T03
+- INTRO-T04
+- INTRO-T05
+- INTRO-T06
+- INTRO-T07
+- INTRO-T08
+- INTRO-T09
+- INTRO-T10
+blocked_tasks: []
+progress_percent: 82.308
+human_approval: PENDING
+overleaf_ready: false
+blocking_issues:
+- Pending human review of revision candidate PAPER-REVIEWER-REMEDIATION-20260809-R1-INTRO.
+notes:
+- INTRO-T01 through INTRO-T10 are complete; explicit human working-draft approval
+  is recorded. Required Introduction citations are complete and audited, while authoritative
+  empirical evidence remains unresolved before final approval or export.
+- Contribution 4 remains provisional. Revisit the Introduction after the main experimental
+  results are frozen, and do not propagate unsupported empirical claims to the Abstract
+  or Conclusion.
+writing_status: REVISION_REQUIRED
+citation_status: CITATION_COMPLETE
+evidence_status: EVIDENCE_PENDING
+working_draft_approval: PENDING
+working_draft_human_approval: APPROVED
+final_approval: PENDING
+final_human_approval: PENDING
+preview_export_ready: false
+previous_status: WORKING_DRAFT_APPROVED

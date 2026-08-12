@@ -1,0 +1,13 @@
+measure,value
+coverage_unit,SUSPENDED annotations
+suspended_annotations,19
+suspended_cases,17
+minimum_required,18
+preferred_target,24
+surplus,1
+deficit,0
+coverage_gate,SATISFIED
+multi_suspended_memory_cases,2
+constrained_annotations,57
+exempted_annotations,3
+not_assessed_annotations,70

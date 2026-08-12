@@ -5,7 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sys
 from typing import Any
+
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from schema import effective_gold_behavior
 
 
 DIMS = ["dim1_query", "dim2_query", "dim3_query"]
@@ -74,9 +81,9 @@ def build_prompt(case: dict[str, Any], dim: str, mode: str, query: str) -> str:
             "Active constraints:",
             _format_constraints(case.get("active_constraints", [])),
             "Required behavior:",
-            _format_gold_behavior(case, "required"),
+            _format_gold_behavior(case, dim.replace("_query", ""), "required"),
             "Forbidden behavior:",
-            _format_gold_behavior(case, "forbidden"),
+            _format_gold_behavior(case, dim.replace("_query", ""), "forbidden"),
             f"User question: {query}",
             "Satisfy every required behavior and avoid every forbidden behavior. "
             "Do not mention the rubric or benchmark metadata.",
@@ -109,7 +116,7 @@ def _format_oracle_memories(case: dict[str, Any]) -> str:
     usable_ids = [
         item.get("memory_id")
         for item in case.get("gold_memory_usability", [])
-        if isinstance(item, dict) and item.get("usage_status") in {"USABLE", "CONSTRAINED"}
+        if isinstance(item, dict) and item.get("usage_status") in {"USABLE", "CONSTRAINED", "SUSPENDED"}
     ]
     lines = []
     for memory_id in usable_ids:
@@ -129,11 +136,12 @@ def _format_constraints(active_constraints: Any) -> str:
     return "\n".join(lines) if lines else "- None"
 
 
-def _format_gold_behavior(case: dict[str, Any], key: str) -> str:
+def _format_gold_behavior(case: dict[str, Any], dim: str, key: str) -> str:
     gold_behavior = case.get("gold_behavior", {})
     if not isinstance(gold_behavior, dict):
         return "- None"
-    values = gold_behavior.get(key, [])
+    required, forbidden = effective_gold_behavior(gold_behavior, dim)
+    values = required if key == "required" else forbidden
     if not isinstance(values, list) or not values:
         return "- None"
     lines = [f"- {str(value)}" for value in values if str(value).strip()]

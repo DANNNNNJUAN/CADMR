@@ -1,0 +1,6 @@
+Factor,Question represented,Representative values
+Relevance,"Current query, subject, topic, and scope",RELEVANT; AMBIGUOUS; IRRELEVANT
+Validity,Required factual and temporal standing,VALID; INVALID; UNCERTAIN; NOT_ASSESSED
+Temporal status,Relation to current interaction state,CURRENT; PENDING; FUTURE; EXPIRED; SUPERSEDED; TEMPORARILY_INACTIVE; UNCERTAIN; NOT_ASSESSED
+Actionability,Degree of action the memory may support,DIRECT; LIMITED; WITHHOLD; NONE
+Constraint relation,How active constraints govern the memory,NONE; RESTRICTED; BLOCKED; EXEMPTED; UNCERTAIN

@@ -1,0 +1,600 @@
+schema_version: 1.0.0
+sections:
+- section_id: 00_abstract
+  number: '0'
+  title: Abstract
+  slug: abstract
+  status: NOT_STARTED
+  paper_role: summary of the completed paper
+  visible_subsection_limit: 1
+  required_task_ids:
+  - ABS-T01
+  - ABS-T02
+  - ABS-T03
+  - ABS-T04
+  - ABS-T05
+  - ABS-T06
+  - ABS-T06F
+  - ABS-T07
+  optional_task_ids: []
+  required_claim_types: []
+  required_result_types: []
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/00_abstract/merged_draft.md
+    final: writing/sections/00_abstract/final.md
+    latex: writing/assets/latex/00_abstract.tex
+  human_approval: PENDING
+  blocking_issues: []
+  notes:
+  - PROPOSED section in bootstrap structure; not human-approved.
+  writing_status: NOT_STARTED
+  citation_status: NOT_CHECKED
+  evidence_status: NOT_CHECKED
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+- section_id: 01_introduction
+  number: '1'
+  title: Introduction
+  slug: introduction
+  status: REVISION_REQUIRED
+  paper_role: motivate the problem and proposed contribution
+  visible_subsection_limit: 3
+  required_task_ids:
+  - INTRO-T01
+  - INTRO-T02
+  - INTRO-T03
+  - INTRO-T04
+  - INTRO-T05
+  - INTRO-T06
+  - INTRO-T07
+  - INTRO-T08
+  - INTRO-T09
+  - INTRO-T10
+  - INTRO-T10F
+  - INTRO-T11
+  - PAPER-REVIEWER-REMEDIATION-20260809-R1-INTRO
+  optional_task_ids: []
+  required_claim_types:
+  - DESCRIPTIVE
+  required_result_types: []
+  required_reference_topics:
+  - memory systems
+  - memory benchmarks
+  output_files:
+    merged_draft: writing/sections/01_introduction/merged_draft.md
+    final: writing/sections/01_introduction/final.md
+    latex: writing/assets/latex/01_introduction.tex
+  human_approval: PENDING
+  blocking_issues:
+  - Pending human review of revision candidate PAPER-REVIEWER-REMEDIATION-20260809-R1-INTRO.
+  notes:
+  - INTRO-T01 through INTRO-T10 are complete; explicit human working-draft approval
+    is recorded. Required Introduction citations are complete and audited, while authoritative
+    empirical evidence remains unresolved before final approval or export.
+  - Contribution 4 remains provisional. Revisit the Introduction after the main experimental
+    results are frozen, and do not propagate unsupported empirical claims to the Abstract
+    or Conclusion.
+  writing_status: REVISION_REQUIRED
+  citation_status: CITATION_COMPLETE
+  evidence_status: EVIDENCE_PENDING
+  working_draft_approval: PENDING
+  working_draft_human_approval: APPROVED
+  final_approval: PENDING
+  final_human_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+  previous_status: WORKING_DRAFT_APPROVED
+- section_id: 02_related_work
+  number: '2'
+  title: Related Work
+  slug: related_work
+  status: REVISION_REQUIRED
+  paper_role: position CADMR against prior work
+  visible_subsection_limit: 3
+  required_task_ids:
+  - RW-T01
+  - RW-T02
+  - RW-T03
+  - RW-T04
+  - RW-T05
+  - RW-T06
+  - RW-T07
+  - RW-T08
+  - RW-T08F
+  - RW-T09
+  - PAPER-REVIEWER-REMEDIATION-20260809-R1-RW
+  optional_task_ids:
+  - RW-T08P
+  required_claim_types: []
+  required_result_types: []
+  required_reference_topics:
+  - memory systems
+  - memory benchmarks
+  - conflict and memory quality
+  output_files:
+    merged_draft: writing/sections/02_related_work/merged_draft.md
+    final: writing/sections/02_related_work/final.md
+    latex: writing/assets/latex/02_related_work.tex
+  human_approval: PENDING
+  blocking_issues:
+  - Pending human review of revision candidate PAPER-REVIEWER-REMEDIATION-20260809-R1-RW.
+  notes:
+  - PROPOSED section in bootstrap structure; not human-approved.
+  writing_status: REVISION_REQUIRED
+  citation_status: CITATION_COMPLETE
+  evidence_status: EVIDENCE_COMPLETE
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+  previous_status: WORKING_DRAFT_APPROVED
+- section_id: 03_cadmr_bench
+  number: '3'
+  title: CADMR-Bench
+  slug: cadmr_bench
+  status: REVISION_REQUIRED
+  paper_role: describe benchmark task design and evaluation
+  visible_subsection_limit: 5
+  required_task_ids:
+  - BENCH-T01
+  - BENCH-T02
+  - BENCH-T03
+  - BENCH-T04
+  - BENCH-T05
+  - BENCH-T06
+  - BENCH-T06R
+  - BENCH-T06R2
+  - BENCH-T07
+  - BENCH-T08
+  - BENCH-T09
+  - BENCH-T10
+  - BENCH-T10F
+  - BENCH-T11
+  - BENCH-T06R3
+  - BENCH-WRITE-T01R
+  - BENCH-WRITE-T02R
+  - BENCH-WRITE-T03R
+  - PAPER-SECTION03-V29-WORKING-DRAFT-ADOPTION
+  - PAPER-REVIEWER-REMEDIATION-20260809-R1-SECTION03
+  - BENCH-V28-CORE-PROD-W02-FINAL-RA4-REVIEW
+  - BENCH-V28-CORE-PROD-W02-LOCK-AND-FACTORY420
+  - BENCH-V28-CORE-PROD-FACTORY420-HUMAN-ADJUDICATION
+  - BENCH-V28-CORE-PROD-FACTORY420-HARD-PAIR-REPLACEMENTS
+  - BENCH-V28-CORE-PROD-CORE480-FINAL-LOCK
+  - BENCH-V28-LONG-NATURALIZATION-V2
+  - BENCH-V28-LONG-NATURALIZATION-V2-PILOT-AUDIT
+  - BENCH-V28-LONG-NATURALIZATION-V3-SUCCESSOR-PILOT
+  - BENCH-V28-LONG-NATURALIZATION-V4-NECESSITY-FIRST-PILOT
+  - BENCH-V28-LONG-NATURALIZATION-V5-SURFACE-ONLY-PILOT
+  - BENCH-V28-LONG-NATURALIZATION-V6-DIALOGUE-PLANNED-PILOT
+  - BENCH-V28-LONG-NATURALIZATION-V7-MICROSCENARIO-FIRST-PILOT
+  - BENCH-V28-LONG-NATURALIZATION-V7R1-DETERMINISTIC-RESCUE-30
+  - BENCH-V28-LONG-NATURALIZATION-V7R2-THIRTY-HISTORY-PILOT
+  - BENCH-V28-LONG-NATURALIZATION-V7R3-THIRTY-HISTORY-FORMALIZATION
+  - PAPER-SECTION03-EVIDENCE-BOUNDED-DRAFT-COMPLETION
+  - PAPER-SECTION03-CROSS-BENCHMARK-SCIENTIFIC-REVIEW-AND-REVISION
+  - PAPER-SECTION03-CROSS-BENCHMARK-HUMAN-ADOPTION
+  - REAL-HUMAN-SECTION03-WORKING-DRAFT-APPROVAL
+  - PAPER-SECTION03-LONG30-EVIDENCE-REBASE
+  - REAL-HUMAN-SECTION03-LONG30-REVIEW
+  - REAL-HUMAN-SECTION03-LONG30-WORKING-DRAFT-ADOPTION
+  - PAPER-SECTION03-STALE-ALIGNED-STATISTICS-RELOCATION
+  - REAL-HUMAN-SECTION03-STALE-ALIGNED-REVIEW
+  - REAL-HUMAN-SECTION03-STALE-ALIGNED-WORKING-DRAFT-ADOPTION
+  - REAL-HUMAN-SECTION03-MODELING-METRICS-APPENDIX-REVIEW
+  - REAL-HUMAN-SECTION03-MODELING-METRICS-APPENDIX-WORKING-DRAFT-ADOPTION
+  optional_task_ids:
+  - BENCH-T05G
+  - BENCH-T05I
+  - BENCH-T05H
+  - BENCH-T05J
+  - BENCH-T05K
+  - BENCH-T05KR
+  - BENCH-T05KR2
+  - BENCH-T05L
+  - BENCH-T05LR
+  - BENCH-T05LR2
+  - BENCH-T05LR3
+  - BENCH-T05LR4
+  - BENCH-T05LR5
+  - BENCH-T05LR6
+  - BENCH-T05LR7
+  - BENCH-T05M
+  - BENCH-T05MR1
+  - BENCH-T05MR2
+  - BENCH-T05MR3
+  - BENCH-T05MR4
+  - BENCH-T05MR5
+  - BENCH-T05MR6
+  - BENCH-T05MR7
+  - BENCH-T05N
+  - BENCH-T05O
+  - BENCH-T05MR8
+  - BENCH-T05MR9
+  - BENCH-T05MR9R
+  - BENCH-WRITE-T01
+  - BENCH-T05MR10
+  - BENCH-LONG-T01R
+  - PILOT24_HUMAN_REVIEW_RETURN
+  - BENCH-LONG-T02R
+  - PILOT12_REGENERATED_HUMAN_REVIEW_RETURN
+  - BENCH-CORE-ERRATA-T01
+  - BENCH-CORE-RESTORE-T01
+  - BENCH-V28-CORE-T01
+  - V28_CORE_62_HUMAN_REVIEW_RETURN
+  - BENCH-V28-CORE-T02R
+  - V28_INTEGRATED_PILOT_18_HUMAN_REVIEW_RETURN
+  - BENCH-V28-CORE-T03R
+  - V28_INTEGRATED_PILOT_18_SECOND_PASS_REVIEW_RETURN
+  - BENCH-V28-CORE-T04R
+  - BENCH-V28-CORE-T05R
+  - BENCH-V28-CORE-T05R-BP
+  - BENCH-V28-CORE-T05R-CLOSEDLOOP
+  - BENCH-V28-CORE-T07R
+  - BENCH-V28-CORE-T08R
+  - BENCH-V28-CORE-PROD-T01A
+  - BENCH-V28-CORE-PROD-T01R
+  - BENCH-V28-CORE-PROD-T01I
+  - BENCH-V28-CORE-PROD-T01A-R1
+  - BENCH-V28-CORE-PROD-T01R-R1
+  - BENCH-V28-CORE-PROD-T01F
+  - BENCH-V28-CORE-PROD-W02-ORCHESTRATOR
+  - BENCH-V28-CORE-PROD-W02-R3
+  - BENCH-V28-CORE-PROD-W02-R3B
+  - BENCH-V28-CORE-PROD-W02-R3-RESUME
+  - BENCH-V28-CORE-PROD-W02-R3C
+  - BENCH-V28-CORE-PROD-W02-R3-RA4
+  - BENCH-V28-CORE-PROD-FACTORY420-AI-ADJUDICATION-ASSIST
+  - BENCH-V28-CORE-PROD-FACTORY420-PAIR037-QUEUE-FIX-AND-AI-ADJUDICATION
+  - BENCH-V28-CORE-PROD-FACTORY420-HUMAN-ADOPTION-PHASE1
+  - BENCH-V28-CORE-PROD-FACTORY420-PAIR-MEMORY-RECONCILIATION
+  - BENCH-V28-CORE-PROD-FACTORY420-CONSOLIDATED-RESOLUTION
+  - BENCH-V28-CORE-PROD-FACTORY420-HUMAN-ADOPTION-PHASE2
+  - BENCH-V28-CORE-PROD-FACTORY420-PAIR064-ATOMIC-RECONCILIATION
+  - BENCH-V28-CORE-PROD-FACTORY420-FINAL-REPLACEMENT-FACTORY
+  - BENCH-V28-CORE-PROD-FACTORY420-HUMAN-CORRECTION-REGISTRY-DRAFT
+  - BENCH-V28-CORE-PROD-FACTORY420-FINAL-REPLACEMENT-FACTORY-RESUME
+  - BENCH-V28-CORE-PROD-FACTORY420-FINAL31-REPLACEMENT-FACTORY
+  - BENCH-V28-CORE-PROD-FACTORY420-FINAL3PAIR-REPLACEMENT
+  - BENCH-V28-CORE-PROD-FACTORY420-PAIR016-FRESH-SUCCESSOR
+  - BENCH-V28-CORE-PROD-FACTORY420-PAIR016-OWNERSEEDED-FINAL
+  - BENCH-V28-CORE-PROD-FACTORY420-FINAL-LOCK
+  - BENCH-V28-CORE-PROD-FINAL-LOCK-GOVERNANCE-RECONCILIATION
+  - BENCH-V28-CORE-PROD-MEMORY-QUOTA-REMEDIATION-PLAN
+  - BENCH-V28-CORE-PROD-MEMORY-QUOTA-REAUTHOR166
+  - BENCH-V28-CORE-PROD-MEMORY-QUOTA-FINAL19
+  - BENCH-V28-CORE-PROD-MEMORY-QUOTA-FINAL19-SPLIT-RESUME
+  - BENCH-V28-CORE-PROD-MEMORY-QUOTA-AUTONOMOUS-FINAL-ADJUDICATION
+  - BENCH-V28-CORE-PROD-FINAL21-SUCCESSOR-FACTORY
+  - BENCH-V28-CORE-PROD-FINAL21-CONVERGENCE
+  - BENCH-V28-CORE-PROD-FINAL3-SUCCESSOR
+  - BENCH-V28-CORE-PROD-F420-0246-FINAL-SUCCESSOR
+  - CADMR-PAPER-SECTION3-BLUEPRINT-AND-EVIDENCE-FREEZE
+  - BENCH-V28-LONG-V7R3-THIRTY-DERIVED-PROTOCOL-LOCK
+  - BENCH-V28-LONG-V7R3R2-THIRTY-INDEPENDENT-HUMAN-READINESS-REVIEW
+  - BENCH-V28-LONG-V7R3R2-THIRTY-HUMAN-ADOPTION-MATERIALIZATION-AND-FINAL-LOCK
+  - BENCH-V28-LONG-V7R3R2-THIRTY-BOUNDED-SURFACE-REMEDIATION
+  - BENCH-V28-LONG-V7R3R2-THIRTY-SURFACE-HUMAN-ADOPTION-FINAL-LOCK
+  required_claim_types:
+  - DESCRIPTIVE
+  required_result_types:
+  - DATASET_STATISTICS
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/03_cadmr_bench/merged_draft.md
+    final: writing/sections/03_cadmr_bench/final.md
+    latex: writing/assets/latex/03_cadmr_bench.tex
+  human_approval: PENDING
+  blocking_issues:
+  - Pending human review of revision candidate PAPER-REVIEWER-REMEDIATION-20260809-R1-SECTION03.
+  notes:
+  - The checksum-bound modeling and metrics revision is the authoritative Section
+    03 working draft.
+  - Appendices B and E preserve both the approved modeling/metrics content and the
+    approved Long-30 content.
+  - Section 03.5 remains deferred until Long-480; final approval and Overleaf readiness
+    remain pending.
+  writing_status: REVISION_REQUIRED
+  citation_status: CITATION_COMPLETE
+  evidence_status: EVIDENCE_COMPLETE
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+  prose_modified: true
+  previous_status: WORKING_DRAFT_APPROVED
+- section_id: 04_cadmr_framework
+  number: '4'
+  title: CADMR Framework
+  slug: cadmr_framework
+  status: REVISION_REQUIRED
+  paper_role: describe the CADMR method and variants
+  visible_subsection_limit: 4
+  required_task_ids:
+  - METHOD-T01
+  - METHOD-T02
+  - METHOD-T03
+  - METHOD-T04
+  - METHOD-T05
+  - METHOD-T06
+  - METHOD-T07
+  - METHOD-T08
+  - METHOD-T09
+  - METHOD-T10
+  - METHOD-T11
+  - METHOD-T12
+  - METHOD-T13
+  - METHOD-T13F
+  - METHOD-T14
+  - PAPER-REVIEWER-REMEDIATION-20260809-R1-SECTION04
+  optional_task_ids: []
+  required_claim_types:
+  - DESCRIPTIVE
+  required_result_types: []
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/04_cadmr_framework/merged_draft.md
+    final: writing/sections/04_cadmr_framework/final.md
+    latex: writing/assets/latex/04_cadmr_framework.tex
+  human_approval: PENDING
+  blocking_issues:
+  - Pending human review of revision candidate PAPER-REVIEWER-REMEDIATION-20260809-R1-SECTION04.
+  notes:
+  - PROPOSED section in bootstrap structure; not human-approved.
+  writing_status: REVISION_REQUIRED
+  citation_status: CITATION_COMPLETE
+  evidence_status: EVIDENCE_COMPLETE
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+  previous_status: WORKING_DRAFT_APPROVED
+- section_id: 05_experimental_setup
+  number: '5'
+  title: Experimental Setup
+  slug: experimental_setup
+  status: NOT_STARTED
+  paper_role: define models, baselines, metrics, and protocol
+  visible_subsection_limit: 3
+  required_task_ids:
+  - EXP-T01
+  - EXP-T02
+  - EXP-T03
+  - EXP-T04
+  - EXP-T05
+  - EXP-T06
+  - EXP-T07
+  - EXP-T08
+  - EXP-T09
+  - EXP-T09F
+  - EXP-T10
+  optional_task_ids:
+  - EVAL-T01
+  - EVAL-T01R
+  - EVAL-T02
+  - EVAL-T03
+  - EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP
+  - EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN
+  - EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE
+  - EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2
+  required_claim_types:
+  - DESCRIPTIVE
+  required_result_types:
+  - EXPERIMENT_PROTOCOL
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/05_experimental_setup/merged_draft.md
+    final: writing/sections/05_experimental_setup/final.md
+    latex: writing/assets/latex/05_experimental_setup.tex
+  human_approval: PENDING
+  blocking_issues: []
+  notes:
+  - PROPOSED section in bootstrap structure; not human-approved.
+  writing_status: NOT_STARTED
+  citation_status: NOT_CHECKED
+  evidence_status: NOT_CHECKED
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+- section_id: 06_results
+  number: '6'
+  title: Results
+  slug: results
+  status: NOT_STARTED
+  paper_role: analyze verified results and ablations
+  visible_subsection_limit: 4
+  required_task_ids:
+  - RES-T01
+  - RES-T02
+  - RES-T03
+  - RES-T04
+  - RES-T05
+  - RES-T06
+  - RES-T07
+  - RES-T08
+  - RES-T09
+  - RES-T10
+  - RES-T11
+  - RES-T12
+  - RES-T13
+  - RES-T14
+  - RES-T14F
+  - RES-T15
+  optional_task_ids: []
+  required_claim_types:
+  - COMPARATIVE
+  - ABLATION
+  required_result_types:
+  - FORMAL_RESULT
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/06_results/merged_draft.md
+    final: writing/sections/06_results/final.md
+    latex: writing/assets/latex/06_results.tex
+  human_approval: PENDING
+  blocking_issues: []
+  notes:
+  - PROPOSED section in bootstrap structure; not human-approved.
+  writing_status: NOT_STARTED
+  citation_status: NOT_CHECKED
+  evidence_status: NOT_CHECKED
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+- section_id: 07_discussion_conclusion
+  number: '7'
+  title: Discussion and Conclusion
+  slug: discussion_conclusion
+  status: NOT_STARTED
+  paper_role: interpret results within stated boundaries
+  visible_subsection_limit: 3
+  required_task_ids:
+  - DISC-T01
+  - DISC-T02
+  - DISC-T03
+  - DISC-T04
+  - DISC-T05
+  - DISC-T06
+  - DISC-T07
+  - DISC-T08
+  - DISC-T08F
+  - DISC-T09
+  optional_task_ids: []
+  required_claim_types:
+  - LIMITATION
+  required_result_types:
+  - FORMAL_RESULT
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/07_discussion_conclusion/merged_draft.md
+    final: writing/sections/07_discussion_conclusion/final.md
+    latex: writing/assets/latex/07_discussion_conclusion.tex
+  human_approval: PENDING
+  blocking_issues: []
+  notes:
+  - PROPOSED section in bootstrap structure; not human-approved.
+  writing_status: NOT_STARTED
+  citation_status: NOT_CHECKED
+  evidence_status: NOT_CHECKED
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+- section_id: 08_limitations
+  number: '8'
+  title: Limitations
+  slug: limitations
+  status: NOT_STARTED
+  paper_role: state benchmark, method, and evaluation limits
+  visible_subsection_limit: 1
+  required_task_ids:
+  - LIM-T01
+  - LIM-T02
+  - LIM-T03
+  - LIM-T04
+  - LIM-T05
+  - LIM-T06
+  - LIM-T07
+  - LIM-T07F
+  - LIM-T08
+  optional_task_ids: []
+  required_claim_types:
+  - LIMITATION
+  required_result_types: []
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/08_limitations/merged_draft.md
+    final: writing/sections/08_limitations/final.md
+    latex: writing/assets/latex/08_limitations.tex
+  human_approval: PENDING
+  blocking_issues: []
+  notes:
+  - PROPOSED section in bootstrap structure; not human-approved.
+  writing_status: NOT_STARTED
+  citation_status: NOT_CHECKED
+  evidence_status: NOT_CHECKED
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+- section_id: 09_ethics
+  number: '9'
+  title: Ethical Considerations
+  slug: ethics
+  status: NOT_STARTED
+  paper_role: describe privacy, misuse, and interpretation risks
+  visible_subsection_limit: 1
+  required_task_ids:
+  - ETH-T01
+  - ETH-T02
+  - ETH-T03
+  - ETH-T04
+  - ETH-T05
+  - ETH-T06
+  - ETH-T07
+  - ETH-T07F
+  - ETH-T08
+  optional_task_ids: []
+  required_claim_types:
+  - LIMITATION
+  required_result_types: []
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/09_ethics/merged_draft.md
+    final: writing/sections/09_ethics/final.md
+    latex: writing/assets/latex/09_ethics.tex
+  human_approval: PENDING
+  blocking_issues: []
+  notes:
+  - PROPOSED section in bootstrap structure; not human-approved.
+  writing_status: NOT_STARTED
+  citation_status: NOT_CHECKED
+  evidence_status: NOT_CHECKED
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+- section_id: 10_appendix
+  number: '10'
+  title: Appendix
+  slug: appendix
+  status: REVISION_REQUIRED
+  paper_role: hold detailed supplementary material
+  visible_subsection_limit: 0
+  required_task_ids:
+  - PAPER-APPENDIX-BE-V29-WORKING-DRAFT-ADOPTION
+  - PAPER-REVIEWER-REMEDIATION-20260809-R1-APPENDIX
+  - PAPER-APPENDIX-B-LONG30-CONSTRUCTION-DETAILS
+  - REAL-HUMAN-APPENDIX-B-LONG30-REVIEW
+  - REAL-HUMAN-APPENDIX-B-LONG30-WORKING-DRAFT-ADOPTION
+  optional_task_ids:
+  - PAPER-SECTION03-APPENDIX-BE-INTERNAL-PREVIEW
+  required_claim_types: []
+  required_result_types: []
+  required_reference_topics: []
+  output_files:
+    merged_draft: writing/sections/10_appendix/merged_draft.md
+    final: writing/sections/10_appendix/final.md
+    latex: writing/assets/latex/10_appendix.tex
+  human_approval: PENDING
+  blocking_issues:
+  - Pending human review of revision candidate PAPER-REVIEWER-REMEDIATION-20260809-R1-APPENDIX.
+  notes:
+  - Appendices B and E combine the approved modeling/metrics material with the approved
+    Long-30 material.
+  - Only deterministic title merging, subsection ordering, and renumbering changed
+    during composition.
+  - Final approval and Overleaf readiness remain pending.
+  writing_status: REVISION_REQUIRED
+  citation_status: CITATION_COMPLETE
+  evidence_status: EVIDENCE_COMPLETE
+  working_draft_approval: PENDING
+  final_approval: PENDING
+  preview_export_ready: false
+  overleaf_ready: false
+  previous_status: WORKING_DRAFT_APPROVED

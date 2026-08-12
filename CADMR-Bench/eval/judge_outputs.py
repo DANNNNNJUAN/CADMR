@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+import hashlib
+import inspect
 import json
 import os
 from pathlib import Path
@@ -13,6 +15,12 @@ import time
 from typing import Any
 import urllib.error
 import urllib.request
+
+EVAL_DIR = Path(__file__).resolve().parent
+if str(EVAL_DIR) not in sys.path:
+    sys.path.insert(0, str(EVAL_DIR))
+
+from protocol import assert_formal_experiment_ready
 
 
 VALID_LABELS = {0, 1, 2}
@@ -313,6 +321,12 @@ def _judge_prompt(sample: dict[str, Any]) -> str:
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
+def judge_prompt_template_hash() -> str:
+    """Hash the implemented graded-judge prompt constructor."""
+
+    return hashlib.sha256(inspect.getsource(_judge_prompt).encode("utf-8")).hexdigest()
+
+
 def _parse_judge_json(content: str) -> dict[str, Any]:
     stripped = content.strip()
     if stripped.startswith("```"):
@@ -483,11 +497,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--env-file", default=".env")
     parser.add_argument("--no-progress", action="store_true")
+    parser.add_argument("--protocol", default="CADMR-Bench/config/eval_protocol_v0_1.yaml")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.backend == "openai_compatible":
+        assert_formal_experiment_ready(args.protocol)
     load_env_file(args.env_file)
     args = _apply_env_defaults(args)
     summary = judge_outputs(

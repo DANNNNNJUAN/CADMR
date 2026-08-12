@@ -1,0 +1,90 @@
+schema_version: 1.0.0
+authoritative_results: []
+candidate_result_files:
+- CADMR-Bench/eval/results/analysis_summary.json
+- CADMR-Bench/eval/results/analysis_summary_openrouter_gpt54mini_v2.json
+- CADMR-Bench/eval/results/analysis_summary_v2_openrouter_gpt4omini_plus_cadrm.json
+- CADMR-Bench/eval/results/analysis_summary_v2_openrouter_gpt4omini_v2.json
+- CADMR-Bench/eval/results/analysis_summary_v3_gpt4omini_plus_cadrm_hybrid.json
+- CADMR-Bench/eval/results/binary_judge_10each_selected_cases.json
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_cadrm_all_llm_10each.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_cadrm_all_llm_10each_mock.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_cadrm_all_llm_full.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_full_haystack_full.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_gold_memory_oracle_10each.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_gold_memory_oracle_10each_mock.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_gold_memory_oracle_full.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_query_only_10each.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_query_only_10each_mock.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v3_gpt4omini_query_only_full.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_cadrm_all_llm_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_full_haystack_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_gold_memory_oracle_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_noleak_cadrm_all_llm_gpt4omini_v2_judged_gpt54mini_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_noleak_cadrm_all_llm_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_noleak_full_haystack_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_noleak_gold_memory_oracle_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_noleak_query_only_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_fresh_5each_query_only_strict_v2.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_noleak_full_haystack_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_noleak_gold_memory_oracle_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v5_noleak_query_only_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v6_hard_cadrm_all_llm_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v6_hard_full_haystack_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v6_hard_gold_memory_oracle_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/binary_judgments_v6_hard_query_only_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_cadrm_all_llm_10each.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_cadrm_all_llm_10each_mock.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_cadrm_all_llm_full.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_full_haystack_full.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_gold_memory_oracle_10each.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_gold_memory_oracle_10each_mock.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_gold_memory_oracle_full.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_query_only_10each.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_query_only_10each_mock.json
+- CADMR-Bench/eval/results/binary_summary_v3_gpt4omini_query_only_full.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_cadrm_all_llm_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_full_haystack_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_gold_memory_oracle_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_noleak_cadrm_all_llm_gpt4omini_v2_judged_gpt54mini_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_noleak_cadrm_all_llm_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_noleak_full_haystack_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_noleak_gold_memory_oracle_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_noleak_query_only_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_fresh_5each_query_only_strict_v2.json
+- CADMR-Bench/eval/results/binary_summary_v5_noleak_full_haystack_gpt54mini_judged_gpt54mini.json
+- CADMR-Bench/eval/results/binary_summary_v5_noleak_gold_memory_oracle_gpt54mini_judged_gpt54mini.json
+- CADMR-Bench/eval/results/binary_summary_v5_noleak_query_only_gpt54mini_judged_gpt54mini.json
+- CADMR-Bench/eval/results/binary_summary_v6_hard_cadrm_all_llm_gpt54mini_judged_gpt54mini.json
+- CADMR-Bench/eval/results/binary_summary_v6_hard_full_haystack_gpt54mini_judged_gpt54mini.json
+- CADMR-Bench/eval/results/binary_summary_v6_hard_gold_memory_oracle_gpt54mini_judged_gpt54mini.json
+- CADMR-Bench/eval/results/binary_summary_v6_hard_query_only_gpt54mini_judged_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_judgments_v6_hard_cadrm_all_llm_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/case_level_judgments_v6_hard_full_haystack_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/case_level_judgments_v6_hard_gold_memory_oracle_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/case_level_judgments_v6_hard_query_only_gpt54mini_judged_gpt54mini.jsonl
+- CADMR-Bench/eval/results/case_level_summary_external_stale_cadrm_all_llm_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v15_5each_cadrm_all_llm_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v15_5each_cupmem_full_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v15_5each_full_haystack_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_ablation_binary_status_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_ablation_binary_status_strict_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_ablation_retrieve_then_verify_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_ablation_retrieve_then_verify_strict_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_ablation_single_store_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_ablation_single_store_strict_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_cadrm_all_llm_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_directfix_cadrm_all_llm_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_directfix_cadrm_all_llm_gpt54mini_hybrid_strict_v2.json
+- CADMR-Bench/eval/results/case_level_summary_v18_directfix_cupmem_fair_hybrid_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_directfix_cupmem_fair_hybrid_gpt54mini_hybrid_strict_v2.json
+- CADMR-Bench/eval/results/case_level_summary_v18_directfix_full_haystack_gpt54mini.json
+- CADMR-Bench/eval/results/case_level_summary_v18_directfix_full_haystack_gpt54mini_hybrid_strict.json
+- CADMR-Bench/eval/results/case_level_summary_v18_directfix_full_haystack_gpt54mini_hybrid_strict_v2.json
+missing_result_sources:
+- Authoritative formal result manifest is not identified in the repository.
+- Dataset statistics for paper tables require human-designated source files.
+notes:
+- Candidate files are inventoried for later human review; none are marked authoritative
+  by Codex.
+- No result values were copied into paper claims during bootstrap.

@@ -1,0 +1,19 @@
+schema_version: 1.0.0
+section_id: 00_abstract
+status: NOT_STARTED
+current_task_id: null
+next_allowed_task_id: null
+completed_tasks: []
+blocked_tasks: []
+progress_percent: 0.0
+human_approval: PENDING
+overleaf_ready: false
+blocking_issues: []
+notes:
+- PROPOSED section in bootstrap structure; not human-approved.
+writing_status: NOT_STARTED
+citation_status: NOT_CHECKED
+evidence_status: NOT_CHECKED
+working_draft_approval: PENDING
+final_approval: PENDING
+preview_export_ready: false

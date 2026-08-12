@@ -1,0 +1,72 @@
+task_id: PAPER-SECTION03-EVIDENCE-BOUNDED-DRAFT-COMPLETION
+task_status: PAPER_SECTION03_EVIDENCE_BOUNDED_DRAFT_COMPLETE
+section03_status: SECTION03_WORKING_DRAFT_COMPLETE
+section03_human_review: PENDING
+section03_final_approval: false
+long_dataset_status: NOT_GENERATED
+long_histories_generated: 0
+section04_status: NOT_STARTED_BY_THIS_TASK
+authority_verification:
+  status: PASS
+  checks:
+  - path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/manifest.yaml
+    expected_sha256: 06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8
+    observed_sha256: 06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/protocol_specification.yaml
+    expected_sha256: 647da023a3bf52a8c39dcc24a3385d0f1d8e8af5602981caaffe3ab645653f30
+    observed_sha256: 647da023a3bf52a8c39dcc24a3385d0f1d8e8af5602981caaffe3ab645653f30
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/protocol_rule_ledger.jsonl
+    expected_sha256: 4428541fc8f000da8a683a2ffb0800807bc1e390de2920c714d9a48ccb22a016
+    observed_sha256: 4428541fc8f000da8a683a2ffb0800807bc1e390de2920c714d9a48ccb22a016
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/core_post_lock_audit_report.json
+    expected_sha256: 469be7bbc2685b80372d8de9720cedab7df2779d7d3c058419a3dc344d7059ab
+    observed_sha256: 469be7bbc2685b80372d8de9720cedab7df2779d7d3c058419a3dc344d7059ab
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/SHA256SUMS.txt
+    expected_sha256: 9184e534eeb472eb18e99155166d8145cdd7a444c55194588aaa6da026ad7b33
+    observed_sha256: 9184e534eeb472eb18e99155166d8145cdd7a444c55194588aaa6da026ad7b33
+    status: PASS
+  - path: writing/paper_planning/CADMR-PAPER-SECTION3-BLUEPRINT-AND-EVIDENCE-FREEZE/manifest.yaml
+    expected_sha256: 0f0d8b792b0d3a9b0db7af764ec6a3623219b31975f5aa2b688ee2dee0f70ecf
+    observed_sha256: 0f0d8b792b0d3a9b0db7af764ec6a3623219b31975f5aa2b688ee2dee0f70ecf
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/release_manifest.yaml
+    expected_sha256: 1f767bc8f32d9aca7f8e21cb7c725cb7e6b7ad7b185b8dca27accbe6874b3e87
+    observed_sha256: 1f767bc8f32d9aca7f8e21cb7c725cb7e6b7ad7b185b8dca27accbe6874b3e87
+    status: PASS
+  - path: CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+    expected_sha256: 4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7
+    observed_sha256: 4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7
+    status: PASS
+core_post_lock_audit: PASS
+architecture:
+- 3.1 Task Formulation and Memory Usability
+- 3.2 Scenario and Benchmark Construction
+- 3.3 Probe and Counterpart Design
+- 3.4 Compositional Action Envelopes and Behavioral Targets
+- 3.5 Dataset Composition and Validation
+word_count: 1815
+pdf_pages: 3
+tables: 2
+figures: 1
+claims_verified: 17
+claims_omitted: 5
+human_review_units: 8
+human_decisions_modified: 0
+citations_modified: false
+bibliography_modified: false
+core_modified: false
+protocol_modified: false
+section4_modified: false
+evaluator_modified: false
+experiments_run: false
+results_modified: false
+overleaf_modified: false
+source_immutability: PASS
+authoritative_working_source: writing/sections/03_cadmr_bench/merged_draft.md
+previous_final_source_preserved_sha256: 3e2430f1abae4f5a365dffd1913e8135ca32206ee4ffb6f84b9e1b7abb619d19
+next_authorized_task: REAL-HUMAN-SECTION03-REVIEW
+next_task_registered: false

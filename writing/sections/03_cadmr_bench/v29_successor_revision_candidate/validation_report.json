@@ -1,0 +1,50 @@
+{
+  "task_id": "PAPER-SECTION03-V29-SUCCESSOR-REVISION-CANDIDATE",
+  "status": "PASS_PENDING_HUMAN_REVIEW",
+  "validated_at": "2026-08-07",
+  "checks": {
+    "source_candidate_sha256_match": true,
+    "adapted_candidate_sha256_match": true,
+    "case_count": 30,
+    "category_counts": {
+      "stale_memory": 5,
+      "constrained_memory": 5,
+      "subject_referent_shift": 5,
+      "topic_reentry": 5,
+      "goal_shift": 5,
+      "compositional_memory": 5
+    },
+    "sessions_per_case_min": 60,
+    "sessions_per_case_max": 60,
+    "total_sessions": 1800,
+    "messages_per_case_min": 312,
+    "messages_per_case_median": 380.0,
+    "messages_per_case_max": 426,
+    "total_messages": 11202,
+    "quality_gate_status": "PASS",
+    "candidate_human_review_records": 30,
+    "candidate_human_review_all_pending": true,
+    "writing_review_records": 10,
+    "writing_review_confirmed": 1,
+    "writing_review_pending": 9,
+    "writing_review_all_pending": false,
+    "jsonl_parse_errors": 0,
+    "required_heading_errors": 0,
+    "model_result_leakage_errors": 0,
+    "alternate_ees_cec_variant_terms_in_manuscript": 0,
+    "protected_files_modified": false
+  },
+  "protected_file_sha256": {
+    "writing/sections/03_cadmr_bench/final.md": "6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de",
+    "writing/sections/03_cadmr_bench/merged_draft.md": "6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de",
+    "writing/sections/10_appendix/final.md": "706477945840d4f157075cf1e561a68ed52c6f4011ca42cd937bba5707f2d1a8",
+    "writing/sections/10_appendix/merged_draft.md": "706477945840d4f157075cf1e561a68ed52c6f4011ca42cd937bba5707f2d1a8"
+  },
+  "limitations": [
+    "The V29 dataset remains a non-authoritative pilot successor.",
+    "CADMR-AE-v1.2 remains a candidate protocol.",
+    "No model experiment or result integration was performed.",
+    "No real-human review decision was inferred.",
+    "The workspace did not expose Git repository metadata during validation; protected-file immutability was checked by direct SHA-256 and write scope."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "status": "VERIFIED",
+  "release_id": "cadmr_bench_v28_long_v7r3r2_human_locked_30",
+  "release_status": "HUMAN_CONFIRMED_AND_LOCKED",
+  "dataset_sha256": "e6a9b284e988d2aba16ade021b8c18ee856b234c029bdc6d7b104481cb61208e",
+  "histories": 30,
+  "sessions": 1800,
+  "messages": 3960,
+  "categories": {
+    "compositional_memory": 5,
+    "constrained_memory": 5,
+    "goal_shift": 5,
+    "stale_memory": 5,
+    "subject_referent_shift": 5,
+    "topic_reentry": 5
+  },
+  "counterpart_groups": 6,
+  "paired_histories": 12,
+  "unpaired_histories": 18,
+  "memory_count_by_history": {
+    "2": 16,
+    "3": 9,
+    "4": 5
+  },
+  "memory_assignments": 79,
+  "usage_states": {
+    "USABLE": 34,
+    "CONSTRAINED": 12,
+    "SUSPENDED": 8,
+    "STALE": 14,
+    "NOISE": 11
+  },
+  "probes_per_history": 3,
+  "probes_total": 90,
+  "messages_per_session": {
+    "2": 1646,
+    "4": 128,
+    "6": 26
+  },
+  "session_roles": {
+    "TARGET_EVIDENCE": 111,
+    "CONTEXT_UPDATE": 18,
+    "REACTIVATION_OR_EXCEPTION": 6,
+    "SEMANTIC_DISTRACTOR": 124,
+    "POLICY_DISTRACTOR": 80,
+    "IRRELEVANT_NOISE": 1461
+  },
+  "surface_changes_confirmed": 55,
+  "affected_history_human_decisions": 18,
+  "validation_gates_passed": 15,
+  "pair_atomic_surface_classifier_max_balanced_accuracy": 0.683684,
+  "pair_atomic_surface_classifier_ceiling": 0.75,
+  "long_480_generated": false,
+  "experiments_run": false
+}

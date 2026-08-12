@@ -1,0 +1,13 @@
+{
+  "command": "tectonic --keep-logs --outdir build section03_working_draft.tex",
+  "duplicate_labels": 0,
+  "engine": "/Applications/ChatGPT.app/Contents/Resources/plugins/openai-bundled/plugins/latex/bin/tectonic",
+  "log_tail": "note: Running TeX ...\nwarning: section03_working_draft.tex:16: Underfull \\hbox (badness 7576) in paragraph at lines 16--16\nwarning: section03_working_draft.tex:62: Underfull \\hbox (badness 1052) in paragraph at lines 53--62\nwarning: section03_working_draft.tex:88: Underfull \\hbox (badness 1454) in paragraph at lines 76--88\nnote: Running BibTeX on section03_working_draft.aux ...\nnote: Rerunning TeX because bibtex was run ...\nwarning: section03_working_draft.tex:16: Underfull \\hbox (badness 7576) in paragraph at lines 16--16\nwarning: section03_working_draft.tex:62: Underfull \\hbox (badness 1052) in paragraph at lines 53--62\nwarning: section03_working_draft.tex:88: Underfull \\hbox (badness 1454) in paragraph at lines 76--88\nnote: Rerunning TeX because \"section03_working_draft.aux\" changed ...\nwarning: section03_working_draft.tex:16: Underfull \\hbox (badness 7576) in paragraph at lines 16--16\nwarning: section03_working_draft.tex:62: Underfull \\hbox (badness 1052) in paragraph at lines 53--62\nwarning: section03_working_draft.tex:88: Underfull \\hbox (badness 1454) in paragraph at lines 76--88\nwarning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.\nnote: Running xdvipdfmx ...\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/evidence_bounded_draft_completion/build/section03_working_draft.pdf` (68.4697265625 KiB)\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/evidence_bounded_draft_completion/build/section03_working_draft.blg` (236 B)\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/evidence_bounded_draft_completion/build/section03_working_draft.log` (25.4931640625 KiB)\nnote: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)\n",
+  "missing_files": 0,
+  "overfull_boxes": 0,
+  "pdf": "writing/sections/03_cadmr_bench/evidence_bounded_draft_completion/build/section03_working_draft.pdf",
+  "pdf_pages": 3,
+  "return_code": 0,
+  "status": "PASS",
+  "undefined_references": 0
+}

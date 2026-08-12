@@ -1,0 +1,29 @@
+{
+  "authority": "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/core_post_lock_audit_report.json",
+  "cases_per_split": 160,
+  "conflicts": [],
+  "counts": {
+    "categories": {
+      "compositional_memory": 80,
+      "constrained_memory": 80,
+      "goal_shift": 80,
+      "stale_memory": 80,
+      "subject_referent_shift": 80,
+      "topic_reentry": 80
+    },
+    "memory_distribution": {
+      "2": 192,
+      "3": 218,
+      "4": 70,
+      "5": 0
+    },
+    "pair_groups": 72,
+    "paired_records": 144,
+    "probes": 1440,
+    "records": 480,
+    "unique_uids": 480,
+    "unpaired_records": 336
+  },
+  "planning_splits": 3,
+  "status": "PASS"
+}

@@ -1,0 +1,10 @@
+{"review_id":"HR-01","scope":"section03:title_and_opening","decision":"CONFIRM_PROPOSED","human_comment":"Repository owner authorized completion of the paper merge on 2026-08-08."}
+{"review_id":"HR-02","scope":"section03:3.1","decision":"CONFIRM_PROPOSED","human_comment":"Repository owner authorized completion of the paper merge on 2026-08-08."}
+{"review_id":"HR-03","scope":"section03:3.2","decision":"CONFIRM_PROPOSED","human_comment":"Repository owner authorized completion of the paper merge on 2026-08-08."}
+{"review_id":"HR-04","scope":"section03:3.3","decision":"CONFIRM_PROPOSED","human_comment":"Repository owner authorized completion of the paper merge on 2026-08-08, with V29 Pilot R3 retained as a provisional placeholder."}
+{"review_id":"HR-05","scope":"section03:3.4","decision":"CONFIRM_PROPOSED","human_comment":"Use only the CADMR-AE-v1.2-candidate EES and CEC formulas exercised by the valid _v14 evaluation; do not name separate strict or behavioral variants in the paper."}
+{"review_id":"HR-06","scope":"appendix:B.1-B.3","decision":"CONFIRM_PROPOSED","human_comment":"Repository owner authorized completion of the paper merge on 2026-08-08."}
+{"review_id":"HR-07","scope":"appendix:B.4-B.7","decision":"CONFIRM_PROPOSED","human_comment":"Repository owner authorized completion of the paper merge; the 30-case dataset is frozen only as a temporary placeholder."}
+{"review_id":"HR-08","scope":"appendix:E.1-E.3","decision":"CONFIRM_PROPOSED","human_comment":"Repository owner authorized completion of the paper merge on 2026-08-08."}
+{"review_id":"HR-09","scope":"appendix:E.4-E.6","decision":"CONFIRM_PROPOSED","human_comment":"Repository owner authorized completion of the paper merge; evaluator reproducibility freeze does not grant final result authority."}
+{"review_id":"HR-10","scope":"package:adoption","decision":"CONFIRM_PROPOSED","human_comment":"Complete paper merge, dataset freeze, and evaluator freeze. V29 Hybrid Long-30 Pilot R3 is a temporary placeholder pending expansion."}

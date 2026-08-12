@@ -1,0 +1,10 @@
+{"review_id":"HR-01","scope":"section03:title_and_opening","decision":"PENDING","human_comment":""}
+{"review_id":"HR-02","scope":"section03:3.1","decision":"PENDING","human_comment":""}
+{"review_id":"HR-03","scope":"section03:3.2","decision":"PENDING","human_comment":""}
+{"review_id":"HR-04","scope":"section03:3.3","decision":"PENDING","human_comment":""}
+{"review_id":"HR-05","scope":"section03:3.4","decision":"CONFIRM_PROPOSED","human_comment":"Use the CADMR-AE-v1.2-candidate EES and CEC formulas from the valid _v14 evaluation. The paper must contain no separately named strict or behavioral EES/CEC variants and no comparison among such variants."}
+{"review_id":"HR-06","scope":"appendix:B.1-B.3","decision":"PENDING","human_comment":""}
+{"review_id":"HR-07","scope":"appendix:B.4-B.7","decision":"PENDING","human_comment":""}
+{"review_id":"HR-08","scope":"appendix:E.1-E.3","decision":"PENDING","human_comment":""}
+{"review_id":"HR-09","scope":"appendix:E.4-E.6","decision":"PENDING","human_comment":""}
+{"review_id":"HR-10","scope":"package:adoption","decision":"PENDING","human_comment":""}

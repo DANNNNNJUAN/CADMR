@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "citation_keys_preserved": true,
+    "compilation_pass": true,
+    "construction_principles_restored": true,
+    "core_totals_preserved": true,
+    "factor_tuple_restored": true,
+    "no_realized_long_statistics": true,
+    "policy_notation_restored": true,
+    "referent_ambiguity_not_necessarily_false": true,
+    "suspended_condition_exact": true,
+    "ten_decisions_exact": true,
+    "usage_state_notation_restored": true,
+    "visible_evidence_set_restored": true,
+    "z_i_not_used_as_usage_state": true
+  },
+  "citation_keys": [
+    "locomo",
+    "longmemeval",
+    "mem2actbench",
+    "stale"
+  ],
+  "corrected_units": [
+    "S03-CBR-02",
+    "S03-CBR-03",
+    "S03-CBR-05",
+    "S03-CBR-09"
+  ],
+  "human_decisions": {
+    "S03-CBR-01": "ACCEPT_REVISION",
+    "S03-CBR-02": "CORRECT_REVISION",
+    "S03-CBR-03": "CORRECT_REVISION",
+    "S03-CBR-04": "ACCEPT_REVISION",
+    "S03-CBR-05": "CORRECT_REVISION",
+    "S03-CBR-06": "ACCEPT_REVISION",
+    "S03-CBR-07": "ACCEPT_REVISION",
+    "S03-CBR-08": "ACCEPT_REVISION",
+    "S03-CBR-09": "CORRECT_REVISION",
+    "S03-CBR-10": "ACCEPT_REVISION"
+  },
+  "status": "PASS"
+}

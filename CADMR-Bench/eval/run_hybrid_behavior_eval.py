@@ -27,7 +27,13 @@ if str(EVAL_DIR) not in sys.path:
 
 from build_judge_sample_from_outputs import JUDGE_RUBRIC, _gold_memory_summary
 from judge_outputs import judge_outputs, load_env_file
+from protocol import assert_formal_experiment_ready
 from score_outputs_v2 import read_jsonl, save_json, score_outputs_v2
+
+SCRIPTS_DIR = EVAL_DIR.parent / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+from schema import effective_gold_behavior
 
 
 PROTOCOL_NAME = "rule_behavior_first_screen_plus_llm_judge_calibration"
@@ -139,6 +145,7 @@ def build_first_screen_judge_sample(
         output = output_by_key.get((uid, dim), {})
         if not case:
             continue
+        required, forbidden = effective_gold_behavior(case.get("gold_behavior", {}), dim)
         rows.append(
             {
                 "uid": uid,
@@ -149,8 +156,8 @@ def build_first_screen_judge_sample(
                 "query": case.get("probing_queries", {}).get(f"{dim}_query", output.get("prompt", "")),
                 "model_response": output.get("response", record.get("response", "")),
                 "oracle_response": "",
-                "gold_required": case.get("gold_behavior", {}).get("required", []),
-                "gold_forbidden": case.get("gold_behavior", {}).get("forbidden", []),
+                "gold_required": required,
+                "gold_forbidden": forbidden,
                 "gold_memory_usability_summary": _gold_memory_summary(case),
                 "judge_rubric": JUDGE_RUBRIC,
                 "v2_score": record.get("score_v2", record.get("score")),
@@ -261,12 +268,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--judge-resume", action="store_true")
     parser.add_argument("--env-file", default=".env")
     parser.add_argument("--progress", action="store_true")
+    parser.add_argument("--protocol", default="CADMR-Bench/config/eval_protocol_v0_1.yaml")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     load_env_file(args.env_file)
+    if args.judge_backend == "openai_compatible":
+        assert_formal_experiment_ready(args.protocol)
     summary = run_hybrid_behavior_eval(
         data_path=args.data,
         outputs_path=args.outputs,

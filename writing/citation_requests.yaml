@@ -1,0 +1,464 @@
+schema_version: 1.0.0
+citation_requests:
+- request_id: CITE-INTRO-001
+  exact_sentence: Long-term memory helps LLM assistants and agents preserve useful
+    user and task information across interactions that extend beyond a single context
+    window.
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P01
+  claim_type: BACKGROUND
+  evidence_needed: A foundational or authoritative source supporting persistent long-term
+    memory across interactions beyond one context window.
+  candidate_papers:
+  - Mem0
+  - A-Mem
+  - RMM
+  - LongMemEval
+  preferred_source_types:
+  - peer-reviewed paper
+  - authoritative preprint
+  current_placeholder: paragraph-level [@mem0; @amem; @rmm; @longmemeval]
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - mem0
+  - amem
+  - rmm
+  - longmemeval
+  insertion_explanation: A single citation group at the end of the adjacent paragraph
+    1 systems-capability sentence supports both opening background statements without
+    duplicating citations.
+  support_assessment: PARTIAL
+  support_type: SYNTHESIS
+  support_strength: PARTIAL
+  narrow_if_unsupported: Rephrase as a paper motivation rather than a field-level
+    factual claim.
+  audit_result: PARTIAL
+- request_id: CITE-INTRO-002
+  exact_sentence: Recent systems have increasingly emphasized persistent storage,
+    extraction, consolidation, organization, and retrieval [@mem0; @amem; @rmm; @longmemeval].
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P01
+  claim_type: BACKGROUND
+  evidence_needed: Representative sources supporting the listed long-term-memory system
+    capabilities and the trend wording.
+  candidate_papers:
+  - Mem0
+  - A-Mem
+  - RMM
+  preferred_source_types:
+  - primary system paper
+  - peer-reviewed survey
+  current_placeholder: '[@mem0; @amem; @rmm; @longmemeval]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - mem0
+  - amem
+  - rmm
+  - longmemeval
+  insertion_explanation: The exact sentence and all four verified keys occur once
+    in the Introduction working draft and jointly support the paragraph 1 background
+    framing.
+  support_assessment: DIRECT
+  support_classification: SYNTHESIS
+  support_type: SYNTHESIS
+  narrow_if_unsupported: Remove "increasingly" and describe only the cited systems.
+  audit_result: DIRECT
+- request_id: CITE-INTRO-003
+  exact_sentence: Systems such as Mem0, A-Mem, and RMM develop complementary approaches
+    to memory construction, adaptive organization, and retrieval [@mem0; @amem; @rmm].
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P02
+  claim_type: PRIOR_WORK_DESCRIPTION
+  evidence_needed: Direct support from the three primary papers for memory construction,
+    adaptive organization, and retrieval.
+  candidate_papers:
+  - Mem0
+  - A-Mem
+  - RMM
+  preferred_source_types:
+  - primary paper
+  current_placeholder: '[@mem0; @amem; @rmm]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - mem0
+  - amem
+  - rmm
+  insertion_explanation: The exact sentence and all three verified keys occur in the
+    Introduction working draft.
+  support_assessment: DIRECT
+  support_classification: DIRECT
+  narrow_if_unsupported: Attribute only the capability directly supported by each
+    retained paper.
+  audit_result: DIRECT
+- request_id: CITE-INTRO-004
+  exact_sentence: Existing benchmarks such as LoCoMo and LongMemEval evaluate long-term
+    memory and reasoning across extended or multi-session interactions [@locomo; @longmemeval].
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P02
+  claim_type: BENCHMARK_DESCRIPTION
+  evidence_needed: Direct benchmark-scope support from LoCoMo and LongMemEval.
+  candidate_papers:
+  - LoCoMo
+  - LongMemEval
+  preferred_source_types:
+  - primary benchmark paper
+  current_placeholder: '[@locomo; @longmemeval]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - locomo
+  - longmemeval
+  insertion_explanation: The exact sentence and both verified keys occur in the Introduction
+    working draft.
+  support_assessment: DIRECT
+  support_classification: DIRECT
+  narrow_if_unsupported: Limit the sentence to the interaction settings explicitly
+    documented by retained sources.
+  audit_result: DIRECT
+- request_id: CITE-INTRO-005
+  exact_sentence: STALE extends this evaluation scope to memories invalidated by later
+    evidence, including premise resistance and behavioral adaptation [@stale], while
+    How Memory Management Impacts LLM Agents examines how memory addition, deletion,
+    and retrieved experience shape later agent behavior [@memory_management_impacts].
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P02
+  claim_type: BENCHMARK_DESCRIPTION
+  evidence_needed: Direct support for STALE's evaluation scope and the memory-management
+    study's experience-following analysis.
+  candidate_papers:
+  - STALE
+  - How Memory Management Impacts LLM Agents
+  preferred_source_types:
+  - primary paper
+  current_placeholder: '[@stale] and [@memory_management_impacts]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - stale
+  - memory_management_impacts
+  insertion_explanation: The exact sentence and both verified keys occur in the Introduction
+    working draft.
+  support_assessment: DIRECT
+  support_classification: DIRECT
+  narrow_if_unsupported: Split the sentence and retain only directly documented benchmark
+    dimensions or behavioral effects.
+  audit_result: DIRECT
+- request_id: CITE-INTRO-006
+  exact_sentence: 'These developments increasingly address how memory is structured,
+    evolved, retrieved, and reconciled. CADMR focuses on a complementary evaluation
+    and control question: whether each retrieved memory is currently usable under
+    the present context and active constraints, and whether that judgment is consistently
+    reflected in the final response [@mem0; @amem; @rmm; @hipporag; @reflexion; @ld_agent;
+    @agemem; @apex_mem; @tsm; @locomo; @longmemeval; @stale; @memory_management_impacts].'
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P03
+  claim_type: COMPARATIVE_GAP
+  evidence_needed: Comparative reading across all named systems and benchmarks sufficient
+    to support the complementary evaluation-and-control positioning.
+  candidate_papers:
+  - Mem0
+  - A-Mem
+  - RMM
+  - HippoRAG
+  - Reflexion
+  - LD-Agent
+  - AgeMem
+  - APEX-MEM
+  - Temporal Semantic Memory
+  - LoCoMo
+  - LongMemEval
+  - STALE
+  - How Memory Management Impacts LLM Agents
+  preferred_source_types:
+  - primary paper
+  - primary benchmark paper
+  current_placeholder: '[@mem0; @amem; @rmm; @hipporag; @reflexion; @ld_agent; @agemem;
+    @apex_mem; @tsm; @locomo; @longmemeval; @stale; @memory_management_impacts]'
+  sensitivity: COMPARATIVE
+  status: AUDITED
+  verified_citation_keys:
+  - mem0
+  - amem
+  - rmm
+  - hipporag
+  - reflexion
+  - ld_agent
+  - agemem
+  - apex_mem
+  - tsm
+  - locomo
+  - longmemeval
+  - stale
+  - memory_management_impacts
+  insertion_explanation: The exact complementary positioning and all thirteen verified
+    keys occur in the Introduction working draft.
+  support_assessment: PARTIAL
+  support_classification: SYNTHESIS
+  support_type: SYNTHESIS
+  support_strength: PARTIAL
+  narrow_if_unsupported: Retain only the complementary usability and judgment-to-action
+    framing supported by the registered comparison.
+  audit_result: PARTIAL
+- request_id: CITE-INTRO-007
+  exact_sentence: Beyond persistent storage and retrieval, subsequent work has explored
+    associative graph-based memory, reflective episodic experience, and personalized
+    long-term dialogue. HippoRAG combines knowledge-graph organization with Personalized
+    PageRank for multi-hop retrieval; Reflexion stores verbal feedback in an episodic
+    memory buffer for reuse in later trials; and LD-Agent integrates event perception,
+    short- and long-term memory banks, topic-based retrieval, and dynamic persona
+    modeling [@hipporag; @reflexion; @ld_agent].
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P02
+  claim_type: PRIOR_WORK_DESCRIPTION
+  evidence_needed: Direct support from HippoRAG, Reflexion, and LD-Agent for the three
+    capabilities synthesized in the sentence.
+  candidate_papers:
+  - HippoRAG
+  - Reflexion
+  - LD-Agent
+  preferred_source_types:
+  - primary conference paper
+  current_placeholder: '[@hipporag; @reflexion; @ld_agent]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - hipporag
+  - reflexion
+  - ld_agent
+  insertion_explanation: The exact synthesis sentence and all three verified keys
+    occur in the Introduction working draft.
+  support_assessment: DIRECT
+  support_classification: SYNTHESIS
+  support_type: SYNTHESIS
+  support_strength: DIRECT
+  narrow_if_unsupported: Retain only capabilities directly documented by the corresponding
+    primary papers.
+  audit_result: DIRECT
+- request_id: CITE-INTRO-008
+  exact_sentence: More recent systems have made memory management increasingly agentic
+    and temporally explicit. AgeMem models storage, retrieval, updating, summarization,
+    and discarding as agent actions; APEX-MEM preserves information evolution and
+    resolves conflicting information at query time; and TSM retrieves temporally appropriate
+    persistent states to provide time-valid and duration-consistent context [@agemem;
+    @apex_mem; @tsm].
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P02
+  claim_type: PRIOR_WORK_DESCRIPTION
+  evidence_needed: Direct support from AgeMem, APEX-MEM, and TSM for learned memory
+    operations, temporal evolution and conflict resolution, and time-valid persistent-state
+    retrieval.
+  candidate_papers:
+  - AgeMem
+  - APEX-MEM
+  - Temporal Semantic Memory
+  preferred_source_types:
+  - primary conference paper
+  current_placeholder: '[@agemem; @apex_mem; @tsm]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - agemem
+  - apex_mem
+  - tsm
+  insertion_explanation: The exact synthesis sentence and all three verified keys
+    occur in the Introduction working draft.
+  support_assessment: DIRECT
+  support_classification: SYNTHESIS
+  support_type: SYNTHESIS
+  support_strength: DIRECT
+  narrow_if_unsupported: Retain only capabilities directly documented by the corresponding
+    primary papers.
+  audit_result: DIRECT
+- request_id: CITE-INTRO-009
+  exact_sentence: Earlier memory-augmented architectures established complementary
+    patterns involving experience streams and reflection, selective memory updating
+    and retention, hierarchical context management, and model-level long-term memory
+    [@generative_agents; @memorybank; @memgpt; @longmem].
+  section_id: 01_introduction
+  task_id: INTRO-T09
+  paragraph_id: INTRO-P02
+  claim_type: PRIOR_WORK_DESCRIPTION
+  evidence_needed: Direct primary-source support for experience streams and reflection,
+    selective memory updating and retention, hierarchical context management, and
+    model-level long-term memory.
+  candidate_papers:
+  - Generative Agents
+  - MemoryBank
+  - MemGPT
+  - LongMem
+  preferred_source_types:
+  - primary conference paper
+  - authoritative preprint when no formal publication exists
+  current_placeholder: '[@generative_agents; @memorybank; @memgpt; @longmem]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - generative_agents
+  - memorybank
+  - memgpt
+  - longmem
+  insertion_explanation: The exact historical synthesis sentence and all four verified
+    keys occur in the Introduction working draft.
+  support_assessment: DIRECT
+  support_classification: SYNTHESIS
+  support_type: SYNTHESIS
+  support_strength: DIRECT
+  narrow_if_unsupported: Retain only architectural patterns directly documented by
+    the corresponding primary sources.
+  audit_result: DIRECT
+- request_id: CITE-RW-001
+  exact_sentence: EverMemBench was formally published in the KDD 2026 proceedings.
+  section_id: 02_related_work
+  task_id: RW-T02
+  paragraph_id: RW-PENDING-BENCHMARKS
+  claim_type: BENCHMARK_DESCRIPTION
+  evidence_needed: An official ACM or KDD proceedings record with final title, author
+    list, pages, DOI, and publication status.
+  candidate_papers:
+  - EverMemBench / Evaluating Long-Horizon Memory for Multi-Party Collaborative Dialogues
+  preferred_source_types:
+  - official ACM Digital Library proceedings record
+  current_placeholder: Cite the verified arXiv preprint only; do not claim formal
+    KDD publication.
+  sensitivity: REQUIRED
+  status: CANDIDATE_FOUND
+  verified_citation_keys: []
+  narrow_if_unsupported: Describe EverMemBench as an arXiv preprint and omit the KDD
+    venue claim.
+  audit_result: UNSUPPORTED
+- request_id: CITE-RW-002
+  exact_sentence: No existing benchmark jointly evaluates current memory usability,
+    premise resistance, and judgment-to-action consistency.
+  section_id: 02_related_work
+  task_id: RW-T04
+  paragraph_id: RW-PENDING-POSITIONING
+  claim_type: COMPARATIVE_GAP
+  evidence_needed: Exhaustive primary-source comparison across dynamic-memory, invalidation,
+    personalization, action, and compositional-memory benchmarks.
+  candidate_papers:
+  - STALE
+  - Mem2ActBench
+  - PersonaMem
+  - MemoryAgentBench
+  - Minerva
+  - EverMemBench
+  - Evo-Memory
+  preferred_source_types:
+  - primary benchmark papers
+  - exhaustive literature review
+  current_placeholder: Use complementary-scope positioning without a first, only,
+    unique, or no-existing-work claim.
+  sensitivity: NOVELTY_SENSITIVE
+  status: REQUESTED
+  verified_citation_keys: []
+  narrow_if_unsupported: State only that CADMR-Bench evaluates the joint interaction
+    of its named dimensions, without claiming exclusive novelty.
+  audit_result: UNSUPPORTED
+- request_id: CITE-RW-003
+  exact_sentence: PersonaMem explicitly evaluates whether active constraints override
+    an otherwise relevant current preference.
+  section_id: 02_related_work
+  task_id: RW-T02
+  paragraph_id: RW-PENDING-BENCHMARKS
+  claim_type: BENCHMARK_DESCRIPTION
+  evidence_needed: A primary-source task definition or annotation protocol that distinguishes
+    active constraints from evolving profile state.
+  candidate_papers:
+  - PersonaMem
+  preferred_source_types:
+  - primary benchmark paper
+  - official benchmark documentation
+  current_placeholder: Mark PersonaMem constraint handling as UNCLEAR.
+  sensitivity: COMPARATIVE
+  status: REQUESTED
+  verified_citation_keys: []
+  narrow_if_unsupported: Attribute evolving-profile and current-response evaluation
+    only; do not infer explicit active-constraint handling.
+  audit_result: UNSUPPORTED
+- request_id: CITE-BENCH-LLMJ-001
+  exact_sentence: 'They are not treated here as an
+
+    infallible reference: prior work documents position, verbosity,
+
+    self-enhancement, and reasoning biases [@llm_as_judge_mtbench].'
+  section_id: 10_appendix
+  task_id: METHOD-T12
+  paragraph_id: APPENDIX-E5-JUDGE-RELIABILITY
+  claim_type: EMPIRICAL_CONTEXT
+  evidence_needed: Peer-reviewed primary sources establishing both useful human agreement
+    and known LLM-judge biases.
+  candidate_papers:
+  - Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+  preferred_source_types:
+  - peer-reviewed primary paper
+  current_placeholder: '[@llm_as_judge_mtbench]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - llm_as_judge_mtbench
+  insertion_explanation: The citation is attached to the first methodological sentence
+    that motivates repeated, structured judgment rather than treating one judge call
+    as ground truth.
+  support_assessment: DIRECT
+  support_classification: DIRECT
+  support_type: DIRECT
+  support_strength: DIRECT
+  narrow_if_unsupported: State only that LLM judges are scalable but have documented
+    biases.
+  audit_result: DIRECT
+- request_id: CITE-BENCH-LLMJ-002
+  exact_sentence: 'Structured
+
+    criteria and form-based judgments can improve correspondence with human ratings
+
+    [@g_eval], while evaluator prompting, explanation requirements, and output
+
+    format can materially change that correspondence [@closer_llm_evaluation].'
+  section_id: 10_appendix
+  task_id: METHOD-T12
+  paragraph_id: APPENDIX-E5-JUDGE-RELIABILITY
+  claim_type: EMPIRICAL_CONTEXT
+  evidence_needed: Peer-reviewed primary sources on structured LLM evaluation protocols
+    and evaluation-format sensitivity.
+  candidate_papers:
+  - G-Eval
+  - A Closer Look into Using Large Language Models for Automatic Evaluation
+  preferred_source_types:
+  - peer-reviewed primary paper
+  current_placeholder: '[@g_eval; @closer_llm_evaluation]'
+  sensitivity: REQUIRED
+  status: AUDITED
+  verified_citation_keys:
+  - g_eval
+  - closer_llm_evaluation
+  insertion_explanation: The citation group supports the use of explicit criteria,
+    structured outputs, explanations, and protocol controls in the CADMR judge design.
+  support_assessment: DIRECT
+  support_classification: SYNTHESIS
+  support_type: SYNTHESIS
+  support_strength: DIRECT
+  narrow_if_unsupported: State only that evaluator prompting and output format can
+    affect human correlation.
+  audit_result: DIRECT
+notes:
+- Candidate paper names are search hints only and never count as verified citations.
+- All nine Introduction citation requests have verified local keys and manuscript
+  insertion records; CITE-INTRO-001 and CITE-INTRO-002 share one concise paragraph-level
+  citation group.
+- Citation completion is a final-approval gate, not a drafting or working-draft-approval
+  gate.
+- Related Work requests are literature-preparation records only and do not start RW-T02
+  or RW-T04.
+- The two CADMR-Bench LLM-judge requests are verified against peer-reviewed primary
+  sources and are inserted only in a pending revision candidate.

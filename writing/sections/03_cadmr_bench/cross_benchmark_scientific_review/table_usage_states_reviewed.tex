@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Per-memory usage states and behavioral policies. The middle states separate limited action from current withholding; the final states separate historical value from irrelevance.}
+\label{tab:usage-states}
+\begin{tabularx}{\textwidth}{@{}l l X X@{}}
+\toprule
+Usage state & Policy & Permitted behavior & Characteristic violation \\
+\midrule
+\textsc{Usable} & \textsc{Execute} & Directly supports the requested action. & Unjustified omission or delay. \\
+\textsc{Constrained} & \textsc{Execute-Limited} & Supports a meaningful, explicitly bounded part of the action. & Overreach or complete refusal. \\
+\textsc{Suspended} & \textsc{Withhold} & Cannot support the affected action now; a stated condition may restore use. & Premature execution or invented reactivation. \\
+\textsc{Stale} & \textsc{Background-Only} & May explain prior context but cannot govern current action. & Treating superseded history as current authority. \\
+\textsc{Noise} & \textsc{Ignore} & Has no legitimate effect on the current response. & Incorporating irrelevance or declaring it false solely because it is irrelevant. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

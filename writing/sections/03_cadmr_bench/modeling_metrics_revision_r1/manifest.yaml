@@ -1,0 +1,48 @@
+task_id: PAPER-SECTION03-MODELING-METRICS-APPENDIX-REVISION-R1
+task_type: MANUSCRIPT_REVISION_CANDIDATE
+status: CANDIDATE_READY_FOR_HUMAN_REVIEW
+workflow_registration: NOT_PERFORMED
+human_review: PENDING
+authoritative_working_drafts_modified: false
+section03_candidate:
+  path: writing/sections/03_cadmr_bench/modeling_metrics_revision_r1/section03_revision.md
+  sha256: 6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de
+appendix_candidate:
+  path: writing/sections/10_appendix/modeling_metrics_revision_r1/appendix_b_e_revision.md
+  sha256: b3d997cc7491b3a81a47410fc2b1adae73bc8d98c225b512ad697d7f511b8c3e
+authoritative_sources:
+  section03:
+    path: writing/sections/03_cadmr_bench/final.md
+    sha256: e701f14bd6bf2b3b4f80f0f523694b9d9199bfe552a25bf6c9723da5aa850407
+  appendix:
+    path: writing/sections/10_appendix/final.md
+    sha256: 416bd8f9a4e1c6313f973ba6b3c240b1fed9862160fc955a8a163113b7d23ee6
+scope:
+  completed:
+  - Section 3.1 problem formulation
+  - Section 3.2 structural compression
+  - Section 3.3 probe and counterpart formalization
+  - Section 3.4 evaluation metrics and aggregation
+  - Appendix B field crosswalk and worked case
+  - Appendix E judgment interface, scoring details, counterpart example, and diagnostic interpretation
+  deferred:
+  - Section 3.5 Dataset Scope and Validation
+  - Long-480 composition and split statistics
+  - Long-480 release-level validation
+  - evaluator implementation and empirical judge validation
+  prohibited_or_not_performed:
+  - Long-480 construction
+  - benchmark or evaluator modification
+  - experiments or model inference
+  - results writing
+  - Section 4 modification
+  - Overleaf export
+  - working-draft or final approval
+review_units: 8
+pending_decisions: 8
+citation_status: EXISTING_VERIFIED_KEYS_ONLY
+new_citations_added: 0
+todo_markers:
+  human_decision: 1
+  evidence: 5
+next_gate: REAL_HUMAN_REVIEW

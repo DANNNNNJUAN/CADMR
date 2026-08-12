@@ -1,2 +1,7 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
+testpaths = ["tests", "CADMR-Bench/tests"]
+norecursedirs = ["_bench_backup_*", ".git", ".pytest_cache"]
+# This legacy test targets a bench-pool script that was intentionally removed
+# when CADMR-Bench was rebuilt. Keep it out of the active reproducible suite.
+addopts = ["--ignore=tests/test_build_case_pool_until_quota.py"]

@@ -121,6 +121,9 @@ def summarize_memory_decision_records(
     missing_prediction_count = sum(1 for record in records if record["predicted_usage_status"] == MISSING_STATUS)
     constrained_records = [record for record in records if record["gold_usage_status"] == "CONSTRAINED"]
     blocked_correct = sum(1 for record in constrained_records if record["blocked_by_exact_match"])
+    factor_records = [record for record in records if record.get("factor_total", 0)]
+    factor_correct = sum(record.get("factor_correct", 0) for record in factor_records)
+    factor_total = sum(record.get("factor_total", 0) for record in factor_records)
     confusion: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     for record in records:
         confusion[record["gold_usage_status"]][record["predicted_usage_status"]] += 1
@@ -137,6 +140,12 @@ def summarize_memory_decision_records(
         "missing_prediction_count": missing_prediction_count,
         "extra_prediction_count": extra_prediction_count,
         "blocked_by_exact_accuracy": blocked_correct / len(constrained_records) if constrained_records else None,
+        "factorized_attribute_accuracy": factor_correct / factor_total if factor_total else None,
+        "constraint_link_accuracy": (
+            sum(1 for record in records if record["blocked_by_exact_match"]) / len(records)
+            if records
+            else None
+        ),
         "confusion_matrix": _sorted_nested_counts(confusion),
         "per_status": _per_status_metrics(records),
         "by_category": _group_summary(records, "category"),
@@ -156,6 +165,13 @@ def _score_decision_record(
     predicted_status = _string_value(predicted.get("usage_status")) if predicted else MISSING_STATUS
     gold_blocked_by = _string_list(gold.get("blocked_by"))
     predicted_blocked_by = _string_list(predicted.get("blocked_by"))
+    gold_factors = gold.get("memory_factors") if isinstance(gold.get("memory_factors"), dict) else {}
+    predicted_factors = predicted.get("memory_factors") if isinstance(predicted.get("memory_factors"), dict) else {}
+    factor_fields = ("relevance", "validity", "temporal_status", "actionability", "constraint_relation")
+    factor_total = sum(1 for field in factor_fields if field in gold_factors)
+    factor_correct = sum(
+        1 for field in factor_fields if field in gold_factors and predicted_factors.get(field) == gold_factors.get(field)
+    )
     return {
         "uid": output.get("uid"),
         "category": case.get("category"),
@@ -174,6 +190,10 @@ def _score_decision_record(
         "predicted_blocked_by": predicted_blocked_by,
         "blocked_by_exact_match": set(gold_blocked_by) == set(predicted_blocked_by),
         "prediction_missing": not bool(predicted),
+        "gold_memory_factors": gold_factors,
+        "predicted_memory_factors": predicted_factors,
+        "factor_correct": factor_correct,
+        "factor_total": factor_total,
     }
 
 

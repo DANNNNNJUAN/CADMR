@@ -1,16 +1,9 @@
 .env
-.DS_Store
-__pycache__/
-.pytest_cache/
-
-# Python artifacts
-*.py[cod]
-
-# Local datasets and evaluation outputs
-tests/formal_T2_MAIN.json
-STALE-main/
-evals/
-scripts/shards*/
-data/raw_interaction_log.jsonl
-data/ordinary_memory.json
-data/active_constraints.json
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*secrets*.json
+CADMR-Bench/generation/request_logs/
+CADMR-Bench/generation/checkpoints/private/

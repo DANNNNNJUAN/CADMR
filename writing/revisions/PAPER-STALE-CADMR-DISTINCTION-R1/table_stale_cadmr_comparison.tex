@@ -1,0 +1,25 @@
+% Review candidate. Requires booktabs and array.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Operational distinction between STALE and CADMR-Bench. STALE properties follow its benchmark definition and stated one-conflict-pair scope~\citep{stale}. The comparison concerns released evaluation targets, not a claim that STALE lacks behavioral or long-context evaluation.}
+\label{tab:stale-cadmr-operational-comparison}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.15\linewidth}
+                >{\raggedright\arraybackslash}p{0.36\linewidth}
+                >{\raggedright\arraybackslash}p{0.40\linewidth}}
+\toprule
+\textbf{Dimension} & \textbf{STALE} & \textbf{CADMR-Bench} \\
+\midrule
+Core question & Has later evidence implicitly invalidated an earlier belief, and does behavior follow the updated state? & How may each retrieved memory govern the current task under the present query, subject, goal, time, and constraints? \\
+Semantic unit & One old/new implicit-conflict pair; co-referential or propagated invalidation & A set of memories, active constraints, per-memory policies, and a case-level action envelope \\
+Memory treatment & Resolve whether the earlier belief remains valid and use the updated state & Assign \texttt{EXECUTE}, \texttt{EXECUTE\_LIMITED}, \texttt{WITHHOLD}, \texttt{BACKGROUND\_ONLY}, or \texttt{IGNORE} to each memory \\
+Constraint and composition model & Invalidation is induced by a later observation; each instance centers on one conflict pair & Ordinary memory and active constraints are typed separately; multiple memories and constraints may jointly determine the permitted action \\
+Controlled intervention & An implicit update creates the target conflict & Source/target counterparts isolate one principal intervention while preserving declared invariants \\
+Probe organization & State Resolution, Premise Resistance, Implicit Policy Adaptation & Treatment, Premise, Execution; the diagnostic progression is retained but evaluated against a broader policy contract \\
+Scored object & Correct conflict resolution and behavior across the three probes & Per-memory policy assignment, required/forbidden behavior, evidence integrity, action-boundary errors, and counterpart consistency \\
+\bottomrule
+\end{tabular}
+\end{table}
+

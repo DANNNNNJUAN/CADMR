@@ -1,0 +1,4 @@
+{"citation_key": "locomo", "verification_status": "VERIFIED", "bibliography_modified": false, "manuscript_use": "Long multi-session memory benchmark context", "revalidation_status": "VERIFIED", "revision_added_citation": false}
+{"citation_key": "longmemeval", "verification_status": "VERIFIED", "bibliography_modified": false, "manuscript_use": "Long-term interactive memory benchmark context", "revalidation_status": "VERIFIED", "revision_added_citation": false}
+{"citation_key": "stale", "verification_status": "VERIFIED", "bibliography_modified": false, "manuscript_use": "Stale-memory and three-probe structural comparison", "revalidation_status": "VERIFIED", "revision_added_citation": false}
+{"citation_key": "mem2actbench", "verification_status": "VERIFIED", "bibliography_modified": false, "manuscript_use": "Memory-supported downstream action context", "revalidation_status": "VERIFIED", "revision_added_citation": false}

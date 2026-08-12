@@ -1,0 +1,35 @@
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=4mm,
+  stage/.style={draw=black!55, rounded corners=1.5pt, align=center,
+    minimum height=8mm, text width=2.05cm, inner sep=2.5pt, font=\scriptsize},
+  sem/.style={stage, fill=blue!10},
+  conv/.style={stage, fill=green!11},
+  val/.style={stage, fill=gray!14},
+  flow/.style={-{Latex[length=2mm]}, thick, draw=black!65}
+]
+\node[sem] (core) {Semantic Core};
+\node[sem, right=of core] (contract) {Per-session semantic contracts};
+\node[conv, right=of contract] (plan) {Micro-scenario planning};
+\node[conv, right=of plan] (dialogue) {Protocol-constrained dialogue realization};
+\node[sem, right=of dialogue] (ann) {Memory factors, probes, and envelopes};
+\node[val, right=of ann] (pair) {Counterpart-atomic validation};
+\node[val, right=of pair] (long) {Long-context packaging};
+\node[val, right=of long] (review) {Human review and release validation};
+\draw[flow] (core) -- (contract);
+\draw[flow] (contract) -- (plan);
+\draw[flow] (plan) -- (dialogue);
+\draw[flow] (dialogue) -- (ann);
+\draw[flow] (ann) -- (pair);
+\draw[flow] (pair) -- (long);
+\draw[flow] (long) -- (review);
+\node[font=\scriptsize, below=5mm of contract, text=blue!55!black] {Semantic specification};
+\node[font=\scriptsize, below=5mm of dialogue, text=green!45!black] {Conversational realization};
+\node[font=\scriptsize, below=5mm of long, text=black!65] {Validation and release};
+\end{tikzpicture}
+}
+\caption{CADMR-Bench construction path. Colors distinguish semantic specification, conversational realization, and validation and release. Long-context realization is governed by the Core evidence and behavior contract.}
+\label{fig:construction-pipeline}
+\end{figure*}

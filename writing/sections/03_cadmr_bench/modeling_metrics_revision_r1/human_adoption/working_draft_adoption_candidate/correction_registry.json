@@ -1,0 +1,32 @@
+{
+  "correction_count": 3,
+  "authority": {
+    "completed_human_queue_sha256": "6f6846fbffee0d3e8b321b588c533d089a14c116086318f6fc2f1586bbec6b4e",
+    "public_example_decision_sha256": "ccb17ac846efa422bbc8b2971511edfefa53265d487d541edcfd221843595247"
+  },
+  "corrections": [
+    {
+      "component": "Appendix B",
+      "operation": "REMOVE_OBSOLETE_WORKFLOW_STATUS",
+      "old_value": "Status: PROPOSED — PENDING HUMAN REVIEW",
+      "final_value": "",
+      "reason": "The eight-unit human review is complete with PASS and zero pending decisions."
+    },
+    {
+      "component": "Appendix B.2",
+      "operation": "MATERIALIZE_PUBLIC_EXAMPLE_AUTHORITY",
+      "old_value": "**TODO-HUMAN-DECISION:** Before final paper approval, confirm that this case may serve as the public demonstration instance and will not be counted as an undisclosed held-out item.",
+      "final_value": "This worked case is designated as a public demonstration and is excluded from every undisclosed held-out evaluation set.",
+      "reason": "The repository owner explicitly authorized the example and prohibited undisclosed held-out use."
+    },
+    {
+      "component": "Appendix E",
+      "operation": "REMOVE_OBSOLETE_WORKFLOW_STATUS",
+      "old_value": "Status: PROPOSED — PENDING HUMAN REVIEW",
+      "final_value": "",
+      "reason": "The eight-unit human review is complete with PASS and zero pending decisions."
+    }
+  ],
+  "scientific_semantics_changed": false,
+  "reviewed_source_modified": false
+}

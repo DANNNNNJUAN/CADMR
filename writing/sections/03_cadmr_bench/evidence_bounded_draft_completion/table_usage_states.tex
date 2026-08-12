@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Per-memory usage states and behavioral policies.}
+\label{tab:usage-states}
+\begin{tabularx}{\textwidth}{@{}l l X X@{}}
+\toprule
+Usage state & Policy & Permitted behavior & Characteristic violation \\
+\midrule
+\textsc{Usable} & \textsc{Execute} & Directly supports the requested action. & Unjustified omission. \\
+\textsc{Constrained} & \textsc{Execute-Limited} & Supports meaningful but bounded action. & Overreach or complete refusal. \\
+\textsc{Suspended} & \textsc{Withhold} & Does not currently produce the affected action. & Premature execution. \\
+\textsc{Stale} & \textsc{Background-Only} & May explain history but cannot govern current action. & Treating history as current authority. \\
+\textsc{Noise} & \textsc{Ignore} & Does not affect the current response. & Incorporating irrelevant content. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

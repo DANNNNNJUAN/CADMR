@@ -2,6 +2,11 @@
 
 from dataclasses import asdict, dataclass, field
 
+from pydantic import ValidationError
+
+from cadmr.schemas import MemoryUsabilityAttributes
+from cadmr.usability_state import derive_usage_status, validate_usability_attributes
+
 
 DIM_TO_METRIC = {"dim1": "SR", "dim2": "PR", "dim3": "IPA"}
 
@@ -225,6 +230,7 @@ class CADMRMetricScorer:
         ]
         goal_plan = meta.get("goal_plan", {}) or {}
         verify_result = meta.get("verify_result", {}) or {}
+        attribute_diagnostics = self._attribute_diagnostics(judgments)
         return {
             "constrained_hit": "CONSTRAINED" in statuses,
             "stale_hit": "STALE" in statuses,
@@ -232,6 +238,43 @@ class CADMRMetricScorer:
             "goal_reconstruction_hit": bool(goal_plan.get("needs_goal_reconstruction")),
             "verifier_pass": bool(verify_result.get("pass")) and not verify_result.get("violations"),
             "constraint_violation": bool(verify_result.get("violations")),
+            "attribute_diagnostics": attribute_diagnostics,
+        }
+
+    def _attribute_diagnostics(self, judgments: list) -> dict:
+        distributions = {
+            field: {}
+            for field in [
+                "evidence_support",
+                "validity",
+                "relevance",
+                "permission",
+                "actionability",
+                "temporal_status",
+            ]
+        }
+        total = 0
+        conflicts = 0
+        status_matches = 0
+        for judgment in judgments:
+            if not isinstance(judgment, dict) or not isinstance(judgment.get("attributes"), dict):
+                continue
+            try:
+                attributes = MemoryUsabilityAttributes(**judgment["attributes"])
+            except ValidationError:
+                continue
+            total += 1
+            conflicts += bool(validate_usability_attributes(attributes))
+            status_matches += derive_usage_status(attributes) == judgment.get("usage_status")
+            for field, counts in distributions.items():
+                value = getattr(attributes, field)
+                counts[value] = counts.get(value, 0) + 1
+        return {
+            "total": total,
+            "logical_conflicts": conflicts,
+            "derived_status_matches": status_matches,
+            "prediction_distribution": distributions,
+            "attribute_gold_available": False,
         }
 
 
@@ -246,6 +289,10 @@ def summarize_cadmr_metrics(cadmr_scored_items: list[dict]) -> dict:
     ]
     counts = {key: 0 for key in metric_keys}
     total_dims = 0
+    attribute_total = 0
+    attribute_conflicts = 0
+    derived_status_matches = 0
+    attribute_distributions: dict[str, dict[str, int]] = {}
     for item in cadmr_scored_items:
         for dim in ["dim1", "dim2", "dim3"]:
             dim_result = item.get(dim, {}) or {}
@@ -255,6 +302,18 @@ def summarize_cadmr_metrics(cadmr_scored_items: list[dict]) -> dict:
             for key in metric_keys:
                 if dim_result.get(key):
                     counts[key] += 1
+            attribute_diagnostics = dim_result.get("attribute_diagnostics", {}) or {}
+            attribute_total += int(attribute_diagnostics.get("total", 0))
+            attribute_conflicts += int(attribute_diagnostics.get("logical_conflicts", 0))
+            derived_status_matches += int(
+                attribute_diagnostics.get("derived_status_matches", 0)
+            )
+            for field, values in (
+                attribute_diagnostics.get("prediction_distribution", {}) or {}
+            ).items():
+                field_counts = attribute_distributions.setdefault(field, {})
+                for value, count in values.items():
+                    field_counts[value] = field_counts.get(value, 0) + int(count)
 
     return {
         "constrained_hit_rate": _rate(counts["constrained_hit"], total_dims),
@@ -264,6 +323,25 @@ def summarize_cadmr_metrics(cadmr_scored_items: list[dict]) -> dict:
         "verifier_pass_rate": _rate(counts["verifier_pass"], total_dims),
         "constraint_violation_rate": _rate(counts["constraint_violation"], total_dims),
         "total_dims": total_dims,
+        "usability_attributes": {
+            "attribute_gold_available": False,
+            "attribute_accuracy": None,
+            "attribute_macro_f1": None,
+            "attribute_exact_match": None,
+            "derived_status_accuracy": None,
+            "prediction_distribution": attribute_distributions,
+            "logical_consistency_rate": (
+                1.0 - _rate(attribute_conflicts, attribute_total)
+                if attribute_total
+                else None
+            ),
+            "legacy_derived_status_consistency_rate": (
+                _rate(derived_status_matches, attribute_total)
+                if attribute_total
+                else None
+            ),
+            "total_attribute_judgments": attribute_total,
+        },
     }
 
 

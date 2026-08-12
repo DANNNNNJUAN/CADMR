@@ -1,0 +1,105 @@
+schema_version: 1.0.0
+claims:
+- claim_id: INTRO-C01
+  section_id: 01_introduction
+  claim_type: DESCRIPTIVE
+  claim_text: Long-term memory use is formulated as a unified usability-reasoning
+    problem that distinguishes relevance, validity, usability, and downstream
+    behavioral adaptation.
+  status: PROPOSED
+  evidence_status: REPOSITORY_SUPPORTED
+  source_paths:
+  - writing/sections/01_introduction/draft_parts/INTRO-T01.md
+  - writing/sections/01_introduction/draft_parts/INTRO-T04.md
+  - CADMR-Bench/README.md
+  - cadmr/schemas.py
+  result_ids: []
+  citation_keys: []
+  approval_status: PROPOSED
+  human_approval: PENDING
+  working_draft_wording_approval: APPROVED
+  final_submission_claim_approval: PENDING
+  blocking_issues:
+  - TODO-HUMAN-DECISION: final submission claim approval remains pending after authoritative evidence and full-paper review.
+- claim_id: INTRO-C02
+  section_id: 01_introduction
+  claim_type: DESCRIPTIVE
+  claim_text: CADMR-Bench evaluates dynamic memory usability through the complementary
+    capabilities Usability Resolution, Premise Resistance against misleading premises
+    grounded in memories no longer usable under the current context, and Action
+    Adaptation, distinguishing intermediate judgment from final behavior.
+  status: PROPOSED
+  evidence_status: REPOSITORY_SUPPORTED
+  source_paths:
+  - CADMR-Bench/README.md
+  result_ids: []
+  citation_keys: []
+  approval_status: PROPOSED
+  human_approval: PENDING
+  working_draft_wording_approval: APPROVED
+  final_submission_claim_approval: PENDING
+  blocking_issues:
+  - TODO-HUMAN-DECISION: final submission claim approval remains pending after authoritative evidence and full-paper review.
+- claim_id: INTRO-C03
+  section_id: 01_introduction
+  claim_type: DESCRIPTIVE
+  claim_text: CADMR uses separate memory and active-constraint representations,
+    interpretable factorized usability attributes, logical normalization,
+    deterministic usage-state derivation, and conditional verification and revision
+    when the configured verifier identifies response-judgment conflicts.
+  status: PROPOSED
+  evidence_status: REPOSITORY_SUPPORTED
+  source_paths:
+  - cadmr/pipeline.py
+  - cadmr/stores.py
+  - cadmr/retrieval.py
+  - cadmr/schemas.py
+  - cadmr/usability_judge.py
+  - cadmr/usability_state.py
+  - cadmr/answer_generator.py
+  - cadmr/verifier.py
+  result_ids: []
+  citation_keys: []
+  approval_status: PROPOSED
+  human_approval: PENDING
+  working_draft_wording_approval: APPROVED
+  final_submission_claim_approval: PENDING
+  blocking_issues:
+  - TODO-HUMAN-DECISION: final submission claim approval remains pending after authoritative evidence and full-paper review.
+- claim_id: INTRO-C04
+  section_id: 01_introduction
+  claim_type: EVALUATION_PLAN
+  claim_text: The paper designs an empirical and diagnostic evaluation across multiple
+    models, retrieval and memory baselines, three evaluation dimensions, six benchmark
+    categories, component ablations, and case-level analyses without asserting unverified
+    findings.
+  status: PROPOSED
+  evidence_status: TODO-EVIDENCE
+  source_paths:
+  - writing/results_manifest.yaml
+  - CADMR-Bench/README.md
+  result_ids: []
+  citation_keys: []
+  approval_status: PROPOSED
+  human_approval: PENDING
+  working_draft_placeholder_approval: APPROVED
+  final_submission_claim_approval: PENDING
+  final_submission_replacement_template: |-
+    Before final submission, replace the evaluation-design wording with a result-supported contribution of the form:
+
+    We conduct an empirical and diagnostic evaluation across [...]. Our results show that [verified finding 1], while [verified finding 2].
+
+    Only findings supported by human-designated authoritative result sources may be inserted.
+  blocking_issues:
+  - TODO-EVIDENCE: no authoritative result source is currently registered.
+  - TODO-EVIDENCE: add only findings supported by human-designated authoritative result sources; retain provisional evaluation-design wording until then.
+  - TODO-EVIDENCE: revisit the Introduction after the main experimental results are frozen.
+  - TODO-EVIDENCE: the Abstract and Conclusion must not inherit unsupported empirical claims from this placeholder.
+  - BLOCKED: empirical findings and improvement claims require human-designated authoritative results.
+notes:
+- All four Introduction contribution claims remain PROPOSED for final-submission purposes.
+- INTRO-C01 through INTRO-C03 have human-approved wording for the current working draft; final submission claim approval remains PENDING.
+- INTRO-C04 is approved only as a provisional working-draft evaluation-design placeholder; it is not approved as an empirical finding.
+- INTRO-C04 remains TODO-EVIDENCE because no authoritative result source is registered.
+- The Introduction must be revisited after the main experimental results are frozen; the Abstract and Conclusion must not inherit unsupported empirical claims.
+- CADMR is treated as the canonical proper name of the framework and is not expanded in the current manuscript by explicit human decision.

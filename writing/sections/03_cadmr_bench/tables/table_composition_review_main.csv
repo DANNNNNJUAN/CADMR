@@ -1,0 +1,8 @@
+Group,Measure,Count
+Composition,Cases / categories / cases per category,144 / 6 / 24
+Composition,Representatives / counterpart additions,120 / 24
+Composition,Unpaired representatives / paired records / pairs,96 / 48 / 24
+Composition,Memory annotations / single-state / mixed-state,351 / 11 / 133
+Policy,EXECUTE / EXECUTE_LIMITED / WITHHOLD,173 / 57 / 19
+Policy,BACKGROUND_ONLY / IGNORE,32 / 70
+Human review,Confirmed as proposed / corrected and confirmed / rejected,130 / 14 / 0

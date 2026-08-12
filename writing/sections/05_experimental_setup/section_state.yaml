@@ -1,0 +1,26 @@
+schema_version: 1.0.0
+section_id: 05_experimental_setup
+status: NOT_STARTED
+current_task_id: EXP-T01
+next_allowed_task_id: EXP-T01
+completed_tasks:
+- EVAL-T01
+- EVAL-T01R
+- EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP
+- EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN
+- EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE
+- EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2
+blocked_tasks:
+- EVAL-T03
+progress_percent: 0.0
+human_approval: PENDING
+overleaf_ready: false
+blocking_issues: []
+notes:
+- PROPOSED section in bootstrap structure; not human-approved.
+writing_status: NOT_STARTED
+citation_status: NOT_CHECKED
+evidence_status: NOT_CHECKED
+working_draft_approval: PENDING
+final_approval: PENDING
+preview_export_ready: false

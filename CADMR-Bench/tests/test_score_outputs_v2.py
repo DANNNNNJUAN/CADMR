@@ -155,7 +155,7 @@ def test_score_outputs_v2_aggregate_shape():
 
     result = scorer_v2.score_outputs_v2([case], outputs)
 
-    assert result["scorer_version"] == "v2_semantic_rule_proxy"
+    assert result["scorer_version"] == "v0_1_deterministic_rule_based_response_proxy"
     assert result["summary"]["num_records"] == 1
     assert "overall_score_v2" in result["summary"]
     assert result["records"][0]["score_v2"] >= 0

@@ -1,0 +1,6 @@
+# Writing Workflow Validation
+
+errors: 0
+warnings: 0
+
+Validation passed.

@@ -1,0 +1,329 @@
+schema_version: 1.0.0
+tasks:
+- task_id: RES-T01
+  section_id: 06_results
+  title: Main result inventory
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: RESULT_ANALYSIS
+  status: READY
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T01.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T02
+  section_id: 06_results
+  title: Main comparison analysis
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: RESULT_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - RES-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T02.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T03
+  section_id: 06_results
+  title: Dimension-level analysis
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: RESULT_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - RES-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T03.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T04
+  section_id: 06_results
+  title: Category-level analysis
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: RESULT_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - RES-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T04.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T05
+  section_id: 06_results
+  title: Factorized-usability ablation
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: ABLATION_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - RES-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T05.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T06
+  section_id: 06_results
+  title: Architectural ablation
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: ABLATION_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - RES-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T06.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T07
+  section_id: 06_results
+  title: Diagnostic analysis
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: DIAGNOSTIC_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - RES-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T07.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T08
+  section_id: 06_results
+  title: Case study selection
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: CASE_STUDY
+  status: NOT_STARTED
+  dependencies:
+  - RES-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T08.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T09
+  section_id: 06_results
+  title: Robustness summary
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: RESULT_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - RES-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T09.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T10
+  section_id: 06_results
+  title: Merge Results
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_MERGE
+  status: NOT_STARTED
+  dependencies:
+  - RES-T02
+  - RES-T03
+  - RES-T04
+  - RES-T05
+  - RES-T06
+  - RES-T07
+  - RES-T08
+  - RES-T09
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T10.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T11
+  section_id: 06_results
+  title: Numeric audit
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVIEW
+  status: NOT_STARTED
+  dependencies:
+  - RES-T10
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T11.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T12
+  section_id: 06_results
+  title: Claim audit
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVIEW
+  status: NOT_STARTED
+  dependencies:
+  - RES-T10
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T12.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T13
+  section_id: 06_results
+  title: Human-guided revision
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVISION
+  status: NOT_STARTED
+  dependencies:
+  - RES-T11
+  - RES-T12
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T13.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T14
+  section_id: 06_results
+  title: Working-draft approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_WORKING_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - RES-T13
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T14.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T14F
+  section_id: 06_results
+  title: Final approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_FINAL_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - RES-T14
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T14F.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RES-T15
+  section_id: 06_results
+  title: LaTeX export
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LATEX_EXPORT
+  status: NOT_STARTED
+  dependencies:
+  - RES-T14F
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/06_results/draft_parts/RES-T15.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.

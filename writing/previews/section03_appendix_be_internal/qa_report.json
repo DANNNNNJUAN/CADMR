@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "PAPER-SECTION03-APPENDIX-BE-INTERNAL-PREVIEW",
+  "pdf_path": "output/pdf/cadmr_section03_appendices_be_internal_preview.pdf",
+  "pdf_sha256": "5cfe45775c5be72185388eec42ca6dd945a23c9d9f24a4085ff1373fad96ca94",
+  "tex_path": "overleaf_preview/sections/03_appendix_be_internal.tex",
+  "tex_sha256": "23e0122cf77ed2602c8c2ccc31f09c61c25574351911a6b5c39e04b2ca21c0ec",
+  "source_section03_sha256": "6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de",
+  "source_appendix_sha256": "706477945840d4f157075cf1e561a68ed52c6f4011ca42cd937bba5707f2d1a8",
+  "page_count": 13,
+  "checks": {
+    "page_count_at_least_6": true,
+    "section03_heading_present": true,
+    "appendix_b_heading_present": true,
+    "appendix_e_heading_present": true,
+    "internal_preview_boundary_present": true,
+    "no_not_ready_placeholder": true
+  },
+  "text_qa_status": "PASS",
+  "visual_qa_status": "PASS",
+  "visual_checks": {
+    "all_pages_rendered": true,
+    "no_blank_pages": true,
+    "no_text_or_table_clipping": true,
+    "no_overlapping_elements": true,
+    "display_equations_readable": true
+  },
+  "final_approval": false,
+  "overleaf_ready": false
+}

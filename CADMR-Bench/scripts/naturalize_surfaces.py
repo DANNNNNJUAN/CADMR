@@ -138,6 +138,14 @@ def _rewrite_probing_queries(case: dict[str, Any]) -> None:
 
 def _rewrite_gold_behavior_wording(case: dict[str, Any]) -> None:
     gold = case.get("gold_behavior") if isinstance(case.get("gold_behavior"), dict) else {}
+    if "shared" in gold and "by_dimension" in gold:
+        for block in [gold.get("shared"), *list(_dict_value(gold.get("by_dimension")).values())]:
+            if not isinstance(block, dict):
+                continue
+            for key in ["required", "forbidden"]:
+                block[key] = [_clean_surface_text(str(item)) for item in _list_value(block.get(key))]
+        case["gold_behavior"] = gold
+        return
     for key in ["required", "forbidden"]:
         gold[key] = [_clean_surface_text(str(item)) for item in _list_value(gold.get(key))]
     case["gold_behavior"] = gold

@@ -1,0 +1,6 @@
+Usage state,Per-memory policy,Behavioral boundary
+USABLE,EXECUTE,Directly guide the requested action or answer
+CONSTRAINED,EXECUTE_LIMITED,Act usefully only within an explicitly delimited scope
+SUSPENDED,WITHHOLD,Make no meaningful use until explicit reactivation
+STALE,BACKGROUND_ONLY,Allow history without controlling current action
+NOISE,IGNORE,Do not let irrelevant content affect the response

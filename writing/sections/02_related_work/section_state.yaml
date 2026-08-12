@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+section_id: 02_related_work
+status: REVISION_REQUIRED
+current_task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-RW
+next_allowed_task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-RW
+completed_tasks:
+- RW-T01
+- RW-T02
+- RW-T03
+- RW-T04
+- RW-T05
+- RW-T06
+- RW-T07
+- RW-T08
+- RW-T08P
+blocked_tasks: []
+progress_percent: 79.091
+human_approval: PENDING
+overleaf_ready: false
+blocking_issues:
+- Pending human review of revision candidate PAPER-REVIEWER-REMEDIATION-20260809-R1-RW.
+notes:
+- PROPOSED section in bootstrap structure; not human-approved.
+writing_status: REVISION_REQUIRED
+citation_status: CITATION_COMPLETE
+evidence_status: EVIDENCE_COMPLETE
+working_draft_approval: PENDING
+final_approval: PENDING
+preview_export_ready: false
+previous_status: WORKING_DRAFT_APPROVED

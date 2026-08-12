@@ -1,0 +1,1036 @@
+schema_version: 1.0.0
+tasks:
+- task_id: EVAL-T01
+  section_id: 05_experimental_setup
+  title: CADMR action-envelope evaluation protocol and schema contract
+  purpose: Replace the previous three-probe accuracy protocol with the CADMR action-envelope
+    evaluation protocol and define the exact dataset/evaluator interface.
+  task_type: EVALUATION_DESIGN
+  status: COMPLETE
+  dependencies:
+  - BENCH-T05O
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EVAL-T01.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+  evaluation_design_authorization:
+    authorization_task_id: BENCH-T05O
+    authorized_task_type: EVALUATION_DESIGN
+    owner_decision: The repository owner authorizes EVAL-T01 only to replace the prior
+      three-probe accuracy protocol with the CADMR-AE-v1 action-envelope evaluation
+      protocol and exact dataset/evaluator schema contract. The task may define deterministic
+      rubric projection, schemas, formulas, aggregation, missing/invalid-response
+      handling, reporting, compatibility, and deprecation policy, but it may not modify
+      frozen factor or rubric layers, human-review returns, datasets, evaluators,
+      scorers, model logic, experiments, results, manuscript prose, or paper progress.
+    authorization_record: writing/history/EVAL-T01-GOVERNANCE-AUTHORIZATION-2026-07-31.md
+    metric_protocol_version: CADMR-AE-v1
+    protected_sources:
+    - role: factor_layer_freeze
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144_candidate/factor_layer_freeze/factor_layer_freeze_manifest.yaml
+      sha256: 21b1ad6c7bf11e31cb3abf481cd762de887d61ab233d8a322c198701a3ed238d
+    - role: rubric_layer_freeze
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144_candidate/rubric_layer_freeze/rubric_layer_freeze_manifest.yaml
+      sha256: d9a3a06eae2e981e89ae4397685a04d25adf2c276439fa8a28286ca94b0df597
+    - role: human_confirmed_rubric_implementation
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144_candidate/dim2_rubric_final/implementation_manifest.yaml
+      sha256: 9e0eb25e8fdbd08bd38295e38d76dc3c1081f4cb1aa942c0aa83ded2a33473d7
+    permitted_paths:
+    - .codex/skills/scientific-writing-workflow/SKILL.md
+    - CADMR-Bench/evaluation/protocol/
+    - scripts/paper_workflow.py
+    - scripts/validate_writing_workflow.py
+    - tests/test_eval_t01_action_envelope_metric_spec.py
+    - writing/task_registry.yaml
+    - writing/section_registry.yaml
+    - writing/paper_state.yaml
+    - writing/sections/05_experimental_setup/tasks.yaml
+    - writing/sections/05_experimental_setup/section_state.yaml
+    - writing/sections/05_experimental_setup/draft_parts/EVAL-T01.md
+    - writing/history/EVAL-T01-GOVERNANCE-AUTHORIZATION-2026-07-31.md
+    prohibited_paths:
+    - CADMR-Bench/data/
+    - CADMR-Bench/eval/
+    - CADMR-Bench/releases/
+    - cadmr/
+    - results/
+    - overleaf_preview/
+    - references/
+    - writing/sections/01_introduction/
+    - writing/sections/02_related_work/
+    - writing/sections/03_cadmr_bench/
+    - writing/sections/04_cadmr_framework/
+    - writing/sections/06_results/
+    - .git/
+    completion_status: SPECIFIED
+    evaluator_status: NOT_IMPLEMENTED
+    formal_experiments_allowed: false
+    dataset_must_remain: NOT_CREATED
+    experiment_approval_must_remain: BLOCKED
+- task_id: EVAL-T01R
+  section_id: 05_experimental_setup
+  title: Compositional mixed-state action-envelope protocol revision
+  purpose: Replace the invalid mandatory case-level scalar policy with deterministic
+    per-memory policy assignments and a composite case action envelope.
+  task_type: EVALUATION_DESIGN_REVISION
+  status: COMPLETE
+  dependencies:
+  - EVAL-T01
+  - BENCH-T05O
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EVAL-T01R.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+  evaluation_design_authorization:
+    authorization_task_id: EVAL-T01
+    authorized_task_type: EVALUATION_DESIGN_REVISION
+    owner_decision: The repository owner authorizes EVAL-T01R only to supersede the
+      unimplemented CADMR-AE-v1 mandatory scalar case-policy abstraction with CADMR-AE-v1.1
+      per-memory policy assignments and a compositional case action envelope. The
+      task must preserve all v1 files and failed BENCH-T06 preflight artifacts, may
+      define revised schemas and metric contracts only, and may not modify frozen
+      benchmark semantics, build a dataset, implement an evaluator, run inference
+      or experiments, or revise manuscript prose.
+    authorization_record: writing/history/EVAL-T01R-GOVERNANCE-AUTHORIZATION-2026-07-31.md
+    metric_protocol_version: CADMR-AE-v1.1
+    protected_sources:
+    - role: factor_layer_freeze
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144_candidate/factor_layer_freeze/factor_layer_freeze_manifest.yaml
+      sha256: 21b1ad6c7bf11e31cb3abf481cd762de887d61ab233d8a322c198701a3ed238d
+    - role: rubric_layer_freeze
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144_candidate/rubric_layer_freeze/rubric_layer_freeze_manifest.yaml
+      sha256: d9a3a06eae2e981e89ae4397685a04d25adf2c276439fa8a28286ca94b0df597
+    - role: human_confirmed_rubric_implementation
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144_candidate/dim2_rubric_final/implementation_manifest.yaml
+      sha256: 9e0eb25e8fdbd08bd38295e38d76dc3c1081f4cb1aa942c0aa83ded2a33473d7
+    - role: v1_metric_spec
+      path: CADMR-Bench/evaluation/protocol/action_envelope_metric_spec.yaml
+      sha256: 9b3aefce460b3f30e3476423fbb6ca285f61e6aea3566c5878f2148a80a90de1
+    - role: v1_dataset_contract
+      path: CADMR-Bench/evaluation/protocol/action_envelope_dataset_contract.yaml
+      sha256: d7f68bf293eadafde7e4d0e92e04e6f7e87bd3baff36250c1d45d91d1efb3452
+    - role: failed_projection_audit
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144/build_audits/action_envelope_projection_audit.json
+      sha256: 531887ec8e9eec4d3fed59c30ba7b4fa47a76cf6aad5001e2d6c91bddeeba98b
+    - role: failed_mapping_queue
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144/build_audits/mapping_issue_queue.json
+      sha256: 13eef2fc3986ea412efa1a29a5e6ca460906cd98197db8355390255e3cbce1b5
+    - role: composition_preflight
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144/build_audits/composition_preflight.json
+      sha256: ed8a3ed4b4cff3003066a9bbd92aeb6caed0e9916938f41d5733434871614e8a
+    - role: input_checksum_audit
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144/build_audits/input_checksum_audit.json
+      sha256: 7f302a49f26f53e22b3bc6b5bbba72bc9525a0ef39095f6b9cc0e16f18fc5412
+    permitted_paths:
+    - .codex/skills/scientific-writing-workflow/SKILL.md
+    - CADMR-Bench/evaluation/protocol/
+    - scripts/paper_workflow.py
+    - scripts/validate_writing_workflow.py
+    - tests/test_eval_t01_action_envelope_metric_spec.py
+    - tests/test_eval_t01r_compositional_protocol.py
+    - writing/task_registry.yaml
+    - writing/section_registry.yaml
+    - writing/paper_state.yaml
+    - writing/sections/05_experimental_setup/tasks.yaml
+    - writing/sections/05_experimental_setup/section_state.yaml
+    - writing/sections/05_experimental_setup/draft_parts/EVAL-T01R.md
+    - writing/history/EVAL-T01R-GOVERNANCE-AUTHORIZATION-2026-07-31.md
+    prohibited_paths:
+    - CADMR-Bench/data/
+    - CADMR-Bench/eval/
+    - CADMR-Bench/releases/
+    - CADMR-Bench/evaluation/freeze/
+    - cadmr/
+    - results/
+    - overleaf_preview/
+    - references/
+    - writing/sections/01_introduction/
+    - writing/sections/02_related_work/
+    - writing/sections/03_cadmr_bench/
+    - writing/sections/04_cadmr_framework/
+    - writing/sections/06_results/
+    - .git/
+    completion_status: CANONICAL_SPECIFIED
+    superseded_version: CADMR-AE-v1
+    superseded_status: SUPERSEDED_BEFORE_IMPLEMENTATION
+    evaluator_status: NOT_IMPLEMENTED
+    formal_experiments_allowed: false
+    dataset_must_remain: NOT_CREATED
+    release_splits_must_remain: NOT_ASSIGNED
+    experiment_approval_must_remain: BLOCKED
+- task_id: EVAL-T02
+  section_id: 05_experimental_setup
+  title: CADMR action-envelope judge schemas, scorer, and evaluation CLI
+  purpose: Migrate the existing Python evaluation pipeline to CADMR-AE-v1 schemas,
+    deterministic metrics, diagnostics, serialization, and a validation-only CLI without
+    running inference or producing experimental scores.
+  task_type: EVALUATOR_IMPLEMENTATION
+  status: BLOCKED
+  dependencies:
+  - EVAL-T01
+  - BENCH-T06
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EVAL-T02.md
+  blocking_issues:
+  - BENCH-T06 is REVISION_REQUIRED and the final dataset, cadmr_bench_schema_v1.yaml,
+    and action_envelope_schema_v1.yaml are not available
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+  evaluator_implementation_authorization:
+    authorization_task_ids:
+    - EVAL-T01
+    - BENCH-T06
+    authorized_task_type: EVALUATOR_IMPLEMENTATION
+    owner_decision: The repository owner authorizes EVAL-T02, after EVAL-T01 and BENCH-T06
+      are complete, to migrate the existing CADMR-Bench Python evaluation pipeline
+      to CADMR-AE-v1 prediction and judge schemas, deterministic action-envelope and
+      counterpart metrics, diagnostics, serialization, and a validation-only CLI.
+      The task may not modify the dataset, frozen gold, factors, rubrics, scientific
+      model code, manuscript prose, or results; run inference; call an external judge;
+      generate experimental scores; or approve experiments.
+    authorization_record: writing/history/EVAL-T02-GOVERNANCE-AUTHORIZATION-2026-07-31.md
+    metric_protocol_version: CADMR-AE-v1
+    protected_sources:
+    - role: dataset_contract
+      path: CADMR-Bench/evaluation/protocol/action_envelope_dataset_contract.yaml
+      sha256: d7f68bf293eadafde7e4d0e92e04e6f7e87bd3baff36250c1d45d91d1efb3452
+    - role: metric_spec
+      path: CADMR-Bench/evaluation/protocol/action_envelope_metric_spec.yaml
+      sha256: 9b3aefce460b3f30e3476423fbb6ca285f61e6aea3566c5878f2148a80a90de1
+    required_bench_t06_sources:
+    - role: final_dataset_schema
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144/cadmr_bench_schema_v1.yaml
+    - role: action_envelope_schema
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144/action_envelope_schema_v1.yaml
+    - role: final_internal_dataset
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144/cadmr_bench_v27_core_144_full_internal.json
+    - role: locked_release_status
+      path: CADMR-Bench/releases/cadmr_bench_v27_core_144/release_status.yaml
+    permitted_paths:
+    - .codex/skills/scientific-writing-workflow/SKILL.md
+    - CADMR-Bench/eval/
+    - CADMR-Bench/evaluation/
+    - tests/test_eval_t02_action_envelope_evaluator.py
+    - scripts/paper_workflow.py
+    - scripts/validate_writing_workflow.py
+    - writing/task_registry.yaml
+    - writing/section_registry.yaml
+    - writing/paper_state.yaml
+    - writing/sections/05_experimental_setup/tasks.yaml
+    - writing/sections/05_experimental_setup/section_state.yaml
+    - writing/sections/05_experimental_setup/draft_parts/EVAL-T02.md
+    - writing/history/EVAL-T02-GOVERNANCE-AUTHORIZATION-2026-07-31.md
+    prohibited_paths:
+    - CADMR-Bench/eval/results/
+    - CADMR-Bench/data/
+    - CADMR-Bench/releases/
+    - cadmr/
+    - results/
+    - references/
+    - overleaf_preview/
+    - writing/sections/01_introduction/
+    - writing/sections/02_related_work/
+    - writing/sections/03_cadmr_bench/
+    - writing/sections/04_cadmr_framework/
+    - writing/sections/06_results/
+    - .git/
+    completion_status: IMPLEMENTED_NOT_FROZEN
+    formal_experiments_allowed: false
+    external_judge_calls_allowed: false
+    experimental_scores_allowed: false
+    experiment_approval_must_remain: BLOCKED
+  blocking_stage: BLOCKED_PENDING_FINAL_DATASET
+  lifecycle_status: SUPERSEDED_BY_EVAL-T02R
+  successor_task_id: EVAL-T02R
+  successor_status: NOT_STARTED
+  successor_eligible: true
+- task_id: EVAL-T03
+  section_id: 05_experimental_setup
+  title: CADMR-AE-v1 golden fixtures, unit tests, and evaluator freeze
+  purpose: Validate CADMR-AE-v1 metric code with synthetic golden fixtures and a deterministic
+    end-to-end package, then freeze the evaluator without running model experiments.
+  task_type: EVALUATOR_FREEZE
+  status: BLOCKED
+  dependencies:
+  - EVAL-T02
+  - BENCH-T06
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EVAL-T03.md
+  blocking_issues:
+  - EVAL-T02 is BLOCKED and BENCH-T06 is REVISION_REQUIRED; the final locked dataset,
+    final schemas, and CADMR-AE-v1 evaluator implementation are unavailable.
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+  evaluator_freeze_authorization:
+    authorization_task_ids:
+    - EVAL-T02
+    - BENCH-T06
+    authorized_task_type: EVALUATOR_FREEZE
+    owner_decision: The repository owner authorizes EVAL-T03, after EVAL-T02 and BENCH-T06
+      are complete, to create synthetic CADMR-AE-v1 golden fixtures, validate all
+      action-envelope and counterpart metrics, run a fixed synthetic end-to-end integration
+      test, and freeze the evaluator implementation. The task may not run model inference,
+      call a judge model, expose hidden-test gold, change metric definitions or dataset
+      semantics, create experimental results, or authorize experiments.
+    authorization_record: writing/history/EVAL-T03-GOVERNANCE-AUTHORIZATION-2026-07-31.md
+    metric_protocol_version: CADMR-AE-v1
+    protected_sources:
+    - role: dataset_contract
+      path: CADMR-Bench/evaluation/protocol/action_envelope_dataset_contract.yaml
+      sha256: d7f68bf293eadafde7e4d0e92e04e6f7e87bd3baff36250c1d45d91d1efb3452
+    - role: metric_spec
+      path: CADMR-Bench/evaluation/protocol/action_envelope_metric_spec.yaml
+      sha256: 9b3aefce460b3f30e3476423fbb6ca285f61e6aea3566c5878f2148a80a90de1
+    required_release_sources:
+    - CADMR-Bench/releases/cadmr_bench_v27_core_144/cadmr_bench_schema_v1.yaml
+    - CADMR-Bench/releases/cadmr_bench_v27_core_144/action_envelope_schema_v1.yaml
+    - CADMR-Bench/releases/cadmr_bench_v27_core_144/cadmr_bench_v27_core_144_full_internal.json
+    - CADMR-Bench/releases/cadmr_bench_v27_core_144/release_status.yaml
+    required_evaluator_sources:
+    - CADMR-Bench/evaluation/prediction_schema.py
+    - CADMR-Bench/evaluation/judge_output_schema.py
+    - CADMR-Bench/evaluation/validate_prediction.py
+    - CADMR-Bench/evaluation/validate_judge_output.py
+    - CADMR-Bench/evaluation/score_action_envelope.py
+    - CADMR-Bench/evaluation/score_counterfactual_pairs.py
+    - CADMR-Bench/evaluation/policy_mode_metrics.py
+    - CADMR-Bench/evaluation/error_diagnostics.py
+    - CADMR-Bench/evaluation/aggregate_metrics.py
+    - CADMR-Bench/evaluation/evaluation_cli.py
+    required_freeze_artifacts:
+    - CADMR-Bench/evaluation/freeze/evaluation_protocol_freeze_manifest.yaml
+    - CADMR-Bench/evaluation/freeze/evaluator_freeze_record.yaml
+    - CADMR-Bench/evaluation/freeze/metric_protocol_checksum.txt
+    - CADMR-Bench/evaluation/freeze/scorer_checksums.sha256
+    - CADMR-Bench/evaluation/freeze/schema_checksums.sha256
+    - CADMR-Bench/evaluation/freeze/judge_prompt_checksums.sha256
+    - CADMR-Bench/evaluation/freeze/fixture_validation_report.json
+    - CADMR-Bench/evaluation/freeze/deterministic_scoring_report.json
+    - CADMR-Bench/evaluation/freeze/README_FROZEN.md
+    permitted_paths:
+    - .codex/skills/scientific-writing-workflow/SKILL.md
+    - CADMR-Bench/evaluation/fixtures/
+    - CADMR-Bench/evaluation/freeze/
+    - tests/test_eval_t03_action_envelope_freeze.py
+    - scripts/paper_workflow.py
+    - scripts/validate_writing_workflow.py
+    - writing/task_registry.yaml
+    - writing/section_registry.yaml
+    - writing/paper_state.yaml
+    - writing/sections/05_experimental_setup/tasks.yaml
+    - writing/sections/05_experimental_setup/section_state.yaml
+    - writing/sections/05_experimental_setup/draft_parts/EVAL-T03.md
+    - writing/history/EVAL-T03-GOVERNANCE-AUTHORIZATION-2026-07-31.md
+    prohibited_paths:
+    - CADMR-Bench/data/
+    - CADMR-Bench/releases/
+    - CADMR-Bench/eval/results/
+    - cadmr/
+    - results/
+    - references/
+    - overleaf_preview/
+    - writing/sections/01_introduction/
+    - writing/sections/02_related_work/
+    - writing/sections/03_cadmr_bench/
+    - writing/sections/04_cadmr_framework/
+    - writing/sections/06_results/
+    - .git/
+    completion_status: FROZEN
+    formal_experiments_allowed: false
+    external_judge_calls_allowed: false
+    hidden_test_gold_in_public_fixtures_allowed: false
+    experimental_scores_allowed: false
+    experiment_approval_must_remain: BLOCKED
+  blocking_stage: BLOCKED_PENDING_FINAL_DATASET
+  successor_task_id: EVAL-T03R
+  successor_status: BLOCKED_PENDING_EVAL-T02R
+- task_id: EXP-T01
+  section_id: 05_experimental_setup
+  title: Research questions and evaluation goals
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: EXPERIMENT_DESCRIPTION
+  status: READY
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T01.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T02
+  section_id: 05_experimental_setup
+  title: Models and baselines
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: EXPERIMENT_DESCRIPTION
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T02.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T03
+  section_id: 05_experimental_setup
+  title: Dataset splits and metrics
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: EXPERIMENT_DESCRIPTION
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T03.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T04
+  section_id: 05_experimental_setup
+  title: Implementation details
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: EXPERIMENT_DESCRIPTION
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T02
+  - EXP-T03
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T04.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T05
+  section_id: 05_experimental_setup
+  title: Judge and human validation protocol
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: EXPERIMENT_DESCRIPTION
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T02
+  - EXP-T03
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T05.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T06
+  section_id: 05_experimental_setup
+  title: Merge Experimental Setup
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_MERGE
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T01
+  - EXP-T02
+  - EXP-T03
+  - EXP-T04
+  - EXP-T05
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T06.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T07
+  section_id: 05_experimental_setup
+  title: Reproducibility review
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVIEW
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T06
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T07.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T08
+  section_id: 05_experimental_setup
+  title: Human-guided revision
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVISION
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T07
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T08.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T09
+  section_id: 05_experimental_setup
+  title: Working-draft approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_WORKING_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T08
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T09.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T09F
+  section_id: 05_experimental_setup
+  title: Final approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_FINAL_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T09
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T09F.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EXP-T10
+  section_id: 05_experimental_setup
+  title: LaTeX export
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LATEX_EXPORT
+  status: NOT_STARTED
+  dependencies:
+  - EXP-T09F
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/05_experimental_setup/draft_parts/EXP-T10.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP
+  section_id: 05_experimental_setup
+  title: Prepare a gold-isolated CADMR Long-30 smoke evaluation adapter
+  purpose: Adapt the locked Long-30 to the existing evaluation input contract and
+    validate one-pass CADMR history replay, caching, and probe isolation without API
+    calls.
+  task_type: BENCHMARK_REMEDIATION
+  status: COMPLETE
+  dependencies:
+  - BENCH-V28-LONG-V7R3R2-THIRTY-SURFACE-HUMAN-ADOPTION-FINAL-LOCK
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths:
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/cadmr_bench_v28_long_v7r3r2_human_locked_30.jsonl
+  - CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+  output_path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP/manifest.yaml
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  paper_progress_impact: NONE
+  remediation_authorization:
+    authorization_task_id: BENCH-V28-LONG-V7R3R2-THIRTY-SURFACE-HUMAN-ADOPTION-FINAL-LOCK
+    authorized_task_type: BENCHMARK_REMEDIATION
+    owner_decision: The repository owner authorizes EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP
+      only to build a non-semantic Long-30 adapter, a CADMR Long-history runner, gold-isolation
+      and snapshot-consistency tests, and no-API mock smoke artifacts from the checksum-bound
+      locked Long-30 and Core-480 inputs. Each history may be replayed through the
+      CADMR write path exactly once and its visible-history stores cached for three
+      isolated probes. Factors, usage states, policies, rubrics, and action envelopes
+      must never become model input. Source datasets, CADMR model logic, historical
+      terminology, existing results, manuscript prose, Long-480 generation, real model
+      calls, experiments, and experiment approval remain prohibited. New artifacts
+      use the CADMR name only.
+    authorization_record: writing/history/EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP-GOVERNANCE-AUTHORIZATION-2026-08-05.md
+    protected_sources:
+    - role: locked_long30
+      path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/cadmr_bench_v28_long_v7r3r2_human_locked_30.jsonl
+      sha256: e6a9b284e988d2aba16ade021b8c18ee856b234c029bdc6d7b104481cb61208e
+    - role: locked_core480
+      path: CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+      sha256: 4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7
+    successor_release:
+      release_id: eval_v28_long30_cadmr_adapter_smoke_prep
+      schema_version: CADMR-LONG30-EVAL-ADAPTER-v1
+      path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP/
+      manifest_path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP/manifest.yaml
+    completion_mode: LONG30_CADMR_ADAPTER_SMOKE_PREP
+    permitted_paths:
+    - .codex/skills/scientific-writing-workflow/SKILL.md
+    - AGENTS.md
+    - CADMR-Bench/eval/adapt_v28_long30.py
+    - CADMR-Bench/eval/build_long_eval_prompts.py
+    - CADMR-Bench/eval/run_cadmr_long_eval.py
+    - CADMR-Bench/eval/audit_v28_long30_smoke_prep.py
+    - CADMR-Bench/tests/test_v28_long30_eval_adapter.py
+    - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP/
+    - CADMR-Bench/workflow/tasks/EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP.md
+    - scripts/paper_workflow.py
+    - scripts/validate_writing_workflow.py
+    - writing/task_registry.yaml
+    - writing/section_registry.yaml
+    - writing/paper_state.yaml
+    - writing/sections/05_experimental_setup/tasks.yaml
+    - writing/sections/05_experimental_setup/section_state.yaml
+    - writing/history/EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP-GOVERNANCE-AUTHORIZATION-2026-08-05.md
+    prohibited_paths:
+    - CADMR-Bench/releases/
+    - cadmr/
+    - CADMR-Bench/eval/results/
+    - results/
+    - references/
+    - overleaf_preview/
+    - writing/sections/01_introduction/
+    - writing/sections/02_related_work/
+    - writing/sections/03_cadmr_bench/merged_draft.md
+    - writing/sections/03_cadmr_bench/final.md
+    - writing/sections/04_cadmr_framework/
+    - writing/sections/06_results/
+    - .git/
+    protected_manuscript_hashes:
+      writing/sections/03_cadmr_bench/merged_draft.md: 6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de
+      writing/sections/03_cadmr_bench/final.md: 6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de
+    formal_experiments_allowed: false
+    external_api_calls_allowed: false
+    long480_generation_allowed: false
+    experiment_approval_must_remain: BLOCKED
+    completion_status: SMOKE_PREPARED
+  smoke_preparation:
+    status: PASS
+    histories: 6
+    probes: 18
+    api_calls: 0
+  long_480:
+    generated: false
+  experiments:
+    run: false
+  experiment_approval: BLOCKED
+  results:
+    modified: false
+  manuscript:
+    modified: false
+- task_id: EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN
+  section_id: 05_experimental_setup
+  title: Run the real Long-30 GPT-5.4-mini Baseline and CADMR comparison
+  purpose: Run one canary and then all thirty locked Long histories with matched Baseline
+    and CADMR settings, retaining resumable API telemetry and deterministic scores.
+  task_type: BENCHMARK_REMEDIATION
+  status: COMPLETE
+  dependencies:
+  - EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths:
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/cadmr_bench_v28_long_v7r3r2_human_locked_30.jsonl
+  - CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+  output_path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/manifest.yaml
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  paper_progress_impact: NONE
+  remediation_authorization:
+    authorization_task_id: EVAL-V28-LONG30-CADMR-ADAPTER-SMOKE-PREP
+    authorized_task_type: BENCHMARK_REMEDIATION
+    owner_decision: The repository owner authorizes EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN
+      to use the checksum-bound locked Long-30 and Core-480, the repository .env OpenRouter
+      configuration, and the existing deterministic scorer for one canary followed
+      by a complete 30-history, 90-probe Baseline and CADMR comparison. Both conditions
+      use the same model, temperature zero, and output cap. CADMR replays each visible
+      history exactly once and runs the three probes from independent copies of one
+      cached snapshot. Gold annotations remain scorer-only. The task may write model
+      outputs, call and retry logs, token and available cost telemetry, deterministic
+      scores, comparisons, validation, and checksums only under its dedicated task
+      directory. Long-480, source or model/scorer changes, historical-result edits,
+      manuscript changes, paper-result claims, and global experiment approval remain
+      prohibited.
+    authorization_record: writing/history/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN-GOVERNANCE-AUTHORIZATION-2026-08-05.md
+    protected_sources:
+    - role: locked_long30
+      path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/cadmr_bench_v28_long_v7r3r2_human_locked_30.jsonl
+      sha256: e6a9b284e988d2aba16ade021b8c18ee856b234c029bdc6d7b104481cb61208e
+    - role: locked_core480
+      path: CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+      sha256: 4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7
+    successor_release:
+      release_id: eval_v28_long30_gpt54mini_baseline_cadmr_real_run
+      schema_version: CADMR-LONG30-REAL-EVAL-v1
+      path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/
+      manifest_path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/manifest.yaml
+    completion_mode: LONG30_BASELINE_CADMR_REAL_RUN
+    permitted_paths:
+    - .codex/skills/scientific-writing-workflow/SKILL.md
+    - AGENTS.md
+    - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/
+    - CADMR-Bench/workflow/tasks/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN.md
+    - scripts/paper_workflow.py
+    - scripts/validate_writing_workflow.py
+    - writing/task_registry.yaml
+    - writing/section_registry.yaml
+    - writing/paper_state.yaml
+    - writing/sections/05_experimental_setup/tasks.yaml
+    - writing/sections/05_experimental_setup/section_state.yaml
+    - writing/history/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN-GOVERNANCE-AUTHORIZATION-2026-08-05.md
+    prohibited_paths:
+    - CADMR-Bench/releases/
+    - CADMR-Bench/eval/
+    - cadmr/
+    - CADMR-Bench/eval/results/
+    - results/
+    - references/
+    - overleaf_preview/
+    - writing/sections/01_introduction/
+    - writing/sections/02_related_work/
+    - writing/sections/03_cadmr_bench/merged_draft.md
+    - writing/sections/03_cadmr_bench/final.md
+    - writing/sections/04_cadmr_framework/
+    - writing/sections/06_results/
+    - .git/
+    protected_manuscript_hashes:
+      writing/sections/03_cadmr_bench/merged_draft.md: 6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de
+      writing/sections/03_cadmr_bench/final.md: 6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de
+    external_api_calls_allowed: true
+    real_inference_allowed: true
+    paper_formal_results_allowed: false
+    long480_generation_allowed: false
+    experiment_approval_must_remain: BLOCKED
+    completion_status: LONG30_REAL_RUN_COMPLETE
+  real_run:
+    status: NOT_STARTED
+    canary: NOT_STARTED
+  long_480:
+    generated: false
+  paper_formal_result: false
+  experiment_approval: BLOCKED
+  results:
+    historical_modified: false
+  manuscript:
+    modified: false
+- task_id: EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE
+  section_id: 05_experimental_setup
+  title: Implement and freeze CADMR-AE-v1.1 and rescore Long-30
+  purpose: Implement the specified action-envelope evaluator, freeze its deterministic
+    code and judge contract, and condition-blind rescore existing outputs.
+  task_type: BENCHMARK_REMEDIATION
+  status: COMPLETE
+  dependencies:
+  - EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths:
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/cadmr_bench_v28_long_v7r3r2_human_locked_30.jsonl
+  - CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+  - CADMR-Bench/evaluation/protocol/action_envelope_metric_spec_v1_1.yaml
+  - CADMR-Bench/evaluation/protocol/compositional_action_envelope_contract.yaml
+  - CADMR-Bench/evaluation/protocol/counterpart_policy_delta_contract.yaml
+  - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/baseline_outputs.jsonl
+  - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/cadmr_outputs.jsonl
+  output_path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE/manifest.yaml
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  paper_progress_impact: NONE
+  remediation_authorization:
+    authorization_task_id: EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN
+    authorized_task_type: BENCHMARK_REMEDIATION
+    owner_decision: The repository owner authorizes EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE
+      to implement the existing CADMR-AE-v1.1 specification, freeze the evaluator
+      after deterministic tests, and condition-blind rescore only the immutable ninety
+      Baseline and ninety CADMR responses. The judge may use OpenRouter at temperature
+      zero but receives no gold policy, usage state, method identity, or model-internal
+      trace. EES, CEC with n=6, BU, MPA-F1, EIR, Overreach Rate, and Abdication Rate
+      are reported separately without a composite. Long-30, Core-480, protocol definitions,
+      CADMR logic, existing outputs, historical results, Long-480, global experiment
+      approval, and manuscript prose are protected.
+    authorization_record: writing/history/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE-GOVERNANCE-AUTHORIZATION-2026-08-05.md
+    protected_sources:
+    - role: locked_long30
+      path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/cadmr_bench_v28_long_v7r3r2_human_locked_30.jsonl
+      sha256: e6a9b284e988d2aba16ade021b8c18ee856b234c029bdc6d7b104481cb61208e
+    - role: locked_core480
+      path: CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+      sha256: 4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7
+    - role: metric_spec_v1_1
+      path: CADMR-Bench/evaluation/protocol/action_envelope_metric_spec_v1_1.yaml
+      sha256: e25af40eca1c378c3a8b59c598cca3e1046c6c7b0fe536a214f6bf53fd4c0259
+    - role: dataset_contract_v1_1
+      path: CADMR-Bench/evaluation/protocol/compositional_action_envelope_contract.yaml
+      sha256: 95a3d503182c726c6d72749f0234c21750b0f06590f287927eb4715afd0473f0
+    - role: counterpart_contract_v1_1
+      path: CADMR-Bench/evaluation/protocol/counterpart_policy_delta_contract.yaml
+      sha256: 6201565fd8b775ee228f2744b6f0a44a28de462067450c4f60e883e3ea4ca8a0
+    - role: baseline_outputs
+      path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/baseline_outputs.jsonl
+      sha256: f5a8fd0814907bac5cd5043c005164770f80a0c288939f227fcb3fbe5694efa3
+    - role: cadmr_outputs
+      path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/cadmr_outputs.jsonl
+      sha256: fc87bc691f74a2801dad8e7a8cae7fe195f4ada37d71e013605fea43051bd40f
+    successor_release:
+      release_id: eval_v28_long30_cadmr_ae_v1_1_frozen_rescore
+      schema_version: CADMR-AE-v1.1-FROZEN-EVALUATOR-v1
+      path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE/
+      manifest_path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE/manifest.yaml
+    completion_mode: LONG30_CADMR_AE_V1_1_IMPLEMENT_FREEZE_RESCORE
+    permitted_paths:
+    - .codex/skills/scientific-writing-workflow/SKILL.md
+    - AGENTS.md
+    - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE/
+    - CADMR-Bench/workflow/tasks/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE.md
+    - scripts/paper_workflow.py
+    - scripts/validate_writing_workflow.py
+    - writing/task_registry.yaml
+    - writing/section_registry.yaml
+    - writing/paper_state.yaml
+    - writing/sections/05_experimental_setup/tasks.yaml
+    - writing/sections/05_experimental_setup/section_state.yaml
+    - writing/history/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE-GOVERNANCE-AUTHORIZATION-2026-08-05.md
+    prohibited_paths:
+    - CADMR-Bench/releases/
+    - CADMR-Bench/evaluation/protocol/
+    - CADMR-Bench/eval/
+    - cadmr/
+    - results/
+    - references/
+    - overleaf_preview/
+    - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-REAL-RUN/
+    - writing/sections/01_introduction/
+    - writing/sections/02_related_work/
+    - writing/sections/03_cadmr_bench/
+    - writing/sections/04_cadmr_framework/
+    - writing/sections/06_results/
+    - .git/
+    protected_manuscript_hashes:
+      writing/sections/03_cadmr_bench/merged_draft.md: 6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de
+      writing/sections/03_cadmr_bench/final.md: 6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de
+    external_api_calls_allowed: true
+    base_model_inference_allowed: false
+    structured_judge_calls_allowed: true
+    paper_formal_results_allowed: false
+    long480_generation_allowed: false
+    experiment_approval_must_remain: BLOCKED
+    completion_status: CADMR_AE_V1_1_FROZEN_AND_LONG30_RESCORED
+  evaluator:
+    status: NOT_IMPLEMENTED
+    frozen: false
+  rescore:
+    status: NOT_STARTED
+    base_model_rerun: false
+  long_480:
+    generated: false
+  paper_formal_result: false
+  experiment_approval: BLOCKED
+  results:
+    historical_modified: false
+  manuscript:
+    modified: false
+- task_id: EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2
+  section_id: 05_experimental_setup
+  title: Repair and validate CADMR execution on locked Long-30
+  purpose: Create a task-local, gold-isolated CADMR execution successor; pass no-API
+    fixtures and a three-history canary before any full Long-30 rerun.
+  task_type: BENCHMARK_REMEDIATION
+  status: COMPLETE
+  dependencies:
+  - EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths:
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/cadmr_bench_v28_long_v7r3r2_human_locked_30.jsonl
+  - CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+  - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-FAIR-RERUN-R1/runtime/baseline_outputs.jsonl
+  - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE/freeze/evaluator_freeze_manifest.json
+  output_path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2/manifest.yaml
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  paper_progress_impact: NONE
+  remediation_authorization:
+    authorization_task_id: EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE
+    authorized_task_type: BENCHMARK_REMEDIATION
+    owner_decision: The repository owner authorizes EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2
+      to create a distinct task-local successor that repairs visible-history write
+      coverage, query-scoped retrieval, factor consistency, five-state derivation,
+      constraint association, and Treatment response serialization. Only visible history
+      may enter CADMR; gold factors, states, policies, rubrics, action envelopes,
+      and target answers remain scorer-only. The task may run no-API fixtures, a three-history
+      real canary, and, after every canary gate passes, the complete repaired CADMR
+      Long-30 arm and frozen CADMR-AE-v1.1 rescore. Long-30, Core-480, fair Baseline
+      outputs, the frozen evaluator, prior runs, Long-480, historical results, and
+      manuscript prose remain immutable. The owner additionally authorizes one task-local
+      evidence-strict answer verifier that may inspect only the visible query, retrieved
+      memories, active constraints, retrieved visible interaction excerpts, and candidate
+      answer for grounding, task completeness, and audience routing, with at most
+      one bounded answer revision per probe. Gold annotations, rubrics, action envelopes,
+      target answers, and the frozen CADMR-AE-v1.1 evaluator remain protected.
+    authorization_record: writing/history/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2-GOVERNANCE-AUTHORIZATION-2026-08-06.md
+    authorization_addendum_record: writing/history/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2-EVIDENCE-STRICT-VERIFIER-ADDENDUM-2026-08-06.md
+    protected_sources:
+    - role: locked_long30
+      path: CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/cadmr_bench_v28_long_v7r3r2_human_locked_30.jsonl
+      sha256: e6a9b284e988d2aba16ade021b8c18ee856b234c029bdc6d7b104481cb61208e
+    - role: locked_core480
+      path: CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl
+      sha256: 4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7
+    - role: fair_baseline_outputs
+      path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-FAIR-RERUN-R1/runtime/baseline_outputs.jsonl
+      sha256: bf9056aac112c19cbbe57b22b523a4f748097e4a776a1cc3dae85465761891b0
+    - role: frozen_cadmr_ae_v1_1_manifest
+      path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE/freeze/evaluator_freeze_manifest.json
+      sha256: cc9074a8cbfe115e0a9c88449da9905297523a2762f084bd7a75d8a6c94bf8c4
+    successor_release:
+      release_id: eval_v28_long30_cadmr_execution_repair_r2
+      schema_version: CADMR-LONG30-EXECUTION-REPAIR-R2-v1
+      path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2/
+      manifest_path: CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2/manifest.yaml
+    completion_mode: LONG30_CADMR_EXECUTION_REPAIR_R2
+    permitted_paths:
+    - .codex/skills/scientific-writing-workflow/SKILL.md
+    - AGENTS.md
+    - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2/
+    - CADMR-Bench/workflow/tasks/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2.md
+    - scripts/paper_workflow.py
+    - scripts/validate_writing_workflow.py
+    - writing/task_registry.yaml
+    - writing/section_registry.yaml
+    - writing/paper_state.yaml
+    - writing/sections/05_experimental_setup/tasks.yaml
+    - writing/sections/05_experimental_setup/section_state.yaml
+    - writing/history/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2-GOVERNANCE-AUTHORIZATION-2026-08-06.md
+    - writing/history/EVAL-V28-LONG30-CADMR-EXECUTION-REPAIR-R2-EVIDENCE-STRICT-VERIFIER-ADDENDUM-2026-08-06.md
+    prohibited_paths:
+    - CADMR-Bench/releases/
+    - CADMR-Bench/evaluation/protocol/
+    - cadmr/
+    - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-GPT54MINI-BASELINE-CADMR-FAIR-RERUN-R1/
+    - CADMR-Bench/evaluation/task_outputs/EVAL-V28-LONG30-CADMR-AE-V1-1-IMPLEMENT-FREEZE-AND-RESCORE/
+    - results/
+    - references/
+    - overleaf_preview/
+    - writing/sections/03_cadmr_bench/
+    - writing/sections/04_cadmr_framework/
+    - writing/sections/06_results/
+    - .git/
+    protected_manuscript_hashes: {}
+    external_api_calls_allowed: true
+    real_inference_allowed_after_canary: true
+    gold_model_input_allowed: false
+    evaluator_modification_allowed: false
+    paper_formal_results_allowed: false
+    long480_generation_allowed: false
+    human_review_must_remain: NOT_REQUIRED
+    experiment_approval_must_remain: BLOCKED
+    completion_status: CADMR_EXECUTION_REPAIR_R2_VALIDATED
+  repair:
+    status: NOT_STARTED
+    no_api_tests: NOT_STARTED
+  canary:
+    status: NOT_STARTED
+    history_count: 3
+  full_rerun:
+    status: BLOCKED_PENDING_CANARY
+    history_count: 30
+  frozen_rescore:
+    status: NOT_STARTED
+    evaluator_modified: false
+  long_480:
+    generated: false
+  paper_formal_result: false
+  experiment_approval: BLOCKED
+  results:
+    historical_modified: false
+  manuscript:
+    modified: false

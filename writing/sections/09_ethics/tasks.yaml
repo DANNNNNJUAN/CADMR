@@ -1,0 +1,181 @@
+schema_version: 1.0.0
+tasks:
+- task_id: ETH-T01
+  section_id: 09_ethics
+  title: Data and privacy considerations
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LIMITATION_ANALYSIS
+  status: READY
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T01.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: ETH-T02
+  section_id: 09_ethics
+  title: Misuse and deployment risk
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LIMITATION_ANALYSIS
+  status: READY
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T02.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: ETH-T03
+  section_id: 09_ethics
+  title: Evaluation interpretation limits
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LIMITATION_ANALYSIS
+  status: READY
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T03.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: ETH-T04
+  section_id: 09_ethics
+  title: Merge Ethical Considerations
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_MERGE
+  status: NOT_STARTED
+  dependencies:
+  - ETH-T01
+  - ETH-T02
+  - ETH-T03
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T04.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: ETH-T05
+  section_id: 09_ethics
+  title: Internal review
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVIEW
+  status: NOT_STARTED
+  dependencies:
+  - ETH-T04
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T05.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: ETH-T06
+  section_id: 09_ethics
+  title: Human-guided revision
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVISION
+  status: NOT_STARTED
+  dependencies:
+  - ETH-T05
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T06.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: ETH-T07
+  section_id: 09_ethics
+  title: Working-draft approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_WORKING_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - ETH-T06
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T07.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: ETH-T07F
+  section_id: 09_ethics
+  title: Final approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_FINAL_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - ETH-T07
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T07F.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: ETH-T08
+  section_id: 09_ethics
+  title: LaTeX export
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LATEX_EXPORT
+  status: NOT_STARTED
+  dependencies:
+  - ETH-T07F
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/09_ethics/draft_parts/ETH-T08.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.

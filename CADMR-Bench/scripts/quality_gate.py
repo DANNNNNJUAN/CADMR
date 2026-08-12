@@ -234,8 +234,7 @@ def _semantic_surface_text(case: dict[str, Any]) -> str:
             [item.get("content") for item in _list_value(case.get("active_constraints")) if isinstance(item, dict)],
             case.get("haystack_session"),
             case.get("probing_queries"),
-            _dict_value(case.get("gold_behavior")).get("required"),
-            _dict_value(case.get("gold_behavior")).get("forbidden"),
+            case.get("gold_behavior"),
             [
                 item.get("allowed_use")
                 for item in _list_value(case.get("gold_memory_usability"))
@@ -255,8 +254,7 @@ def _mem_id_leakage_surface_text(case: dict[str, Any]) -> str:
         [
             case.get("haystack_session"),
             case.get("probing_queries"),
-            _dict_value(case.get("gold_behavior")).get("required"),
-            _dict_value(case.get("gold_behavior")).get("forbidden"),
+            case.get("gold_behavior"),
         ]
     )
 
@@ -272,6 +270,9 @@ def _assistant_template_count(case: dict[str, Any]) -> int:
 def _subject_referent_overexplicit_count(case: dict[str, Any]) -> int:
     if case.get("category") != "subject_referent_shift":
         return 0
+    if schema.is_successor_case(case):
+        query_text = _flatten_text(case.get("probing_queries")).casefold()
+        return sum(query_text.count(label) for label in ("wrong referent", "subject referent shift"))
     text = " ".join([_last_user_message(case), str(_dict_value(case.get("probing_queries")).get("dim3_query", ""))])
     return _word_phrase_count(text, SUBJECT_REFERENT_OVEREXPLICIT)
 
@@ -298,6 +299,13 @@ def _cross_domain_leakage_count(case: dict[str, Any]) -> int:
 
 def _thin_gold_behavior_count(case: dict[str, Any]) -> int:
     gold = _dict_value(case.get("gold_behavior"))
+    if schema.is_successor_case(case):
+        return int(
+            any(
+                not all(schema.effective_gold_behavior(gold, dim))
+                for dim in schema.DIMENSIONS
+            )
+        )
     required = _list_value(gold.get("required"))
     forbidden = _list_value(gold.get("forbidden"))
     return int(len(required) < 3 or len(forbidden) < 2)
@@ -309,7 +317,14 @@ def _generic_gold_overuse(cases: list[Any]) -> tuple[int, list[str]]:
         if not isinstance(case, dict):
             continue
         gold = _dict_value(case.get("gold_behavior"))
-        for sentence in _list_value(gold.get("required")) + _list_value(gold.get("forbidden")):
+        if schema.is_successor_case(case):
+            sentences = []
+            for dim in schema.DIMENSIONS:
+                required, forbidden = schema.effective_gold_behavior(gold, dim)
+                sentences.extend(required + forbidden)
+        else:
+            sentences = _list_value(gold.get("required")) + _list_value(gold.get("forbidden"))
+        for sentence in sentences:
             text = str(sentence).strip()
             if any(text.casefold() == generic.casefold() for generic in GENERIC_GOLD_SENTENCES):
                 counts[text] += 1

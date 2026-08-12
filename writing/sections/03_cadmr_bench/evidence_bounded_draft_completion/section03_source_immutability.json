@@ -1,0 +1,21 @@
+{
+  "core_480_sha256": "4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7",
+  "evaluation_tree_sha256": "9c9e2151cdbe4ad74390cc2cf744ed642bec108790e147f566d9b7ef035b9a3e",
+  "long_histories_generated": 0,
+  "overleaf_modified": false,
+  "protocol_manifest_sha256": "06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8",
+  "references_bib_sha256": "1fb5e063a0d0fbc35f227279d3c20b5e78ad2a2dfc56fbfd8d5d805dd953a088",
+  "results_tree_sha256": "04cdf224d3ec5cc4a18c4b075b26cd3cee383c09f80c49436fd40d02f9396bda",
+  "section04_hashes": {
+    "writing/sections/04_cadmr_framework/README.md": "be052ea166f2a78cbd14c69ba519190a3ae097f21bd15a5c9473af04c886e737",
+    "writing/sections/04_cadmr_framework/citations.md": "ad3e90a9842ba3af0c53ab1f95c1033f43953fab85c557c73c83197eccf51341",
+    "writing/sections/04_cadmr_framework/evidence.md": "67c80c21d6a0154ae4d28317ed948e45ffc09b85b88d5d8b5d968838bf8d1c7d",
+    "writing/sections/04_cadmr_framework/final.md": "c375f698191bc4d4aa8a13d8e667bb86311c138185ff41eb855cdc2fd6667a02",
+    "writing/sections/04_cadmr_framework/merged_draft.md": "a8312703fccf31cfb6d5f216821088bdad729553c7e11ef63e58f028fffd0ebf",
+    "writing/sections/04_cadmr_framework/outline.md": "385253d88e0a0481af573135f3e176114e0767674ed0ca3290005c2cbcd5e754",
+    "writing/sections/04_cadmr_framework/review.md": "e2bad382a1020f396169fcceb0c9d4f1a254b7df9eae4d7de832f761cef488a5",
+    "writing/sections/04_cadmr_framework/section_state.yaml": "e0723d08d9858915f0f6da8d2a2eea46bf0bbd2a71e44d8da06d489914bf73c0",
+    "writing/sections/04_cadmr_framework/tasks.yaml": "883cd6f6570bf24cfd1cc5850b2e1cb0d15925ad784070e46f0e691df589fa84"
+  },
+  "status": "PASS"
+}

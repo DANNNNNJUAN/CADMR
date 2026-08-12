@@ -1,0 +1,41 @@
+schema_version: 1.0.0
+project:
+  name: CADMR
+  paper_type: benchmark_and_method
+  target_venue: TBD
+  writing_language: English
+  overleaf_managed_by_human: true
+paper:
+  working_title: TBD
+  proposed_main_sections:
+  - introduction
+  - related_work
+  - cadmr_bench
+  - cadmr_framework
+  - experimental_setup
+  - results
+  - discussion_conclusion
+  displayed_decimal_places: 3
+  anonymous_submission: true
+  final_structure_approval: APPROVED
+writing_workflow:
+  section_by_section: true
+  task_level_drafting: true
+  require_section_review: true
+  require_human_approval: true
+  allow_full_paper_one_shot: false
+  auto_recommend_next_task: true
+  paper_integration_requires_main_sections_merged: true
+  preview_export_is_non_gating: true
+results:
+  root: results/
+  authoritative_manifest: writing/results_manifest.yaml
+references:
+  bib_file: references/references.bib
+  pdf_root: references/papers/
+outputs:
+  section_root: writing/sections/
+  reviews: writing/reviews/
+  tables: writing/assets/tables/
+  figures: writing/assets/figures/
+  latex: writing/assets/latex/

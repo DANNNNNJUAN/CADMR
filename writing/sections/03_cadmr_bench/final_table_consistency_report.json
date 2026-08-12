@@ -1,0 +1,37 @@
+{
+  "task_id": "BENCH-WRITE-T03R",
+  "status": "PASS",
+  "main_text_table_count": 3,
+  "tables": [
+    {
+      "name": "usage state / per-memory policy / behavioral boundary",
+      "csv": "writing/sections/03_cadmr_bench/tables/table_memory_usability_main.csv",
+      "csv_sha256": "6fdc926acb54ab7b5c91a94cc0c9d71153c92859845503a38a3613959ce63ea8",
+      "latex": "writing/sections/03_cadmr_bench/tables/table_memory_usability_main.tex",
+      "status": "PASS",
+      "notes": "CONSTRAINED uses the revised explicitly delimited scope boundary; EXEMPTED remains unchanged in prose."
+    },
+    {
+      "name": "probe and counterpart design",
+      "csv": "writing/sections/03_cadmr_bench/tables/table_probe_counterpart_main.csv",
+      "csv_sha256": "b38d2b50096b50939d5b272d1cf2ecdee985d1397d6a5a33aebcd77d969db093",
+      "latex": "writing/sections/03_cadmr_bench/tables/table_probe_counterpart_main.tex",
+      "status": "PASS",
+      "notes": "Three probes and 24 pairs with 15 one-delta and 9 two-dependent-delta pairs match the release."
+    },
+    {
+      "name": "composition / policy / human-review summary",
+      "csv": "writing/sections/03_cadmr_bench/tables/table_composition_review_main.csv",
+      "csv_sha256": "84ad6cfba8fa7d5167124bbf960ba6b0576145099b8cab0dbde79104c11f78a8",
+      "latex": "writing/sections/03_cadmr_bench/tables/table_composition_review_main.tex",
+      "status": "PASS",
+      "notes": "The 130/14/0 review outcomes are non-overlapping; singleton and restoration counts are not included."
+    }
+  ],
+  "preview_inputs": [
+    "overleaf_preview/tables/table_memory_usability_main.tex",
+    "overleaf_preview/tables/table_probe_counterpart_main.tex",
+    "overleaf_preview/tables/table_composition_review_main.tex"
+  ],
+  "mismatch_count": 0
+}

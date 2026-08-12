@@ -1,0 +1,24 @@
+{
+  "after": {
+    "CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl": "4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7",
+    "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/manifest.yaml": "06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8",
+    "references/references.bib": "1fb5e063a0d0fbc35f227279d3c20b5e78ad2a2dfc56fbfd8d5d805dd953a088",
+    "writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/SHA256SUMS.txt": "00f2a7dcc9bfaab60ad046006278b283dd5b6aabb8c6e17573534e18d7a422d2",
+    "writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/human_review/SHA256SUMS.txt": "a1e98dd34a6ed208c4047faa302388366e068451064662605cf598b2f8749e65",
+    "writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/human_review/human_review_queue.jsonl": "144e9f1c65a8011dd634f5531976b72f424df8eeb81c7eb4199ae686f8f45368",
+    "writing/sections/03_cadmr_bench/merged_draft.md": "f4ec09e34e9c3febde6fd7cc10128d16fe916e72cb0a1f0d258d5d963071cf8d"
+  },
+  "authoritative_working_draft_modified": false,
+  "before": {
+    "CADMR-Bench/releases/cadmr_bench_v28_core_480_candidate/locked_core_480/cadmr_bench_v28_core_480.jsonl": "4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7",
+    "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/manifest.yaml": "06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8",
+    "references/references.bib": "1fb5e063a0d0fbc35f227279d3c20b5e78ad2a2dfc56fbfd8d5d805dd953a088",
+    "writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/SHA256SUMS.txt": "00f2a7dcc9bfaab60ad046006278b283dd5b6aabb8c6e17573534e18d7a422d2",
+    "writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/human_review/SHA256SUMS.txt": "a1e98dd34a6ed208c4047faa302388366e068451064662605cf598b2f8749e65",
+    "writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/human_review/human_review_queue.jsonl": "144e9f1c65a8011dd634f5531976b72f424df8eeb81c7eb4199ae686f8f45368",
+    "writing/sections/03_cadmr_bench/merged_draft.md": "f4ec09e34e9c3febde6fd7cc10128d16fe916e72cb0a1f0d258d5d963071cf8d"
+  },
+  "candidate_merged": false,
+  "prior_revision_modified": false,
+  "status": "PASS"
+}

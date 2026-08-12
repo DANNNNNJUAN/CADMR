@@ -1,0 +1,381 @@
+schema_version: 1.0.0
+tasks:
+- task_id: PAPER-APPENDIX-BE-V29-WORKING-DRAFT-ADOPTION
+  section_id: 10_appendix
+  title: Adopt V29 construction and CADMR-AE-v1.2 protocol appendices
+  purpose: Record the approved V29 appendix adoption while retaining its provisional
+    dataset boundary.
+  task_type: SECTION_WORKING_APPROVAL
+  status: COMPLETE
+  dependencies:
+  - PAPER-SECTION03-V29-WORKING-DRAFT-ADOPTION
+  required_source_paths:
+  - writing/sections/03_cadmr_bench/v29_successor_revision_candidate/working_draft_adoption/appendix_b_e_v29_working_draft.md
+  output_path: writing/sections/10_appendix/final.md
+  human_approval_required: true
+  human_approval: APPROVED
+  working_draft_approval: APPROVED
+  final_approval: false
+  overleaf_ready: false
+  dataset_status: PROVISIONAL_PLACEHOLDER_FROZEN
+  evaluator_status: FROZEN_FOR_REPRODUCIBILITY
+  adopted_appendix_sha256: da5704f0b0e65262a3b3ce2ddd470adf66f8e564ec35ad2725b3a0d65d459ada
+  review_outcome: PASS
+- task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-APPENDIX
+  section_id: 10_appendix
+  title: Register reviewer-remediation Appendix candidate
+  purpose: Align Appendix D semantics and Appendix E reliability wording with the
+    pending manuscript revision.
+  task_type: SECTION_REVISION
+  status: REVISION_REQUIRED
+  dependencies:
+  - PAPER-APPENDIX-BE-V29-WORKING-DRAFT-ADOPTION
+  output_path: writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/10_appendix.md
+  human_approval_required: true
+  human_approval: PENDING
+  superseded_working_draft_sources:
+  - path: writing/sections/10_appendix/final.md
+    sha256: 7ecb403e8edcb1384e2697a57731f246819ccebb3a352e472b852a2bd90dde0f
+  candidate_sha256: 85197c222b683875244058b4dc3ed1a70b4081fabdb858646a2e26dde6e65170
+  final_approval: false
+  preview_export_ready: false
+  overleaf_ready: false
+- task_id: PAPER-APPENDIX-B-LONG30-CONSTRUCTION-DETAILS
+  section_id: 10_appendix
+  title: 'Draft Appendix B: Long-30 Construction Details'
+  purpose: Document the locked projection, session-contract, micro-scenario, message-necessity,
+    noise, role-separation, repair, and admission rules without repeating release
+    statistics from Appendix E.
+  task_type: APPENDIX_DRAFT
+  status: COMPLETE
+  dependencies:
+  - REAL-HUMAN-SECTION03-STALE-ALIGNED-WORKING-DRAFT-ADOPTION
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths:
+  - writing/sections/03_cadmr_bench/final.md
+  - writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/core_to_long_projection_contract.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/session_semantic_contract.schema.json
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/micro_scenario_generation_contract.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/message_necessity_and_deletion_contract.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/noise_session_contract.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/issue_registry_and_repair_contract.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/author_reviewer_auditor_contract.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/counterpart_atomic_contract.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/human_review_contract.md
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/protocol_specification.yaml
+  - CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/manifest.yaml
+  source_hashes:
+    writing/sections/03_cadmr_bench/final.md: e701f14bd6bf2b3b4f80f0f523694b9d9199bfe552a25bf6c9723da5aa850407
+    writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md: b43105f78a540308ffc80ff15eb0eb4a6d697ffdc1ca3d4687729101748b7b6a
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/core_to_long_projection_contract.md: eaf379a433108cae616123dec4f2bd559afcac0ed1b854c84b8d03b26791f60d
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/session_semantic_contract.schema.json: 96232b1b056d8dcd4afc765c86838c9b911e4d1a79a28e7863f2f1b5c9a6c70f
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/micro_scenario_generation_contract.md: 8f472432034d3b8c9099e4a686b7a8a0b07e8f67c063a5c99a412c374c2672c6
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/message_necessity_and_deletion_contract.md: d5f9d6d21ef768df533ca83c7c1d2744ea4f25b7e9b093caf0de2d8420c77c8d
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/noise_session_contract.md: 7927630c30e21b40af8b7cfcaff24f705799ec27e440df000c52bab3b4e8d8d9
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/issue_registry_and_repair_contract.md: e1cf424611d1d5a6f3f378e2a94d03b558e682024d4b36c3c3fbd73fd0a48870
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/author_reviewer_auditor_contract.md: e73ca8b9112802e55f7621b1ee980aa76916f124f511faa3b0f91f488538255c
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/counterpart_atomic_contract.md: 262922aa30d354f686e57f3ec940c5c1fcd97374c091a48ee2976c1b8590efe8
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/human_review_contract.md: d5c68a578fe6b68936699a4326901398597463c559e3da088c4303289b8da9d2
+    CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_protocol_lock/protocol_specification.yaml: 647da023a3bf52a8c39dcc24a3385d0f1d8e8af5602981caaffe3ab645653f30
+    ? CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/human_adopted_locked_long30/surface_remediation/final_lock/manifest.yaml
+    : 763312099a08ed16ab00901073939a949ff301cb9ca3cb74dddd1cc2388c0859
+  output_path: writing/sections/10_appendix/long30_construction_details/manifest.yaml
+  draft_path: writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: PENDING
+  auto_recommend: false
+  paper_progress_impact: APPENDIX_B_HUMAN_REVIEW_PENDING
+  owner_authorization: 'After adopting the STALE-aligned Section 03 and Appendix E
+    working draft, the repository owner directs the workflow to proceed to the next
+    registered writing task: draft Appendix B from the checksum-bound Long construction
+    protocol and the locked Long-30 release boundary. The task may create only an
+    Appendix B revision candidate, evidence ledger, and all-pending human-review package.
+    Section 03 and Appendix E remain unchanged; Section 04, experiments, Long-480,
+    other sections, Overleaf, and final approval remain unauthorized.'
+  allowed_terminal_state: COMPLETE
+  next_recommended_task: REAL-HUMAN-APPENDIX-B-LONG30-REVIEW
+  successor_authorized: true
+  working_draft_approval: PENDING
+  final_approval: false
+  preview_export_ready: false
+  overleaf_ready: false
+  section04_modified: false
+  long480_generated: false
+  experiments_run: false
+  expected_artifacts:
+  - writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md
+  - writing/sections/10_appendix/long30_construction_details/manifest.yaml
+  - writing/sections/10_appendix/long30_construction_details/evidence_ledger.jsonl
+  - writing/sections/10_appendix/long30_construction_details/human_review/human_review_queue.jsonl
+  - writing/sections/10_appendix/long30_construction_details/human_review/review_index.md
+  - writing/sections/10_appendix/long30_construction_details/REVIEW_PACKAGE.md
+  - writing/sections/10_appendix/long30_construction_details/SHA256SUMS.txt
+  protected_paths:
+  - writing/sections/03_cadmr_bench/
+  - writing/sections/04_cadmr_framework/
+  - writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md
+  - CADMR-Bench/releases/
+  - CADMR-Bench/evaluation/
+  - CADMR-Bench/eval/results/
+  - results/
+  - references/
+  - overleaf_preview/
+  human_decisions_modified: 0
+  next_task_registered: true
+  next_authorized_task: REAL-HUMAN-APPENDIX-B-LONG30-REVIEW
+  historical_artifacts_preserved: true
+  canonical_authority_extended_by: REAL-HUMAN-SECTION03-MODELING-METRICS-APPENDIX-WORKING-DRAFT-ADOPTION
+- task_id: REAL-HUMAN-APPENDIX-B-LONG30-REVIEW
+  section_id: 10_appendix
+  title: Record the six Long-30 Appendix B human decisions
+  purpose: Materialize the repository owner's six ACCEPT_REVISION decisions and preserve
+    an exact human-adopted Appendix B candidate.
+  task_type: SECTION_REVIEW
+  status: COMPLETE
+  dependencies:
+  - PAPER-APPENDIX-B-LONG30-CONSTRUCTION-DETAILS
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths:
+  - writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md
+  - writing/sections/10_appendix/long30_construction_details/manifest.yaml
+  - writing/sections/10_appendix/long30_construction_details/human_review/human_review_queue.jsonl
+  - writing/sections/10_appendix/long30_construction_details/SHA256SUMS.txt
+  - writing/sections/10_appendix/long30_construction_details/evidence_ledger.jsonl
+  - writing/sections/10_appendix/long30_construction_details/human_review/review_index.md
+  source_hashes:
+    writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md: d5afd7df2f7139236277919ec0b59dc1e7a1ab2f70303bac25e26f2778bce391
+    writing/sections/10_appendix/long30_construction_details/manifest.yaml: f885b7bfd765334c3be8d31ecab02c32711cd1bcb061319b8ccc2fbd5b6e482a
+    writing/sections/10_appendix/long30_construction_details/human_review/human_review_queue.jsonl: e90b0f8652ccf70ad5e3c2a1584c7a3c73f9f4af719d8dec9efc843c7fd31a4f
+    writing/sections/10_appendix/long30_construction_details/SHA256SUMS.txt: ea7168e00b3b07c44bbe16a8ee7ce51b9af7e26669aa18bda5e7ad100be47cd4
+    writing/sections/10_appendix/long30_construction_details/evidence_ledger.jsonl: ea9a63276e418d6a76015f072eb7979c694c27b8df944b43213fc9a4a298d26c
+    writing/sections/10_appendix/long30_construction_details/human_review/review_index.md: da404f82fc6432018e2a5315c1886b090abc351d6748db5104eeecc0c69749b7
+  output_path: writing/sections/10_appendix/long30_construction_details/human_adoption/manifest.yaml
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: APPROVED
+  auto_recommend: false
+  paper_progress_impact: APPENDIX_B_HUMAN_REVIEW_COMPLETE_ADOPTION_PENDING
+  owner_authorization: The repository owner reviewed all six Long-30 Appendix B review
+    units. APP-B-L30-01 through APP-B-L30-06 are ACCEPT_REVISION. This authorizes
+    registration and execution of REAL-HUMAN-APPENDIX-B-LONG30-REVIEW and permits
+    the accepted Appendix B text to enter the subsequent adoption workflow. It is
+    not FINAL_APPROVED or Overleaf-ready and does not authorize Section 04, experiments,
+    Long-480, or changes to any other section.
+  allowed_terminal_state: COMPLETE
+  review_outcome: PASS
+  next_recommended_task: REAL-HUMAN-APPENDIX-B-LONG30-WORKING-DRAFT-ADOPTION
+  successor_authorized: true
+  working_draft_approval: PENDING
+  final_approval: false
+  preview_export_ready: false
+  overleaf_ready: false
+  section04_modified: false
+  long480_generated: false
+  experiments_run: false
+  expected_artifacts:
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/manifest.yaml
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/appendix_b_long30_human_adopted.md
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/human_review_completed.jsonl
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/review_report.md
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/REVIEW_PACKAGE.md
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/SHA256SUMS.txt
+  protected_paths:
+  - writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md
+  - writing/sections/10_appendix/long30_construction_details/manifest.yaml
+  - writing/sections/10_appendix/long30_construction_details/human_review/human_review_queue.jsonl
+  - writing/sections/10_appendix/long30_construction_details/SHA256SUMS.txt
+  - writing/sections/10_appendix/long30_construction_details/evidence_ledger.jsonl
+  - writing/sections/10_appendix/long30_construction_details/human_review/review_index.md
+  - writing/sections/03_cadmr_bench/
+  - writing/sections/04_cadmr_framework/
+  - writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md
+  - CADMR-Bench/releases/
+  - CADMR-Bench/evaluation/
+  - CADMR-Bench/eval/results/
+  - results/
+  - references/
+  - overleaf_preview/
+  human_decisions_modified: 6
+  next_task_registered: true
+  next_authorized_task: REAL-HUMAN-APPENDIX-B-LONG30-WORKING-DRAFT-ADOPTION
+- task_id: REAL-HUMAN-APPENDIX-B-LONG30-WORKING-DRAFT-ADOPTION
+  section_id: 10_appendix
+  title: Adopt Long-30 Appendices B and E as the Appendix working draft
+  purpose: Apply only the authorized Appendix B status-line update and compose the
+    approved Appendices B and E into canonical Appendix drafts.
+  task_type: SECTION_WORKING_APPROVAL
+  status: COMPLETE
+  dependencies:
+  - REAL-HUMAN-APPENDIX-B-LONG30-REVIEW
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths:
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/appendix_b_long30_human_adopted.md
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/manifest.yaml
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/human_review_completed.jsonl
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/SHA256SUMS.txt
+  - writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md
+  - writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md
+  - writing/sections/10_appendix/merged_draft.md
+  - writing/sections/10_appendix/final.md
+  source_hashes:
+    writing/sections/10_appendix/long30_construction_details/human_adoption/appendix_b_long30_human_adopted.md: d5afd7df2f7139236277919ec0b59dc1e7a1ab2f70303bac25e26f2778bce391
+    writing/sections/10_appendix/long30_construction_details/human_adoption/manifest.yaml: b5be6bf30740b3197b193474de7e2aa95561bb17f837aa4b10e1bf954a75fa07
+    writing/sections/10_appendix/long30_construction_details/human_adoption/human_review_completed.jsonl: e95240d5fa369d456f55045033d43b2cfe78c36b63f059d641ce4a8d8afe346d
+    writing/sections/10_appendix/long30_construction_details/human_adoption/SHA256SUMS.txt: 82e8dfb10ca61c45f8f62d0e354606b6f6db6a30778ac102fa19e5417cc1852a
+    writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md: d5afd7df2f7139236277919ec0b59dc1e7a1ab2f70303bac25e26f2778bce391
+    writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md: b43105f78a540308ffc80ff15eb0eb4a6d697ffdc1ca3d4687729101748b7b6a
+    writing/sections/10_appendix/merged_draft.md: a8312703fccf31cfb6d5f216821088bdad729553c7e11ef63e58f028fffd0ebf
+    writing/sections/10_appendix/final.md: c375f698191bc4d4aa8a13d8e667bb86311c138185ff41eb855cdc2fd6667a02
+  output_path: writing/sections/10_appendix/long30_construction_details/human_adoption/working_draft_adoption/approval_record.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: APPROVED
+  auto_recommend: false
+  paper_progress_impact: APPENDIX_WORKING_DRAFT_APPROVED
+  owner_authorization: "The repository owner confirms the checksum-bound, human-adopted\
+    \ Long-30 Appendix B as authoritative working-draft content. The exact Appendix\
+    \ B SHA-256 is d5afd7df2f7139236277919ec0b59dc1e7a1ab2f70303bac25e26f2778bce391.\
+    \ The only authorized Appendix B text change is the administrative status line\
+    \ from 'Status: PROPOSED \u2014 PENDING HUMAN REVIEW' to 'Status: WORKING-DRAFT\
+    \ APPROVED \u2014 FINAL APPROVAL PENDING'. The approved Appendix E at SHA-256\
+    \ b43105f78a540308ffc80ff15eb0eb4a6d697ffdc1ca3d4687729101748b7b6a must remain\
+    \ unchanged. Appendix B followed by Appendix E may be composed into the Appendix\
+    \ merged_draft.md and final.md without other scientific, data, or citation changes.\
+    \ This is not FINAL_APPROVED or Overleaf-ready and does not authorize Section\
+    \ 04, experiments, Long-480, or other-section modification."
+  allowed_terminal_state: COMPLETE
+  next_recommended_task: PAPER-SECTION03-APPENDIX-BE-INTERNAL-PREVIEW
+  successor_authorized: true
+  approved_appendix_b_path: writing/sections/10_appendix/long30_construction_details/human_adoption/appendix_b_long30_human_adopted.md
+  approved_appendix_b_sha256: d5afd7df2f7139236277919ec0b59dc1e7a1ab2f70303bac25e26f2778bce391
+  approved_appendix_e_path: writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md
+  approved_appendix_e_sha256: b43105f78a540308ffc80ff15eb0eb4a6d697ffdc1ca3d4687729101748b7b6a
+  appendix_b_status_old: "Status: PROPOSED \u2014 PENDING HUMAN REVIEW"
+  appendix_b_status_final: "Status: WORKING-DRAFT APPROVED \u2014 FINAL APPROVAL PENDING"
+  working_draft_approval: APPROVED
+  final_approval: false
+  preview_export_ready: false
+  overleaf_ready: false
+  section04_modified: false
+  long480_generated: false
+  experiments_run: false
+  expected_artifacts:
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/working_draft_adoption/approval_record.md
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/working_draft_adoption/manifest.yaml
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/working_draft_adoption/REVIEW_PACKAGE.md
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/working_draft_adoption/SHA256SUMS.txt
+  protected_paths:
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/appendix_b_long30_human_adopted.md
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/manifest.yaml
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/human_review_completed.jsonl
+  - writing/sections/10_appendix/long30_construction_details/human_adoption/SHA256SUMS.txt
+  - writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md
+  - writing/sections/03_cadmr_bench/
+  - writing/sections/04_cadmr_framework/
+  - CADMR-Bench/releases/
+  - CADMR-Bench/evaluation/
+  - CADMR-Bench/eval/results/
+  - results/
+  - references/
+  - overleaf_preview/
+  next_task_registered: true
+  next_authorized_task: PAPER-SECTION03-APPENDIX-BE-INTERNAL-PREVIEW
+  historical_artifacts_preserved: true
+  canonical_authority_extended_by: REAL-HUMAN-SECTION03-MODELING-METRICS-APPENDIX-WORKING-DRAFT-ADOPTION
+- task_id: PAPER-SECTION03-APPENDIX-BE-INTERNAL-PREVIEW
+  section_id: 10_appendix
+  title: Generate an internal Section 03 and Appendices B/E preview
+  purpose: Render the approved working drafts for layout and content-flow QA without
+    advancing final approval or Overleaf readiness.
+  task_type: PREVIEW_EXPORT
+  status: COMPLETE
+  dependencies:
+  - REAL-HUMAN-APPENDIX-B-LONG30-WORKING-DRAFT-ADOPTION
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys:
+  - stale
+  - locomo
+  - longmemeval
+  - mem2actbench
+  required_source_paths:
+  - writing/sections/03_cadmr_bench/final.md
+  - writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md
+  - writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md
+  - writing/sections/10_appendix/final.md
+  - scripts/render_section03_appendix_be_internal_preview.py
+  - overleaf_preview/references.bib
+  source_hashes:
+    writing/sections/03_cadmr_bench/final.md: e701f14bd6bf2b3b4f80f0f523694b9d9199bfe552a25bf6c9723da5aa850407
+    writing/sections/10_appendix/draft_parts/APPENDIX-B-LONG30-CONSTRUCTION-DETAILS.md: 986da95fd8d7ca3b790b5529ef88c2c18c8bb370f1779a273981aab76dda3f21
+    writing/sections/10_appendix/draft_parts/APPENDIX-E-LONG30-RELEASE-STATISTICS.md: b43105f78a540308ffc80ff15eb0eb4a6d697ffdc1ca3d4687729101748b7b6a
+    writing/sections/10_appendix/final.md: 416bd8f9a4e1c6313f973ba6b3c240b1fed9862160fc955a8a163113b7d23ee6
+    scripts/render_section03_appendix_be_internal_preview.py: 591508924c0d45a6480599654d455b045dd96f0aa273cc45c29a90c8ec4b8204
+    overleaf_preview/references.bib: 539760c10704052bbe9ddd965f824aed563848b1f4d4afda60be1faf58dde82f
+  output_path: writing/previews/section03_appendix_be_internal/manifest.yaml
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  paper_progress_impact: NONE
+  owner_authorization: 'After adopting the checksum-bound Section 03 and Appendices
+    B/E working drafts, the repository owner directs the workflow to continue to the
+    next recommended step: generate a non-gating internal PDF and LaTeX preview for
+    layout and content-flow inspection. The task is read-only with respect to all
+    scientific wording, data, and citations. It may write only task-local preview,
+    QA, validation, and workflow-governance artifacts. It does not constitute FINAL_APPROVED
+    or Overleaf readiness and does not authorize Section 04, experiments, Long-480,
+    or other-section modification.'
+  allowed_terminal_state: COMPLETE
+  next_recommended_task: REAL-HUMAN-SECTION03-APPENDIX-BE-INTERNAL-PREVIEW-REVIEW
+  successor_authorized: true
+  preview_kind: INTERNAL_PDF_AND_LATEX
+  working_draft_approval: APPROVED
+  final_approval: false
+  preview_export_ready: false
+  overleaf_ready: false
+  section04_modified: false
+  long480_generated: false
+  experiments_run: false
+  expected_artifacts:
+  - output/pdf/cadmr_section03_appendices_be_internal_preview.pdf
+  - overleaf_preview/sections/03_appendix_be_internal.tex
+  - writing/previews/section03_appendix_be_internal/section03_appendix_be_source.md
+  - writing/previews/section03_appendix_be_internal/qa_report.json
+  - writing/previews/section03_appendix_be_internal/manifest.yaml
+  - writing/previews/section03_appendix_be_internal/REVIEW_PACKAGE.md
+  - writing/previews/section03_appendix_be_internal/SHA256SUMS.txt
+  validation_requirements:
+  - checksum_bound_working_draft_sources
+  - static_latex_preview_validation
+  - pdf_text_extraction_qa
+  - rendered_page_visual_qa
+  - internal_preview_boundary_visible
+  - final_approval_remains_pending
+  - overleaf_ready_remains_false
+  protected_paths:
+  - writing/sections/03_cadmr_bench/final.md
+  - writing/sections/03_cadmr_bench/merged_draft.md
+  - writing/sections/10_appendix/final.md
+  - writing/sections/10_appendix/merged_draft.md
+  - writing/sections/10_appendix/draft_parts/
+  - writing/sections/04_cadmr_framework/
+  - CADMR-Bench/releases/
+  - CADMR-Bench/evaluation/
+  - CADMR-Bench/eval/results/
+  - results/
+  - references/
+  next_task_registered: true
+  next_authorized_task: REAL-HUMAN-SECTION03-MODELING-METRICS-APPENDIX-REVIEW
+  lifecycle_status: SUPERSEDED_BY_REAL-HUMAN-SECTION03-MODELING-METRICS-APPENDIX-WORKING-DRAFT-ADOPTION
+  superseded_by_task_id: REAL-HUMAN-SECTION03-MODELING-METRICS-APPENDIX-WORKING-DRAFT-ADOPTION
+  historical_artifacts_preserved: true
+  preview_invalidated_by_new_working_draft: true

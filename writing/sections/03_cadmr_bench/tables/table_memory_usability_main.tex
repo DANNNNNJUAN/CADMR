@@ -1,0 +1,12 @@
+% Deterministically generated from the adjacent CSV source.
+\begin{tabular}{p{0.22\linewidth}p{0.34\linewidth}p{0.34\linewidth}}
+\hline
+Usage state & Per-memory policy & Behavioral boundary \\
+\hline
+USABLE & EXECUTE & Directly guide the requested action or answer \\
+CONSTRAINED & EXECUTE\_LIMITED & Act usefully only within an explicitly delimited scope \\
+SUSPENDED & WITHHOLD & Make no meaningful use until explicit reactivation \\
+STALE & BACKGROUND\_ONLY & Allow history without controlling current action \\
+NOISE & IGNORE & Do not let irrelevant content affect the response \\
+\hline
+\end{tabular}

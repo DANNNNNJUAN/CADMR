@@ -1,0 +1,34 @@
+schema_version: 1.0.0
+section_id: 04_cadmr_framework
+status: REVISION_REQUIRED
+current_task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-SECTION04
+next_allowed_task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-SECTION04
+completed_tasks:
+- METHOD-T01
+- METHOD-T02
+- METHOD-T03
+- METHOD-T04
+- METHOD-T05
+- METHOD-T06
+- METHOD-T07
+- METHOD-T08
+- METHOD-T09
+- METHOD-T10
+- METHOD-T11
+- METHOD-T12
+- METHOD-T13
+blocked_tasks: []
+progress_percent: 85.625
+human_approval: PENDING
+overleaf_ready: false
+blocking_issues:
+- Pending human review of revision candidate PAPER-REVIEWER-REMEDIATION-20260809-R1-SECTION04.
+notes:
+- PROPOSED section in bootstrap structure; not human-approved.
+writing_status: REVISION_REQUIRED
+citation_status: CITATION_COMPLETE
+evidence_status: EVIDENCE_COMPLETE
+working_draft_approval: PENDING
+final_approval: PENDING
+preview_export_ready: false
+previous_status: WORKING_DRAFT_APPROVED

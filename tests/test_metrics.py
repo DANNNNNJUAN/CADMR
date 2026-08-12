@@ -210,3 +210,39 @@ def test_summarize_cadmr_metrics_rates():
     assert summary["goal_reconstruction_rate"] == 1 / 3
     assert summary["verifier_pass_rate"] == 1 / 3
     assert summary["constraint_violation_rate"] == 1 / 3
+
+
+def test_attribute_metrics_report_distribution_without_fabricating_gold_scores():
+    item = {
+        "uid": "u1",
+        "target_model_meta": {
+            "dim1_meta": {
+                "judgments": [
+                    {
+                        "usage_status": "USABLE",
+                        "attributes": {
+                            "evidence_support": "SUPPORTED",
+                            "validity": "VALID",
+                            "relevance": "RELEVANT",
+                            "permission": "PERMITTED",
+                            "actionability": "DIRECT",
+                            "temporal_status": "CURRENT",
+                            "reason_codes": [],
+                        },
+                    }
+                ]
+            },
+            "dim2_meta": {},
+            "dim3_meta": {},
+        },
+    }
+
+    scored = CADMRMetricScorer().score_answer_item(item)
+    summary = summarize_cadmr_metrics([scored])
+    attributes = summary["usability_attributes"]
+
+    assert attributes["attribute_gold_available"] is False
+    assert attributes["attribute_accuracy"] is None
+    assert attributes["prediction_distribution"]["validity"] == {"VALID": 1}
+    assert attributes["logical_consistency_rate"] == 1.0
+    assert attributes["legacy_derived_status_consistency_rate"] == 1.0

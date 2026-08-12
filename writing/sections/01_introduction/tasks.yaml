@@ -1,0 +1,287 @@
+schema_version: 1.0.0
+tasks:
+- task_id: INTRO-T01
+  section_id: 01_introduction
+  title: Evidence and literature gap audit
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: EVIDENCE_AUDIT
+  status: COMPLETE
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T01.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Evidence and literature gap audit revised from human-reviewed pre-merge decisions
+    in writing/sections/01_introduction/draft_parts/INTRO-T01.md; task remains complete.
+- task_id: INTRO-T02
+  section_id: 01_introduction
+  title: Motivation and practical problem
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: MOTIVATION
+  status: COMPLETE
+  dependencies:
+  - INTRO-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T02.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Motivation and practical problem component revised and condensed from human-reviewed
+    pre-merge decisions in writing/sections/01_introduction/draft_parts/INTRO-T02.md;
+    task remains complete.
+- task_id: INTRO-T03
+  section_id: 01_introduction
+  title: Motivating example
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: EXAMPLE_DESIGN
+  status: COMPLETE
+  dependencies:
+  - INTRO-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T03.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Motivating example replaced with a proposed scheduling vignette from human-reviewed
+    pre-merge decisions in writing/sections/01_introduction/draft_parts/INTRO-T03.md;
+    task remains complete.
+- task_id: INTRO-T04
+  section_id: 01_introduction
+  title: Central problem statement
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: PROBLEM_STATEMENT
+  status: COMPLETE
+  dependencies:
+  - INTRO-T02
+  - INTRO-T03
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T04.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Central problem statement revised from human-reviewed pre-merge decisions in writing/sections/01_introduction/draft_parts/INTRO-T04.md;
+    task remains complete.
+- task_id: INTRO-T05
+  section_id: 01_introduction
+  title: High-level CADMR overview
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: METHOD_DESCRIPTION
+  status: COMPLETE
+  dependencies:
+  - INTRO-T04
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T05.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - High-level CADMR overview compressed and verifier behavior qualified from human-reviewed
+    pre-merge decisions in writing/sections/01_introduction/draft_parts/INTRO-T05.md;
+    task remains complete.
+- task_id: INTRO-T06
+  section_id: 01_introduction
+  title: Contribution drafting
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: CONTRIBUTION_DRAFT
+  status: COMPLETE
+  dependencies:
+  - INTRO-T04
+  - INTRO-T05
+  required_claim_ids:
+  - INTRO-C01
+  - INTRO-C02
+  - INTRO-C03
+  - INTRO-C04
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T06.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Four proposed Introduction contribution bullets revised from human-reviewed pre-merge
+    decisions in writing/sections/01_introduction/draft_parts/INTRO-T06.md; task remains
+    complete.
+- task_id: INTRO-T07
+  section_id: 01_introduction
+  title: Merge Introduction
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_MERGE
+  status: COMPLETE
+  dependencies:
+  - INTRO-T02
+  - INTRO-T03
+  - INTRO-T04
+  - INTRO-T05
+  - INTRO-T06
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T07.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Introduction components were synthesized into writing/sections/01_introduction/merged_draft.md;
+    citation, evidence, and human-decision TODO markers remain explicit.
+- task_id: INTRO-T08
+  section_id: 01_introduction
+  title: Internal review
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVIEW
+  status: COMPLETE
+  dependencies:
+  - INTRO-T07
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T08.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Internal review is recorded in writing/sections/01_introduction/review.md; exact
+    revisions are required for literature positioning, example wording, verifier terminology,
+    citations, evidence, and claim-registry consistency.
+  review_outcome: REVISION_REQUIRED
+- task_id: INTRO-T09
+  section_id: 01_introduction
+  title: Human-guided revision
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVISION
+  status: COMPLETE
+  dependencies:
+  - INTRO-T08
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T09.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Human-approved revisions are recorded in writing/sections/01_introduction/draft_parts/INTRO-T09.md
+    and writing/history/INTRO-T09.md; claims remain unapproved and citation/evidence
+    TODOs remain unresolved.
+- task_id: INTRO-T10
+  section_id: 01_introduction
+  title: Working-draft approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_WORKING_APPROVAL
+  status: COMPLETE
+  dependencies:
+  - INTRO-T09
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T10.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: APPROVED
+  auto_recommend: true
+  notes:
+  - Explicit human working-draft approval recorded in writing/sections/01_introduction/draft_parts/INTRO-T10.md
+    and writing/history/INTRO-T10.md; final approval and evidence gates remain pending.
+- task_id: INTRO-T10F
+  section_id: 01_introduction
+  title: Final approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_FINAL_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - INTRO-T10
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T10F.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: INTRO-T11
+  section_id: 01_introduction
+  title: LaTeX export
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LATEX_EXPORT
+  status: NOT_STARTED
+  dependencies:
+  - INTRO-T10F
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/01_introduction/draft_parts/INTRO-T11.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-INTRO
+  section_id: 01_introduction
+  title: Register reviewer-remediation Introduction candidate
+  purpose: Preserve the revised Introduction as a pending candidate without inheriting
+    prior approval.
+  task_type: SECTION_REVISION
+  status: REVISION_REQUIRED
+  dependencies:
+  - INTRO-T10
+  output_path: writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/01_introduction.md
+  human_approval_required: true
+  human_approval: PENDING
+  superseded_working_draft_sources:
+  - path: writing/sections/01_introduction/final.md
+    sha256: 07d37267df91e4392f67f7fff6f4718f865d9ac448bcf65e852f038c612cb97c
+  candidate_sha256: 2cdd1aae90c7ae053ca6b9cc1956e614ebef23da731a9fee1b86e746a65b4915
+  final_approval: false
+  preview_export_ready: false
+  overleaf_ready: false

@@ -1,0 +1,261 @@
+schema_version: 1.0.0
+tasks:
+- task_id: RW-T01
+  section_id: 02_related_work
+  title: Memory system literature synthesis
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LITERATURE_SYNTHESIS
+  status: COMPLETE
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T01.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RW-T02
+  section_id: 02_related_work
+  title: Memory benchmark literature synthesis
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LITERATURE_SYNTHESIS
+  status: COMPLETE
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T02.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RW-T03
+  section_id: 02_related_work
+  title: Conflict, memory quality, and behavior literature synthesis
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LITERATURE_SYNTHESIS
+  status: COMPLETE
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T03.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RW-T04
+  section_id: 02_related_work
+  title: CADMR positioning matrix
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: GAP_ANALYSIS
+  status: COMPLETE
+  dependencies:
+  - RW-T01
+  - RW-T02
+  - RW-T03
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T04.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RW-T05
+  section_id: 02_related_work
+  title: Merge Related Work
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_MERGE
+  status: COMPLETE
+  dependencies:
+  - RW-T01
+  - RW-T02
+  - RW-T03
+  - RW-T04
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T05.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RW-T06
+  section_id: 02_related_work
+  title: Citation and positioning review
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVIEW
+  status: COMPLETE
+  dependencies:
+  - RW-T05
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T06.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+  review_outcome: REVISION_REQUIRED
+- task_id: RW-T07
+  section_id: 02_related_work
+  title: Human-guided revision
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVISION
+  status: COMPLETE
+  dependencies:
+  - RW-T06
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T07.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RW-T08
+  section_id: 02_related_work
+  title: Working-draft approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_WORKING_APPROVAL
+  status: COMPLETE
+  dependencies:
+  - RW-T07
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T08.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: APPROVED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RW-T08P
+  section_id: 02_related_work
+  title: Internal LaTeX preview export
+  purpose: Export and validate a non-canonical Related Work working-draft preview.
+  task_type: PREVIEW_EXPORT
+  status: COMPLETE
+  dependencies:
+  - RW-T08
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T08P.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+  expected_artifacts:
+  - overleaf_preview/sections/02_related_work.tex
+  - overleaf_preview/references.bib
+  - overleaf_preview/CADMR_Introduction_RelatedWork_Overleaf_Preview.zip
+  - writing/sections/02_related_work/draft_parts/RW-T08P.md
+  validation_requirements:
+  - approved_markdown_source_integrity
+  - markdown_to_latex_citation_conversion
+  - citation_key_existence
+  - bibliography_synchronization
+  - balanced_latex_syntax_and_environments
+  - correct_section_hierarchy
+  - absence_of_internal_workflow_markers
+  - absence_of_markdown_citation_syntax
+  - absence_of_absolute_local_paths
+  - visible_manuscript_wording_preservation
+  - protected_manuscript_hashes
+- task_id: RW-T08F
+  section_id: 02_related_work
+  title: Final approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_FINAL_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - RW-T08
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T08F.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: RW-T09
+  section_id: 02_related_work
+  title: LaTeX export
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LATEX_EXPORT
+  status: NOT_STARTED
+  dependencies:
+  - RW-T08F
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/02_related_work/draft_parts/RW-T09.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-RW
+  section_id: 02_related_work
+  title: Register reviewer-remediation Related Work candidate
+  purpose: Preserve the revised Related Work as a pending candidate without inheriting
+    prior approval.
+  task_type: SECTION_REVISION
+  status: REVISION_REQUIRED
+  dependencies:
+  - RW-T08
+  output_path: writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/02_related_work.md
+  human_approval_required: true
+  human_approval: PENDING
+  citation_status: CITATION_COMPLETE
+  superseded_working_draft_sources:
+  - path: writing/sections/02_related_work/final.md
+    sha256: 7d91549d62a76a40f4a2d7d985992deb1805dd5f2b5c548cab9d0063c66f1ddc
+  candidate_sha256: e86b74b88f2c3911a2af15729100cb43c85ab4fe100059638727b66065285a4b
+  final_approval: false
+  preview_export_ready: false
+  overleaf_ready: false

@@ -1,0 +1,4 @@
+{"citation_keys":["locomo","longmemeval"],"exact_statement":"Long-term memory benchmarks establish whether an assistant can recover and reason over information distributed across prior interactions.","support_type":"SYNTHESIS","status":"VERIFIED","placement":"opening paragraph"}
+{"citation_keys":["stale"],"exact_statement":"STALE directly studies memories invalidated by later evidence.","support_type":"DIRECT","status":"VERIFIED","placement":"opening paragraph"}
+{"citation_keys":["mem2actbench"],"exact_statement":"Mem2ActBench tests whether remembered information is applied in downstream tool use.","support_type":"DIRECT","status":"VERIFIED","placement":"opening paragraph"}
+{"citation_keys":["stale"],"exact_statement":"The probe design retains the distinction between recognition, premise resistance, and downstream adaptation seen in STALE.","support_type":"CONTEXTUAL","status":"VERIFIED","placement":"Section 3.3"}

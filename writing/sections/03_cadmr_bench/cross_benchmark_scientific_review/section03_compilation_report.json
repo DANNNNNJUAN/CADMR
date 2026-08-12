@@ -1,0 +1,12 @@
+{
+  "duplicate_labels": 0,
+  "engine": "/Applications/ChatGPT.app/Contents/Resources/plugins/openai-bundled/plugins/latex/bin/tectonic",
+  "log_tail": "note: Running TeX ...\nwarning: section03_cross_benchmark_revision.tex:16: Underfull \\hbox (badness 7576) in paragraph at lines 16--16\nwarning: section03_cross_benchmark_revision.tex:60: Underfull \\hbox (badness 2165) in paragraph at lines 53--60\nnote: Running BibTeX on section03_cross_benchmark_revision.aux ...\nnote: Rerunning TeX because bibtex was run ...\nwarning: section03_cross_benchmark_revision.tex:16: Underfull \\hbox (badness 7576) in paragraph at lines 16--16\nwarning: section03_cross_benchmark_revision.tex:60: Underfull \\hbox (badness 2165) in paragraph at lines 53--60\nwarning: section03_cross_benchmark_revision.bbl:36: Underfull \\hbox (badness 7576) in paragraph at lines 27--36\nnote: Rerunning TeX because \"section03_cross_benchmark_revision.aux\" changed ...\nwarning: section03_cross_benchmark_revision.tex:16: Underfull \\hbox (badness 7576) in paragraph at lines 16--16\nwarning: section03_cross_benchmark_revision.tex:60: Underfull \\hbox (badness 2165) in paragraph at lines 53--60\nwarning: section03_cross_benchmark_revision.bbl:36: Underfull \\hbox (badness 7576) in paragraph at lines 27--36\nwarning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.\nnote: Running xdvipdfmx ...\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/build/section03_cross_benchmark_revision.pdf` (69.353515625 KiB)\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/build/section03_cross_benchmark_revision.blg` (247 B)\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/build/section03_cross_benchmark_revision.log` (25.630859375 KiB)\nnote: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)\n",
+  "missing_files": 0,
+  "overfull_boxes": 0,
+  "pdf": "writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/build/section03_cross_benchmark_revision.pdf",
+  "pdf_pages": 3,
+  "return_code": 0,
+  "status": "PASS",
+  "undefined_references": 0
+}

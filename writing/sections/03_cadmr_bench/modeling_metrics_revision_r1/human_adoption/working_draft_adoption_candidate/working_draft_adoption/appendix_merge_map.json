@@ -1,0 +1,23 @@
+{
+  "candidate_b_sections": 4,
+  "existing_b_sections": 6,
+  "combined_b_sections": 10,
+  "candidate_e_sections": 5,
+  "existing_e_sections": 4,
+  "combined_e_sections": 9,
+  "approved_paragraphs_changed": false,
+  "duplicate_headings": 0,
+  "canonical_order": [
+    "B_CANDIDATE_1_2",
+    "B_LONG30_1_6",
+    "B_CANDIDATE_3_4",
+    "E_CANDIDATE_1_4",
+    "E_LONG30_1_4",
+    "E_CANDIDATE_5"
+  ],
+  "source_modeling_appendix_sha256": "9bf73eaed1f5398bc86f3f742f23a54d266b1e1f5f372bf78ad2541ea8207217",
+  "source_long30_appendix_sha256": "416bd8f9a4e1c6313f973ba6b3c240b1fed9862160fc955a8a163113b7d23ee6",
+  "combined_appendix_sha256": "706477945840d4f157075cf1e561a68ed52c6f4011ca42cd937bba5707f2d1a8",
+  "heading_only_structural_change": true,
+  "approved_scientific_content_preserved": true
+}

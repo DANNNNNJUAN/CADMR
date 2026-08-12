@@ -1,0 +1,29 @@
+schema_version: 1.0.0
+paper_title: TBD
+paper_status: SECTION_DRAFTING
+current_section_id: 10_appendix
+current_task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-APPENDIX
+completed_sections: []
+active_sections:
+- 01_introduction
+- 02_related_work
+- 03_cadmr_bench
+- 04_cadmr_framework
+- 10_appendix
+blocked_sections: []
+overall_progress_percent: 38.863
+human_approval:
+  structure: APPROVED
+  overleaf_ready: PENDING
+  submission_ready: PENDING
+last_updated: WORKFLOW-DERIVED-STATE-REFRESH
+notes:
+- Paper structure and the Introduction working draft are human-approved. Required
+  Introduction citations are complete; empirical-evidence and final-approval gates
+  remain unresolved.
+- RW-T01 is complete. RW-T02 is the next workflow recommendation and has not been
+  started automatically.
+- Progress is calculated from task states.
+full_paper_integration:
+  active: false
+  human_approval: PENDING

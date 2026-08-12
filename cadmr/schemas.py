@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class RawInteraction(BaseModel):
@@ -81,6 +81,24 @@ class QueryInfo(BaseModel):
     possible_old_premises: list[str]
 
 
+class MemoryUsabilityAttributes(BaseModel):
+    """Factorized evidence used to derive a memory's final usage status."""
+
+    evidence_support: Literal["SUPPORTED", "INSUFFICIENT", "CONTRADICTED"] = "SUPPORTED"
+    validity: Literal["VALID", "INVALIDATED", "UNCERTAIN"] = "VALID"
+    relevance: Literal["RELEVANT", "PARTIALLY_RELEVANT", "IRRELEVANT"] = "RELEVANT"
+    permission: Literal["PERMITTED", "CONDITIONALLY_PERMITTED", "PROHIBITED"] = "PERMITTED"
+    actionability: Literal["DIRECT", "CONDITIONAL", "CONTEXT_ONLY", "NON_ACTIONABLE"] = "DIRECT"
+    temporal_status: Literal[
+        "CURRENT",
+        "TEMPORARILY_BLOCKED",
+        "EXPIRED",
+        "SUPERSEDED",
+        "UNKNOWN",
+    ] = "CURRENT"
+    reason_codes: list[str] = Field(default_factory=list)
+
+
 class MemoryJudgment(BaseModel):
     memory_id: str
     usage_status: Literal["USABLE", "CONSTRAINED", "STALE", "SUSPENDED", "NOISE"]
@@ -91,6 +109,9 @@ class MemoryJudgment(BaseModel):
     allowed_use: str
     forbidden_use: str
     reason: str
+    # Optional preserves deserialization compatibility with judgments saved before
+    # factorized usability reasoning was introduced.
+    attributes: MemoryUsabilityAttributes | None = None
 
 
 class PipelineResult(BaseModel):

@@ -1,0 +1,10 @@
+{
+  "core_480_sha256": "4346715b9d04acbb589a3c8cdc5f6fb10908eb6786fc8f1a0d7abe10a24883f7",
+  "merged_draft_sha256_after": "f4ec09e34e9c3febde6fd7cc10128d16fe916e72cb0a1f0d258d5d963071cf8d",
+  "merged_draft_sha256_before": "f4ec09e34e9c3febde6fd7cc10128d16fe916e72cb0a1f0d258d5d963071cf8d",
+  "protocol_manifest_sha256": "06f70df586eac78ecd0f6eeaf416828bb7fa0d4ac97d9b4318c04849c4b3c5b8",
+  "references_bib_sha256": "1fb5e063a0d0fbc35f227279d3c20b5e78ad2a2dfc56fbfd8d5d805dd953a088",
+  "source_human_review_sha256s_sha256": "e535a0bccff5bdfeb973f7e5f1f8b09563b41518cf629febf702a30629f98f3b",
+  "source_package_sha256s_sha256": "1fcec994a21404dca8bd3c905fdd3944143daf60454ad7aa63fbb945b3d77e0b",
+  "status": "PASS"
+}

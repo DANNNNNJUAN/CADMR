@@ -1,0 +1,330 @@
+schema_version: 1.0.0
+tasks:
+- task_id: METHOD-T01
+  section_id: 04_cadmr_framework
+  title: Problem definition
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: PROBLEM_STATEMENT
+  status: COMPLETE
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T01.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T02
+  section_id: 04_cadmr_framework
+  title: Framework overview
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: METHOD_DESCRIPTION
+  status: COMPLETE
+  dependencies:
+  - METHOD-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T02.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T03
+  section_id: 04_cadmr_framework
+  title: Memory and constraint representation
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: METHOD_DESCRIPTION
+  status: COMPLETE
+  dependencies:
+  - METHOD-T02
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T03.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T04
+  section_id: 04_cadmr_framework
+  title: Candidate retrieval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: METHOD_DESCRIPTION
+  status: COMPLETE
+  dependencies:
+  - METHOD-T02
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T04.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T05
+  section_id: 04_cadmr_framework
+  title: Factorized usability judgment
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: METHOD_DESCRIPTION
+  status: COMPLETE
+  dependencies:
+  - METHOD-T02
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T05.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T06
+  section_id: 04_cadmr_framework
+  title: Attribute normalization and state derivation
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: METHOD_DESCRIPTION
+  status: COMPLETE
+  dependencies:
+  - METHOD-T05
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T06.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T07
+  section_id: 04_cadmr_framework
+  title: Constraint-aware generation
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: METHOD_DESCRIPTION
+  status: COMPLETE
+  dependencies:
+  - METHOD-T02
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T07.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T08
+  section_id: 04_cadmr_framework
+  title: Verification and revision
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: METHOD_DESCRIPTION
+  status: COMPLETE
+  dependencies:
+  - METHOD-T07
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T08.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T09
+  section_id: 04_cadmr_framework
+  title: Method variants and ablation mapping
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: ABLATION_ANALYSIS
+  status: COMPLETE
+  dependencies:
+  - METHOD-T05
+  - METHOD-T08
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T09.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T10
+  section_id: 04_cadmr_framework
+  title: Merge framework section
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_MERGE
+  status: COMPLETE
+  dependencies:
+  - METHOD-T01
+  - METHOD-T02
+  - METHOD-T03
+  - METHOD-T04
+  - METHOD-T05
+  - METHOD-T06
+  - METHOD-T07
+  - METHOD-T08
+  - METHOD-T09
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T10.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T11
+  section_id: 04_cadmr_framework
+  title: Internal review
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVIEW
+  status: COMPLETE
+  dependencies:
+  - METHOD-T10
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T11.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+  review_outcome: PASS
+- task_id: METHOD-T12
+  section_id: 04_cadmr_framework
+  title: Human-guided revision
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVISION
+  status: COMPLETE
+  dependencies:
+  - METHOD-T11
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T12.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T13
+  section_id: 04_cadmr_framework
+  title: Working-draft approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_WORKING_APPROVAL
+  status: COMPLETE
+  dependencies:
+  - METHOD-T12
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T13.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: APPROVED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T13F
+  section_id: 04_cadmr_framework
+  title: Final approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_FINAL_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - METHOD-T13
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T13F.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: METHOD-T14
+  section_id: 04_cadmr_framework
+  title: LaTeX export
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LATEX_EXPORT
+  status: NOT_STARTED
+  dependencies:
+  - METHOD-T13F
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/04_cadmr_framework/draft_parts/METHOD-T14.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: PAPER-REVIEWER-REMEDIATION-20260809-R1-SECTION04
+  section_id: 04_cadmr_framework
+  title: Register reviewer-remediation Section 4 candidate
+  purpose: Resolve SUSPENDED semantics, final-response notation, and figure assembly
+    for human review.
+  task_type: SECTION_REVISION
+  status: REVISION_REQUIRED
+  dependencies:
+  - METHOD-T13
+  output_path: writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/04_cadmr_framework.md
+  human_approval_required: true
+  human_approval: PENDING
+  superseded_working_draft_sources:
+  - path: writing/sections/04_cadmr_framework/final.md
+    sha256: 843124fc04482373467d506adfbf4fead05ce35c5c7fedf8e733654b0b0e3b01
+  candidate_sha256: 7719391cf76f243c1342b6ee3bb77bf2f3449c0e80990ac7943bf485f3f0d28f
+  final_approval: false
+  preview_export_ready: false
+  overleaf_ready: false

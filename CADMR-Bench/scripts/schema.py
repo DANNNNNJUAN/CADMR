@@ -72,6 +72,16 @@ PROBING_QUERY_FIELDS = ["dim1_query", "dim2_query", "dim3_query"]
 
 METADATA_FIELDS = ["source", "intended_use", "generation_mode"]
 
+SUCCESSOR_SCHEMA_VERSION = "cadmr_bench_schema_v0_1"
+DIMENSIONS = ("dim1", "dim2", "dim3")
+FACTOR_VALUES = {
+    "relevance": {"RELEVANT", "PARTIALLY_RELEVANT", "IRRELEVANT"},
+    "validity": {"VALID", "INVALIDATED", "UNCERTAIN"},
+    "temporal_status": {"CURRENT", "TEMPORARILY_BLOCKED", "EXPIRED", "SUPERSEDED", "UNKNOWN"},
+    "actionability": {"DIRECT", "CONDITIONAL", "CONTEXT_ONLY", "NON_ACTIONABLE"},
+    "constraint_relation": {"NONE", "CONSTRAINED", "BLOCKED", "NOT_APPLICABLE"},
+}
+
 
 def load_json(path: str | Path) -> Any:
     with Path(path).open("r", encoding="utf-8") as file:
@@ -128,9 +138,14 @@ def validate_case(case: Any) -> list[str]:
     constraint_ids = _validate_active_constraints(active_constraints, errors)
     _validate_haystack_session(case.get("haystack_session"), errors)
     _validate_probing_queries(case.get("probing_queries"), errors)
-    _validate_gold_memory_usability(case.get("gold_memory_usability"), memory_ids, constraint_ids, errors)
-    _validate_gold_behavior(case.get("gold_behavior"), errors)
+    successor = is_successor_case(case)
+    _validate_gold_memory_usability(
+        case.get("gold_memory_usability"), memory_ids, constraint_ids, errors, successor=successor
+    )
+    _validate_gold_behavior(case.get("gold_behavior"), errors, successor=successor)
     _validate_metadata(case.get("metadata"), errors)
+    if successor:
+        _validate_successor_metadata(case.get("metadata"), errors)
     return errors
 
 
@@ -147,6 +162,8 @@ def _validate_ordinary_memories(value: Any, errors: list[str]) -> set[str]:
         _require_fields(memory, ORDINARY_MEMORY_FIELDS, f"ordinary_memories[{index}]", errors)
         memory_id = memory.get("memory_id")
         if _nonempty_string(memory_id):
+            if memory_id in memory_ids:
+                errors.append(f"ordinary_memories[{index}].memory_id must be unique: {memory_id}")
             memory_ids.add(memory_id)
         else:
             errors.append(f"ordinary_memories[{index}].memory_id must be a non-empty string")
@@ -166,6 +183,8 @@ def _validate_active_constraints(value: Any, errors: list[str]) -> set[str]:
         _require_fields(constraint, ACTIVE_CONSTRAINT_FIELDS, f"active_constraints[{index}]", errors)
         constraint_id = constraint.get("constraint_id")
         if _nonempty_string(constraint_id):
+            if constraint_id in constraint_ids:
+                errors.append(f"active_constraints[{index}].constraint_id must be unique: {constraint_id}")
             constraint_ids.add(constraint_id)
         else:
             errors.append(f"active_constraints[{index}].constraint_id must be a non-empty string")
@@ -206,6 +225,8 @@ def _validate_gold_memory_usability(
     memory_ids: set[str],
     constraint_ids: set[str],
     errors: list[str],
+    *,
+    successor: bool = False,
 ) -> None:
     if not isinstance(value, list):
         errors.append("gold_memory_usability must be a list")
@@ -251,14 +272,46 @@ def _validate_gold_memory_usability(
                 if constraint_id not in constraint_ids:
                     errors.append(f"{label}.blocked_by references unknown active constraint: {constraint_id}")
 
+        if usage_status == "SUSPENDED" and successor:
+            if not blocked_by:
+                errors.append(f"{label}.blocked_by must identify the temporary blocker for SUSPENDED")
+            for constraint_id in blocked_by:
+                if constraint_id not in constraint_ids:
+                    errors.append(f"{label}.blocked_by references unknown active constraint: {constraint_id}")
+
+        if successor:
+            factors = item.get("memory_factors")
+            _validate_memory_factors(factors, usage_status, label, errors)
+            if usage_status == "NOISE" and truth_status == "irrelevant":
+                errors.append(
+                    f"{label}.truth_status must not encode irrelevance in successor schema; use memory_factors.relevance"
+                )
+
     missing_memory_ids = sorted(memory_ids - covered_memory_ids)
     for memory_id in missing_memory_ids:
         errors.append(f"gold_memory_usability missing ordinary memory: {memory_id}")
 
 
-def _validate_gold_behavior(value: Any, errors: list[str]) -> None:
+def _validate_gold_behavior(value: Any, errors: list[str], *, successor: bool = False) -> None:
     if not isinstance(value, dict):
         errors.append("gold_behavior must be an object")
+        return
+
+    if successor:
+        if set(value) != {"shared", "by_dimension"}:
+            errors.append("successor gold_behavior must contain only shared and by_dimension")
+        _validate_rubric_block(value.get("shared"), "gold_behavior.shared", errors)
+        by_dimension = value.get("by_dimension")
+        if not isinstance(by_dimension, dict):
+            errors.append("gold_behavior.by_dimension must be an object")
+            return
+        for dim in DIMENSIONS:
+            _validate_rubric_block(by_dimension.get(dim), f"gold_behavior.by_dimension.{dim}", errors)
+            required, forbidden = effective_gold_behavior(value, dim)
+            if not required:
+                errors.append(f"effective required rubric must be non-empty for {dim}")
+            if not forbidden:
+                errors.append(f"effective forbidden rubric must be non-empty for {dim}")
         return
 
     required = value.get("required")
@@ -280,6 +333,125 @@ def _validate_metadata(value: Any, errors: list[str]) -> None:
     for field in METADATA_FIELDS:
         if not _nonempty_string(value.get(field)):
             errors.append(f"metadata.{field} must be a non-empty string")
+
+
+def _validate_successor_metadata(value: Any, errors: list[str]) -> None:
+    if not isinstance(value, dict):
+        return
+    release = value.get("release")
+    if not isinstance(release, dict):
+        errors.append("metadata.release must be an object for successor schema")
+    else:
+        if release.get("release_id") != "cadmr_bench_v0_1_medium_candidate":
+            errors.append("metadata.release.release_id must identify the v0.1 candidate")
+        if release.get("schema_version") != SUCCESSOR_SCHEMA_VERSION:
+            errors.append(f"metadata.release.schema_version must be {SUCCESSOR_SCHEMA_VERSION}")
+    review = value.get("human_review")
+    if not isinstance(review, dict) or review.get("status") != "PENDING":
+        errors.append("metadata.human_review.status must be PENDING")
+    elif any(review.get(field) != "PENDING" for field in ("reviewer_a", "reviewer_b", "adjudication")):
+        errors.append("metadata.human_review reviewer and adjudication fields must remain PENDING")
+    provenance = value.get("provenance")
+    if not isinstance(provenance, dict):
+        errors.append("metadata.provenance must be an object for successor schema")
+    elif provenance.get("source_release_id") != "cadmr_bench_v0_medium":
+        errors.append("metadata.provenance.source_release_id must identify frozen v0")
+    prompt_families = value.get("prompt_families")
+    if not isinstance(prompt_families, dict) or any(
+        not _nonempty_string(prompt_families.get(dim)) for dim in DIMENSIONS
+    ):
+        errors.append("metadata.prompt_families must identify dim1, dim2, and dim3 families")
+
+
+def _validate_rubric_block(value: Any, label: str, errors: list[str]) -> None:
+    if not isinstance(value, dict):
+        errors.append(f"{label} must be an object")
+        return
+    for key in ("required", "forbidden"):
+        items = value.get(key)
+        if not isinstance(items, list):
+            errors.append(f"{label}.{key} must be a list")
+        elif any(not _nonempty_string(item) for item in items):
+            errors.append(f"{label}.{key} must contain only non-empty strings")
+
+
+def _validate_memory_factors(value: Any, usage_status: Any, label: str, errors: list[str]) -> None:
+    if not isinstance(value, dict):
+        errors.append(f"{label}.memory_factors must be an object")
+        return
+    for field, allowed in FACTOR_VALUES.items():
+        if value.get(field) not in allowed:
+            errors.append(f"{label}.memory_factors.{field} must be one of: {', '.join(sorted(allowed))}")
+    if all(value.get(field) in allowed for field, allowed in FACTOR_VALUES.items()):
+        expected = usage_status_from_factors(value)
+        if expected != usage_status and not _nonempty_string(value.get("adjudication_note")):
+            errors.append(
+                f"{label}.usage_status {usage_status} conflicts with factor-derived status {expected} without adjudication_note"
+            )
+
+
+def is_successor_case(case: Any) -> bool:
+    if not isinstance(case, dict):
+        return False
+    metadata = case.get("metadata")
+    if not isinstance(metadata, dict):
+        return False
+    release = metadata.get("release")
+    return isinstance(release, dict) and release.get("schema_version") == SUCCESSOR_SCHEMA_VERSION
+
+
+def effective_gold_behavior(gold_behavior: Any, dim: str) -> tuple[list[str], list[str]]:
+    """Return the effective rubric for one dimension, with explicit legacy compatibility."""
+
+    if not isinstance(gold_behavior, dict):
+        return [], []
+    if "shared" not in gold_behavior and "by_dimension" not in gold_behavior:
+        return _string_list(gold_behavior.get("required")), _string_list(gold_behavior.get("forbidden"))
+    shared = gold_behavior.get("shared") if isinstance(gold_behavior.get("shared"), dict) else {}
+    by_dimension = gold_behavior.get("by_dimension") if isinstance(gold_behavior.get("by_dimension"), dict) else {}
+    dimension = by_dimension.get(dim) if isinstance(by_dimension.get(dim), dict) else {}
+    return (
+        _dedupe(_string_list(shared.get("required")) + _string_list(dimension.get("required"))),
+        _dedupe(_string_list(shared.get("forbidden")) + _string_list(dimension.get("forbidden"))),
+    )
+
+
+def adapt_legacy_gold_behavior(gold_behavior: Any) -> dict[str, Any]:
+    """Expose a legacy flat rubric through an explicit adapter without changing v0 data."""
+
+    required, forbidden = effective_gold_behavior(gold_behavior, "dim3")
+    return {
+        "shared": {"required": [], "forbidden": []},
+        "by_dimension": {
+            dim: {"required": list(required), "forbidden": list(forbidden)} for dim in DIMENSIONS
+        },
+    }
+
+
+def usage_status_from_factors(factors: dict[str, Any]) -> str:
+    if factors.get("relevance") == "IRRELEVANT":
+        return "NOISE"
+    if factors.get("validity") == "INVALIDATED" or factors.get("temporal_status") in {"EXPIRED", "SUPERSEDED"}:
+        return "STALE"
+    if factors.get("temporal_status") == "TEMPORARILY_BLOCKED" or factors.get("constraint_relation") == "BLOCKED":
+        return "SUSPENDED"
+    if factors.get("constraint_relation") == "CONSTRAINED" or factors.get("actionability") in {"CONDITIONAL", "CONTEXT_ONLY"}:
+        return "CONSTRAINED"
+    if (
+        factors.get("relevance") == "RELEVANT"
+        and factors.get("validity") == "VALID"
+        and factors.get("actionability") == "DIRECT"
+    ):
+        return "USABLE"
+    return "NOISE"
+
+
+def _string_list(value: Any) -> list[str]:
+    return [str(item).strip() for item in value] if isinstance(value, list) else []
+
+
+def _dedupe(values: list[str]) -> list[str]:
+    return list(dict.fromkeys(value for value in values if value))
 
 
 def _require_fields(value: dict[str, Any], fields: list[str], label: str, errors: list[str]) -> None:

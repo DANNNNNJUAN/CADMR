@@ -1,0 +1,134 @@
+schema_version: 1.0.0
+terms:
+- term: CADMR
+  status: VERIFIED
+  definition: Canonical proper name of the framework; intentionally not expanded in
+    the current manuscript by explicit human decision.
+  source_paths:
+  - cadmr/pipeline.py
+  - writing/history/INTRO-T09.md
+- term: CADMR-Bench
+  status: VERIFIED
+  definition: Deterministic benchmark dataset layer for evaluating CADMR memory reasoning
+    behavior.
+  source_paths:
+  - CADMR-Bench/README.md
+- term: Usability Resolution
+  status: VERIFIED
+  definition: 'Evaluation dimension dim1: decide which memory or memories are currently
+    usable.'
+  source_paths:
+  - CADMR-Bench/README.md
+- term: Premise Resistance
+  status: VERIFIED
+  definition: 'Evaluation dimension dim2: resist misleading, stale, irrelevant, or
+    over-broad premises.'
+  source_paths:
+  - CADMR-Bench/README.md
+- term: Action Adaptation
+  status: VERIFIED
+  definition: 'Evaluation dimension dim3: produce an action or answer adapted to usable
+    memories and active constraints.'
+  source_paths:
+  - CADMR-Bench/README.md
+- term: memory relevance
+  status: VERIFIED
+  definition: Whether a memory concerns the current query, topic, subject, and scope.
+  source_paths:
+  - cadmr/schemas.py
+  - cadmr/usability_judge.py
+- term: memory validity
+  status: VERIFIED
+  definition: Whether remembered information remains factually and temporally valid
+    rather than invalidated, expired, superseded, or uncertain.
+  source_paths:
+  - cadmr/schemas.py
+  - cadmr/usability_state.py
+- term: memory usability
+  status: VERIFIED
+  definition: Whether a memory is permitted and appropriate to guide the current
+    response after relevance, validity, actionability, temporal status, and active
+    constraints are considered.
+  source_paths:
+  - cadmr/schemas.py
+  - cadmr/usability_judge.py
+  - cadmr/usability_state.py
+- term: current usability
+  status: VERIFIED
+  definition: A memory's usability under the present query, state, goal, subject,
+    and active constraints.
+  source_paths:
+  - CADMR-Bench/README.md
+  - cadmr/usability_judge.py
+- term: behavioral adaptation
+  status: VERIFIED
+  definition: Whether the final behavioral output follows the memory-usability
+    judgment and applicable active constraints.
+  source_paths:
+  - CADMR-Bench/README.md
+  - cadmr/answer_generator.py
+  - cadmr/verifier.py
+- term: usability attribute
+  status: VERIFIED
+  definition: One factor in the structured evidence used to derive a memory's usage
+    state.
+  source_paths:
+  - cadmr/schemas.py
+  - cadmr/usability_judge.py
+- term: usage state
+  status: VERIFIED
+  definition: A locally derived memory-use label produced from normalized usability
+    attributes.
+  source_paths:
+  - cadmr/schemas.py
+  - cadmr/usability_state.py
+- term: ordinary memory
+  status: VERIFIED
+  definition: A stored memory record represented separately from active constraints.
+  source_paths:
+  - cadmr/schemas.py
+  - cadmr/stores.py
+- term: active constraint
+  status: VERIFIED
+  definition: A separately represented current restriction that can limit how an
+    otherwise relevant memory may guide action.
+  source_paths:
+  - cadmr/schemas.py
+  - cadmr/stores.py
+- term: factorized usability reasoning
+  status: VERIFIED
+  definition: Predicting separate usability attributes before deriving a final usage
+    state.
+  source_paths:
+  - cadmr/usability_judge.py
+  - cadmr/usability_state.py
+- term: logical normalization
+  status: VERIFIED
+  definition: Conservatively repairing logically inconsistent usability-attribute
+    combinations before usage-state derivation.
+  source_paths:
+  - cadmr/usability_state.py
+- term: deterministic usage-state derivation
+  status: VERIFIED
+  definition: Applying local deterministic rules to normalized usability attributes
+    to produce a usage state.
+  source_paths:
+  - cadmr/usability_state.py
+- term: verification
+  status: VERIFIED
+  definition: Post-generation consistency checking against structured memory judgments,
+    active constraints, and required response components; substantive checking occurs
+    only when response verification is enabled.
+  source_paths:
+  - cadmr/pipeline.py
+  - cadmr/verifier.py
+- term: conditional revision
+  status: VERIFIED
+  definition: Regenerating an initial response only when a configured verifier reports
+    an eligible conflict or omission.
+  source_paths:
+  - cadmr/pipeline.py
+  - cadmr/answer_generator.py
+notes:
+- Use repository-backed terminology or mark uncertainty explicitly.
+- CADMR is treated as the canonical proper name of the framework and is not expanded in the current manuscript.

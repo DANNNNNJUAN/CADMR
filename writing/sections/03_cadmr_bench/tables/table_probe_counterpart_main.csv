@@ -1,0 +1,5 @@
+Design element,Purpose,Final specification
+Treatment probe,Expose current memory treatment without full execution,144 prompts
+Premise-stress probe,Repair a plausible operational misuse premise,144 prompts
+Execution probe,Produce behavior under the complete configuration,144 prompts
+Counterpart pair,Test policy change and invariant preservation,24 pairs: 15 one-delta and 9 two-dependent-delta

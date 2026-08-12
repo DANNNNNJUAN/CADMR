@@ -1,0 +1,20 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm,
+  layer/.style={draw=black!58, rounded corners=1.5pt, align=center,
+    minimum height=10mm, text width=4.55cm, inner sep=3pt, font=\small},
+  flow/.style={-{Latex[length=2mm]}, thick, draw=black!68}
+]
+\node[layer, fill=blue!9] (semantic) {\textbf{Semantic specification}\\
+Evidence $\rightarrow$ factors, policies, envelopes};
+\node[layer, fill=green!10, right=of semantic] (dialogue) {\textbf{Conversational realization}\\
+Session contracts $\rightarrow$ micro-scenarios $\rightarrow$ dialogue};
+\node[layer, fill=gray!14, right=of dialogue] (validation) {\textbf{Behavioral validation}\\
+Probes $\rightarrow$ behavior and pair invariants};
+\draw[flow] (semantic) -- (dialogue);
+\draw[flow] (dialogue) -- (validation);
+\end{tikzpicture}
+\caption{Semantic gold is fixed before conversational realization and behavioral validation.}
+\label{fig:construction-pipeline}
+\end{figure*}

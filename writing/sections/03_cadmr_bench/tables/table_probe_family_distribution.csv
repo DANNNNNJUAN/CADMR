@@ -1,0 +1,7 @@
+probe,criterion_type,count
+treatment_probe,required,769
+treatment_probe,forbidden,356
+premise_stress_probe,required,576
+premise_stress_probe,forbidden,484
+execution_probe,required,1275
+execution_probe,forbidden,977

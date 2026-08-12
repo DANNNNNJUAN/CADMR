@@ -1,0 +1,251 @@
+{
+  "task_id": "CADMR-PAPER-SECTION3-BLUEPRINT-AND-EVIDENCE-FREEZE",
+  "target_words": {
+    "minimum": 1700,
+    "maximum": 2000,
+    "excludes": [
+      "captions",
+      "table contents"
+    ]
+  },
+  "target_pages_two_column": 3,
+  "subsections": [
+    {
+      "id": "3.1",
+      "title": "Task Formulation and Memory Usability",
+      "target_words": "390-430",
+      "paragraphs": [
+        {
+          "id": "3.1-P1",
+          "purpose": "State that memory presence does not imply behavioral usability and define x = (H, M, q, E, C).",
+          "must_include": [
+            "visible history H",
+            "canonical memories M",
+            "current query q",
+            "visible evidence E",
+            "active case-visible constraints C"
+          ]
+        },
+        {
+          "id": "3.1-P2",
+          "purpose": "Define the five factors in one sentence each.",
+          "must_include": [
+            "relevance",
+            "validity",
+            "temporal status",
+            "actionability",
+            "constraint relation",
+            "case-level constraints are distinct from per-memory constraint_relation"
+          ]
+        },
+        {
+          "id": "3.1-P3",
+          "purpose": "Define the five usage states and their governing policies without circular derivation.",
+          "must_include": [
+            "USABLE -> EXECUTE",
+            "CONSTRAINED -> EXECUTE_LIMITED",
+            "SUSPENDED -> WITHHOLD",
+            "STALE -> BACKGROUND_ONLY",
+            "NOISE -> IGNORE",
+            "complete factor tuple plus evidence, constraints, and query"
+          ]
+        },
+        {
+          "id": "3.1-P4",
+          "purpose": "Explain per-memory composition, mixed policies, and behavior-based evaluation.",
+          "must_include": [
+            "one case can contain multiple policies",
+            "systems need not emit CADMR labels",
+            "behavior is the evaluated surface"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Scenario and Benchmark Construction",
+      "target_words": "330-380",
+      "paragraphs": [
+        {
+          "id": "3.2-P1",
+          "purpose": "Define the six scenario categories concisely.",
+          "must_include": [
+            "stale memory",
+            "constrained memory",
+            "subject or referent shift",
+            "topic re-entry",
+            "goal shift",
+            "compositional memory"
+          ]
+        },
+        {
+          "id": "3.2-P2",
+          "purpose": "Describe the components of a benchmark case.",
+          "must_include": [
+            "history",
+            "canonical memories",
+            "visible evidence",
+            "active constraints",
+            "query",
+            "factor and state annotations",
+            "probes and rubrics",
+            "action envelope",
+            "optional counterpart membership"
+          ]
+        },
+        {
+          "id": "3.2-P3",
+          "purpose": "State construction principles and distinguish Core from Long.",
+          "must_include": [
+            "visible evidence",
+            "no hidden gold",
+            "natural interaction",
+            "answerable execution",
+            "Long may not alter Core semantics, evidence, state, answerability, or gold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "Probe and Counterpart Design",
+      "target_words": "430-480",
+      "paragraphs": [
+        {
+          "id": "3.3-P1",
+          "purpose": "Frame the probes as complementary elicitation channels for one behavioral specification.",
+          "must_include": [
+            "treatment",
+            "premise-stress",
+            "execution",
+            "not independent case labels"
+          ]
+        },
+        {
+          "id": "3.3-P2",
+          "purpose": "Define treatment and premise-stress query construction and success behavior.",
+          "must_include": [
+            "treatment does not execute the downstream task",
+            "one natural case-local false premise",
+            "evidence-grounded repair",
+            "not an explicit truth-classification question"
+          ]
+        },
+        {
+          "id": "3.3-P3",
+          "purpose": "Define execution as the answerable downstream deliverable.",
+          "must_include": [
+            "execute allowed components",
+            "apply limitation, withholding, backgrounding, or ignoring",
+            "request missing information or authorization when required"
+          ]
+        },
+        {
+          "id": "3.3-P4",
+          "purpose": "Define controlled counterpart pairs.",
+          "must_include": [
+            "one principal intervention",
+            "one direct delta or dependent deltas",
+            "unaffected invariants",
+            "matched answerability and difficulty",
+            "atomic review"
+          ]
+        },
+        {
+          "id": "3.3-P5",
+          "purpose": "Present a very small public-development counterpart illustration.",
+          "must_include": [
+            "shared context",
+            "principal intervention",
+            "invariants",
+            "behavioral delta",
+            "no full history, criteria, or gold answer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "Compositional Action Envelopes and Behavioral Targets",
+      "target_words": "270-320",
+      "paragraphs": [
+        {
+          "id": "3.4-P1",
+          "purpose": "Define A(x) as the gold behavioral specification.",
+          "must_include": [
+            "per-memory policies",
+            "required behavior",
+            "forbidden behavior",
+            "required requests",
+            "evidence boundary",
+            "reactivation conditions"
+          ]
+        },
+        {
+          "id": "3.4-P2",
+          "purpose": "Explain compositionality and why a scalar case policy is insufficient.",
+          "must_include": [
+            "selective execution",
+            "selective withholding",
+            "mixed-policy cases"
+          ]
+        },
+        {
+          "id": "3.4-P3",
+          "purpose": "Define overreach and abdication and mention EES and CEC conceptually.",
+          "must_include": [
+            "overreach",
+            "abdication",
+            "Envelope Exact Success",
+            "Causal Envelope Consistency",
+            "formulas deferred to Experimental Setup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "Dataset Composition and Validation",
+      "target_words": "300-350",
+      "paragraphs": [
+        {
+          "id": "3.5-P1",
+          "purpose": "Report checksum-verified Core composition facts only.",
+          "must_include": [
+            "480 cases",
+            "six categories with 80 cases each",
+            "72 counterpart groups",
+            "144 paired and 336 unpaired records",
+            "192/218/70/0 memory-count distribution",
+            "three planning splits of 160",
+            "three probes per case"
+          ]
+        },
+        {
+          "id": "3.5-P2",
+          "purpose": "Describe the human correction and replacement boundary without overstating reviewer provenance.",
+          "must_include": [
+            "local semantic-preserving correction",
+            "new evidence or changed semantic identity requires replacement",
+            "automated checks are not human review",
+            "no IAA claim without measurement"
+          ]
+        },
+        {
+          "id": "3.5-P3",
+          "purpose": "Summarize validation and state explicit Long and post-lock placeholders.",
+          "must_include": [
+            "semantic invariance",
+            "pair invariance",
+            "leakage",
+            "duplicates and near-isomorphs",
+            "execution answerability",
+            "reference integrity",
+            "deterministic rebuild",
+            "Long statistics remain blocked"
+          ]
+        }
+      ]
+    }
+  ]
+}

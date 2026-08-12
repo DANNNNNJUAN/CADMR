@@ -30,6 +30,19 @@ CADMR-Bench uses a general hybrid evaluation protocol for open-ended answers:
 
 For CADMR-specific analysis, an optional diagnostic scorer can also compare CADMR `model_meta.judgments` with `gold_memory_usability`. This structured memory-usability decision accuracy is useful for understanding CADMR internals, but it is not required for generic baselines such as `query_only`, `full_haystack`, or `gold_memory_oracle`.
 
+## v0.1 Successor Candidate
+
+`data/cadmr_bench_v0_1_medium_candidate.json` is an internal candidate for human review. It uses dimension-specific behavioral rubrics, factorized memory annotations, explicit counterfactual pairs, and one case-level prediction record per presentation condition. Its release packet is under `releases/cadmr_bench_v0_1_medium_candidate/`.
+
+The candidate is not approved for formal experiments or public release. Automated checks may be rerun with:
+
+```bash
+python CADMR-Bench/scripts/build_successor_v0_1.py
+python -m pytest CADMR-Bench/tests/test_schema_v0_1.py -q
+```
+
+Formal model and judge entry points read `config/eval_protocol_v0_1.yaml` and refuse to run until a human selects the provider, model, immutable revision, and API version and removes the experiment block through the authorized workflow.
+
 ## Generation Architecture
 
 - `scripts/skeletons.py`: defines high-quality medium-difficulty scenario skeletons.

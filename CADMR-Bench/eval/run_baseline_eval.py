@@ -16,6 +16,12 @@ from typing import Any
 import urllib.error
 import urllib.request
 
+EVAL_DIR = Path(__file__).resolve().parent
+if str(EVAL_DIR) not in sys.path:
+    sys.path.insert(0, str(EVAL_DIR))
+
+from protocol import assert_formal_experiment_ready
+
 
 def read_jsonl(path: str | Path, limit: int | None = None) -> list[dict[str, Any]]:
     rows = []
@@ -377,11 +383,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--env-file", default=".env")
     parser.add_argument("--no-progress", action="store_true")
+    parser.add_argument("--protocol", default="CADMR-Bench/config/eval_protocol_v0_1.yaml")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.backend != "mock":
+        assert_formal_experiment_ready(args.protocol)
     load_env_file(args.env_file)
     args = _apply_env_defaults(args)
     rows = run_eval(

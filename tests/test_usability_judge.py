@@ -129,6 +129,38 @@ def test_stale_memory_judgment():
     assert judgments[0].forbidden_use
 
 
+def test_rule_judge_populates_attributes_for_core_paths():
+    usable = make_memory(memory_id="usable", scope=["diet"])
+    stale = make_memory(memory_id="stale", scope=["diet"])
+    stale.status = "stale"
+    mismatch = make_memory(memory_id="other", subject="other", scope=["diet"])
+
+    judgments = MemoryUsabilityJudge().judge(
+        make_query_info(["diet"]),
+        [usable, stale, mismatch],
+        [],
+    )
+
+    assert [item.usage_status for item in judgments] == ["USABLE", "STALE", "NOISE"]
+    assert all(item.attributes is not None for item in judgments)
+    assert judgments[1].attributes.temporal_status == "SUPERSEDED"
+    assert "subject_mismatch" in judgments[2].attributes.reason_codes
+
+
+def test_explicit_temporary_constraint_derives_suspended():
+    memory = make_memory(scope=["diet", "preference"])
+    constraint = make_constraint(scope=["diet"])
+    constraint.valid_time = {"start": "2026-06-16", "end": "2026-06-30"}
+
+    judgment = MemoryUsabilityJudge().judge(
+        make_query_info(["diet"]), [memory], [constraint]
+    )[0]
+
+    assert judgment.usage_status == "SUSPENDED"
+    assert judgment.attributes.temporal_status == "TEMPORARILY_BLOCKED"
+    assert judgment.blocked_by == [constraint.constraint_id]
+
+
 def test_llm_usability_judge_can_constrain_without_scope_overlap():
     class FakeLLMClient:
         def __init__(self):
@@ -324,3 +356,87 @@ def test_llm_usability_judge_falls_back_when_llm_json_parse_fails():
     assert judge.last_diagnostics["fallback_used"] is True
     assert judge.last_diagnostics["errors"][0]["error_type"] == "ValueError"
     assert "bad json" in judge.last_diagnostics["errors"][0]["message"]
+
+
+def test_llm_usability_judge_derives_status_from_complete_attributes():
+    class AttributeClient:
+        def complete_json(self, prompt):
+            return {
+                "judgments": [
+                    {
+                        "memory_id": "m1",
+                        "usage_status": "USABLE",
+                        "attributes": {
+                            "evidence_support": "SUPPORTED",
+                            "validity": "INVALIDATED",
+                            "relevance": "RELEVANT",
+                            "permission": "PROHIBITED",
+                            "actionability": "CONTEXT_ONLY",
+                            "temporal_status": "SUPERSEDED",
+                            "reason_codes": ["newer_evidence"],
+                        },
+                    }
+                ]
+            }
+
+    judge = LLMUsabilityJudge(AttributeClient())
+    judgment = judge.judge(make_query_info(["location"]), [make_memory()], [])[0]
+
+    assert judgment.usage_status == "STALE"
+    assert judgment.attributes.validity == "INVALIDATED"
+    assert judge.last_diagnostics["llm_reported_status_mismatch_count"] == 1
+    assert judge.last_diagnostics["derived_status_counts"]["STALE"] == 1
+
+
+def test_llm_usability_judge_fills_missing_and_invalid_attribute_fields():
+    class PartialAttributeClient:
+        def complete_json(self, prompt):
+            return {
+                "judgments": [
+                    {
+                        "memory_id": "m1",
+                        "attributes": {
+                            "relevance": "NOT_A_VALUE",
+                            "permission": "CONDITIONALLY_PERMITTED",
+                            "actionability": "CONDITIONAL",
+                        },
+                    }
+                ]
+            }
+
+    judge = LLMUsabilityJudge(PartialAttributeClient())
+    judgment = judge.judge(make_query_info(["location"]), [make_memory()], [])[0]
+
+    assert judgment.usage_status == "CONSTRAINED"
+    assert judgment.attributes.relevance == "RELEVANT"
+    assert judge.last_diagnostics["attribute_parse_failures"] == 1
+    assert judge.last_diagnostics["attribute_fallback_count"] == 1
+
+
+def test_llm_usability_judge_legacy_status_is_mapped_to_attributes():
+    class LegacyClient:
+        def complete_json(self, prompt):
+            return {"judgments": [{"memory_id": "m1", "usage_status": "SUSPENDED"}]}
+
+    judge = LLMUsabilityJudge(LegacyClient())
+    judgment = judge.judge(make_query_info(["location"]), [make_memory()], [])[0]
+
+    assert judgment.usage_status == "SUSPENDED"
+    assert judgment.attributes.temporal_status == "TEMPORARILY_BLOCKED"
+    assert judge.last_diagnostics["attribute_fallback_count"] == 1
+
+
+def test_llm_usability_judge_prompt_requests_attributes_not_final_status():
+    class PromptClient:
+        def __init__(self):
+            self.prompt = ""
+
+        def complete_json(self, prompt):
+            self.prompt = prompt
+            return {"judgments": []}
+
+    client = PromptClient()
+    LLMUsabilityJudge(client).judge(make_query_info(["location"]), [make_memory()], [])
+
+    assert '"attributes"' in client.prompt
+    assert "Do not\nreturn or choose the final usage_status" in client.prompt

@@ -1,0 +1,49 @@
+schema_version: 1.0.0
+revision_id: PAPER-REVIEWER-REMEDIATION-20260809-R1
+status: REVISION_REQUIRED
+human_review: PENDING
+final_approval: PENDING
+overleaf_ready: false
+preview_export_ready: false
+purpose: >-
+  Register the 2026-08-09 reviewer-response manuscript edits as a distinct,
+  non-authoritative revision candidate and resolve the identified scientific
+  wording and preview-assembly defects without changing CADMR core, benchmark
+  data, evaluators, or results.
+approved_source_authorities:
+  writing/sections/01_introduction/final.md: 07d37267df91e4392f67f7fff6f4718f865d9ac448bcf65e852f038c612cb97c
+  writing/sections/02_related_work/final.md: 7d91549d62a76a40f4a2d7d985992deb1805dd5f2b5c548cab9d0063c66f1ddc
+  writing/sections/03_cadmr_bench/final.md: ab671ccd0cbb58bb41bc7b1ad76f111e59673799eb05584b4615174fd3100bc9
+  writing/sections/04_cadmr_framework/final.md: 843124fc04482373467d506adfbf4fead05ce35c5c7fedf8e733654b0b0e3b01
+  writing/sections/10_appendix/final.md: 7ecb403e8edcb1384e2697a57731f246819ccebb3a352e472b852a2bd90dde0f
+candidates:
+  writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/01_introduction.md: 2cdd1aae90c7ae053ca6b9cc1956e614ebef23da731a9fee1b86e746a65b4915
+  writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/02_related_work.md: e86b74b88f2c3911a2af15729100cb43c85ab4fe100059638727b66065285a4b
+  writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/03_cadmr_bench.md: 078ffedf7c14246781bdb1e41b2c4992ebeceb3d1a3153db51c14644f77cac71
+  writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/04_cadmr_framework.md: 7719391cf76f243c1342b6ee3bb77bf2f3449c0e80990ac7943bf485f3f0d28f
+  writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/candidates/10_appendix.md: 85197c222b683875244058b4dc3ed1a70b4081fabdb858646a2e26dde6e65170
+scientific_decisions:
+  suspended_canonical_semantics: explicit temporary prohibition
+  suspended_residual_semantics: fail-closed withholding without a temporary-lifecycle claim
+  core_logic_modified: false
+  benchmark_modified: false
+  evaluator_modified: false
+  results_modified: false
+preview:
+  source: writing/revisions/PAPER-REVIEWER-REMEDIATION-20260809-R1/preview/review_preview.tex
+  framework_figure_integrated: true
+  local_latex_engine_available: false
+  render_status: BLOCKED_NO_LOCAL_LATEX_ENGINE
+validation:
+  strict_workflow_errors: 0
+  strict_workflow_warnings: 0
+  focused_regression_tests_passed: 53
+  automated_status: PASS
+  rendered_layout_status: PENDING
+review_units:
+  - introduction_revision
+  - related_work_revision
+  - section03_revision
+  - section04_semantics_and_overview
+  - appendix_semantics_and_judge_protocol
+all_review_decisions: PENDING

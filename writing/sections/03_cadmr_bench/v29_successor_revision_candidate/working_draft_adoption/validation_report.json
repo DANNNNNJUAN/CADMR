@@ -1,0 +1,19 @@
+{
+  "task_id": "PAPER-SECTION03-V29-WORKING-DRAFT-ADOPTION",
+  "status": "PASS",
+  "checks": {
+    "all_review_units_resolved": true,
+    "predecessor_working_drafts_preserved": true,
+    "section_status_is_working_draft_approved": true,
+    "appendix_status_is_working_draft_approved": true,
+    "v29_described_as_provisional_placeholder": true,
+    "separate_strict_or_behavioral_ees_cec_names_absent": true,
+    "active_files_match_adopted_sources": true,
+    "dataset_checksum_copy_verified": true,
+    "evaluator_checksum_copy_verified": true,
+    "evaluator_frozen_tests_pass": true
+  },
+  "evaluator_frozen_test_result": "15 passed",
+  "final_paper_approval": false,
+  "overleaf_ready": false
+}

@@ -1,0 +1,120 @@
+{
+  "task_id": "CADMR-PAPER-SECTION3-BLUEPRINT-AND-EVIDENCE-FREEZE",
+  "task_execution": {
+    "status": "PASS",
+    "planning_only": true,
+    "manuscript_prose_modified": false,
+    "benchmark_modified": false,
+    "long_histories_modified": false,
+    "evaluator_modified": false,
+    "experiments_run": false,
+    "results_modified": false,
+    "citations_modified": false,
+    "bibliography_modified": false
+  },
+  "architecture": {
+    "status": "FROZEN",
+    "subsections": [
+      "3.1 Task Formulation and Memory Usability",
+      "3.2 Scenario and Benchmark Construction",
+      "3.3 Probe and Counterpart Design",
+      "3.4 Compositional Action Envelopes and Behavioral Targets",
+      "3.5 Dataset Composition and Validation"
+    ],
+    "target_words": "1700-2000",
+    "target_pages_two_column": 3,
+    "main_visuals": {
+      "usage_state_table": 1,
+      "construction_figure": 1,
+      "composition_table": 1,
+      "public_dev_mini_example": 1
+    }
+  },
+  "core_statistics_readiness": {
+    "status": "READY",
+    "release_status": "HUMAN_CONFIRMED_AND_LOCKED",
+    "records": 480,
+    "categories": 6,
+    "cases_per_category": 80,
+    "counterpart_groups": 72,
+    "paired_records": 144,
+    "unpaired_records": 336,
+    "memory_distribution": {
+      "2": 192,
+      "3": 218,
+      "4": 70,
+      "5": 0
+    },
+    "total_memories": 1318,
+    "planning_splits": 3,
+    "cases_per_planning_split": 160,
+    "probes_per_case": 3,
+    "total_probes": 1440,
+    "checksum_manifest_verification": "PASS"
+  },
+  "long_statistics_readiness": {
+    "status": "BLOCKED_LONG_NOT_LOCKED",
+    "latest_inspected_candidate": "CADMR-Bench/releases/cadmr_bench_v28_long_480_candidate/long_v7r3_thirty_history_formal_candidate/targeted_revision_r2_final245/manifest.yaml",
+    "candidate_histories": 30,
+    "candidate_sessions": 1800,
+    "human_review": "PENDING",
+    "scale_authorized": false,
+    "long_480_generated": false,
+    "candidate_values_allowed_as_final_statistics": false
+  },
+  "core_post_lock_audit": {
+    "status": "BLOCKED_DEDICATED_ARTIFACT_MISSING",
+    "lock_time_validation": "PASS",
+    "current_checksum_reverification": "PASS",
+    "independent_post_lock_audit_found": false
+  },
+  "public_dev_example_readiness": {
+    "status": "BLOCKED_PENDING_PUBLIC_RELEASE_CONFIRMATION_AND_OWNER_APPROVAL",
+    "selected_pair": "PAIR-037",
+    "member_slots": [
+      "F420-0257",
+      "F420-0258"
+    ],
+    "planning_split": "dev"
+  },
+  "citation_readiness": {
+    "status": "READY_WITH_VERIFIED_EXISTING_KEYS",
+    "verified_keys": [
+      "stale",
+      "locomo",
+      "longmemeval",
+      "mem2actbench"
+    ],
+    "direct_attribution_not_ready": [
+      "AMemGym",
+      "LoCoMo-Plus"
+    ],
+    "citation_or_bibliography_changes_required": false
+  },
+  "claim_ledger": {
+    "records": 29,
+    "ready": 23,
+    "ready_concept_only": 1,
+    "blocked": 5
+  },
+  "section3_final_drafting": {
+    "status": "BLOCKED_WITH_EXPLICIT_PLACEHOLDERS",
+    "blocking_conditions": [
+      "A dedicated Core-480 post-lock audit has not been recorded.",
+      "The authoritative Long-480 release is not locked.",
+      "Final Long-480 statistics are unavailable.",
+      "PAIR-037 is not yet approved as a public-development manuscript example.",
+      "The unique final human reviewer count is not encoded in an authoritative identity-role ledger."
+    ]
+  },
+  "exact_conditions_for_final_drafting": [
+    "Locked Core counts continue to verify.",
+    "A dedicated Core post-lock audit passes.",
+    "The authoritative Long-480 version is human-confirmed and locked.",
+    "Final Long session, turn, token, noise, timestamp, and naturalness statistics are available.",
+    "A public-development counterpart example is explicitly approved.",
+    "Every retained scientific claim has an authoritative evidence source.",
+    "No provisional governance statistic remains in the manuscript plan."
+  ],
+  "next_recommended_task": "CADMR-V28-CORE480-POST-LOCK-READONLY-AUDIT"
+}

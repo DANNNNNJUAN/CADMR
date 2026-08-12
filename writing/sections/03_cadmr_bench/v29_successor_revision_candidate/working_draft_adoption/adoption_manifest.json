@@ -1,0 +1,25 @@
+{
+  "task_id": "PAPER-SECTION03-V29-WORKING-DRAFT-ADOPTION",
+  "created_at": "2026-08-08",
+  "status": "WORKING_DRAFT_ADOPTED",
+  "owner_authorization": "Complete paper merge, dataset freeze, and evaluator freeze; V29 Pilot R3 is frozen only as a temporary placeholder.",
+  "section_scope": [
+    "Section 3",
+    "Appendix B",
+    "Appendix E"
+  ],
+  "dataset_authority": "PROVISIONAL_PLACEHOLDER_FROZEN",
+  "evaluator_authority": "FROZEN_FOR_REPRODUCIBILITY",
+  "final_paper_approval": false,
+  "overleaf_ready": false,
+  "formal_results_added": false,
+  "predecessors_preserved": true,
+  "predecessor_directory": "predecessor",
+  "adopted_section_source": "section03_v29_working_draft.md",
+  "adopted_appendix_source": "appendix_b_e_v29_working_draft.md",
+  "predecessor_section_sha256": "6cdc498fc96e0a9596d8a01e17d73cb18b9ee4695121dd2f459b151166d404de",
+  "predecessor_appendix_sha256": "706477945840d4f157075cf1e561a68ed52c6f4011ca42cd937bba5707f2d1a8",
+  "adopted_section_sha256": "6c1838cca390cc3d16d251a04889b8c271134fcf8ab6c3ab916e114342437219",
+  "adopted_appendix_sha256": "da5704f0b0e65262a3b3ce2ddd470adf66f8e564ec35ad2725b3a0d65d459ada",
+  "checksums_file": "SHA256SUMS.txt"
+}

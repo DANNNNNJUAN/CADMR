@@ -1,0 +1,13 @@
+component,count
+total_cases,144
+representatives,120
+counterpart_additions,24
+unpaired_representatives,96
+paired_records,48
+counterpart_pairs,24
+memory_annotations,351
+memory_policy_assignments,351
+single_state_cases,11
+mixed_state_cases,133
+composite_action_envelopes,144
+counterpart_contracts,24

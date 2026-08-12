@@ -1,0 +1,12 @@
+{
+  "duplicate_labels": 0,
+  "engine": "/Applications/ChatGPT.app/Contents/Resources/plugins/openai-bundled/plugins/latex/bin/tectonic",
+  "log_tail": "5) in paragraph at lines 68--75\nwarning: section03_human_adopted_revision.tex:203: Underfull \\vbox (badness 10000) has occurred while \\output is active\nnote: Running BibTeX on section03_human_adopted_revision.aux ...\nnote: Rerunning TeX because bibtex was run ...\nwarning: section03_human_adopted_revision.tex:16: Underfull \\hbox (badness 7576) in paragraph at lines 16--16\nwarning: section03_human_adopted_revision.tex:75: Underfull \\hbox (badness 2165) in paragraph at lines 68--75\nwarning: section03_human_adopted_revision.tex:203: Underfull \\vbox (badness 10000) has occurred while \\output is active\nwarning: section03_human_adopted_revision.bbl:36: Underfull \\hbox (badness 7576) in paragraph at lines 27--36\nnote: Rerunning TeX because \"section03_human_adopted_revision.aux\" changed ...\nwarning: section03_human_adopted_revision.tex:16: Underfull \\hbox (badness 7576) in paragraph at lines 16--16\nwarning: section03_human_adopted_revision.tex:75: Underfull \\hbox (badness 2165) in paragraph at lines 68--75\nwarning: section03_human_adopted_revision.tex:203: Underfull \\vbox (badness 10000) has occurred while \\output is active\nwarning: section03_human_adopted_revision.bbl:36: Underfull \\hbox (badness 7576) in paragraph at lines 27--36\nwarning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.\nnote: Running xdvipdfmx ...\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/human_adoption/build/section03_human_adopted_revision.pdf` (71.974609375 KiB)\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/human_adoption/build/section03_human_adopted_revision.blg` (248 B)\nnote: Writing `/Users/curtin/Documents/CADRM/writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/human_adoption/build/section03_human_adopted_revision.log` (25.703125 KiB)\nnote: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)\n",
+  "missing_files": 0,
+  "overfull_boxes": 0,
+  "pdf": "writing/sections/03_cadmr_bench/cross_benchmark_scientific_review/human_adoption/build/section03_human_adopted_revision.pdf",
+  "pdf_pages": 4,
+  "return_code": 0,
+  "status": "PASS",
+  "undefined_references": 0
+}

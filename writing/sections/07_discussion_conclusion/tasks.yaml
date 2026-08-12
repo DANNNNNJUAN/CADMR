@@ -1,0 +1,204 @@
+schema_version: 1.0.0
+tasks:
+- task_id: DISC-T01
+  section_id: 07_discussion_conclusion
+  title: Main findings synthesis
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: RESULT_ANALYSIS
+  status: READY
+  dependencies: []
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T01.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T02
+  section_id: 07_discussion_conclusion
+  title: Implications for memory-system design
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: RESULT_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T02.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T03
+  section_id: 07_discussion_conclusion
+  title: Scope and interpretation boundaries
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LIMITATION_ANALYSIS
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T01
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T03.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T04
+  section_id: 07_discussion_conclusion
+  title: Conclusion draft
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: CONTRIBUTION_DRAFT
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T02
+  - DISC-T03
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T04.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T05
+  section_id: 07_discussion_conclusion
+  title: Merge section
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_MERGE
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T02
+  - DISC-T03
+  - DISC-T04
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T05.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T06
+  section_id: 07_discussion_conclusion
+  title: Claim-strength review
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVIEW
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T05
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T06.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T07
+  section_id: 07_discussion_conclusion
+  title: Human-guided revision
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_REVISION
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T06
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T07.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T08
+  section_id: 07_discussion_conclusion
+  title: Working-draft approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_WORKING_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T07
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T08.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: true
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T08F
+  section_id: 07_discussion_conclusion
+  title: Final approval
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: SECTION_FINAL_APPROVAL
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T08
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T08F.md
+  blocking_issues: []
+  human_approval_required: true
+  human_approval: PENDING
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
+- task_id: DISC-T09
+  section_id: 07_discussion_conclusion
+  title: LaTeX export
+  purpose: Prepare one controlled writing workflow output without drafting unrelated
+    paper content.
+  task_type: LATEX_EXPORT
+  status: NOT_STARTED
+  dependencies:
+  - DISC-T08F
+  required_claim_ids: []
+  required_result_ids: []
+  required_citation_keys: []
+  required_source_paths: []
+  output_path: writing/sections/07_discussion_conclusion/draft_parts/DISC-T09.md
+  blocking_issues: []
+  human_approval_required: false
+  human_approval: NOT_REQUIRED
+  auto_recommend: false
+  notes:
+  - Bootstrap task placeholder; no manuscript prose generated.
